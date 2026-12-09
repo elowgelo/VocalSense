@@ -45,8 +45,10 @@ ENV PATH=/home/vocalsense/.local/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000
 
-# Copy application source code
+# Copy application source code & ensure uploads directory is writable by non-root user
 COPY --chown=vocalsense:vocalsense . /app
+RUN mkdir -p /app/uploads/takes /app/uploads/avatars && \
+    chown -R vocalsense:vocalsense /app
 
 # Switch to non-root user
 USER vocalsense
@@ -57,5 +59,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)" || exit 1
 
-# Production Entrypoint with Gunicorn + Uvicorn Workers
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers", "--forwarded-allow-ips", "*"]
+# Production Entrypoint with Uvicorn Worker (single worker avoids startup DDL race & fits 512MB tier)
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "*"]
