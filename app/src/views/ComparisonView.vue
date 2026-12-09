@@ -116,7 +116,7 @@ function metricDetail(key, val, session) {
   }
   if (key === 'resonance') {
     if (meta?.resonance_bands?.head_pct !== undefined) {
-      return `${meta.resonance_bands.head_pct}% head • ${meta.resonance_bands.chest_pct}% chest`;
+      return `${meta.resonance_bands.head_pct}% head, ${meta.resonance_bands.chest_pct}% chest`;
     }
     return v > 0 ? `${v.toFixed(1)}% resonansi` : '—';
   }
@@ -974,7 +974,7 @@ onUnmounted(() => {
         </div>
         <h2 class="text-[16px] font-semibold text-white">Belum Ada Sesi Rekaman di Database</h2>
         <p class="text-[12px] text-[#A1A1AA] leading-relaxed">
-          Belum ada sesi rekaman di database — mulai rekam di Studio untuk membandingkan progres vokal Anda secara Side-by-Side.
+          Belum ada sesi rekaman di database. Mulai rekam di Studio untuk membandingkan progres vokal Anda secara berdampingan.
         </p>
         <router-link
           to="/studio"
@@ -1012,7 +1012,7 @@ onUnmounted(() => {
               <span>Kembali ke Riwayat Sesi</span>
             </button>
 
-            <span class="text-[11px] text-[#A1A1AA]">•</span>
+            <span class="text-[11px] text-[#52525B]">/</span>
 
             <h1 class="text-[14px] xl:text-[15px] font-semibold text-white truncate">
               Komparasi Audio Vokal Side-by-Side
@@ -1047,31 +1047,31 @@ onUnmounted(() => {
         <!-- Dual Session Selector Bar -->
         <div v-if="userReports.length > 1" class="w-full bg-[#141413] border border-[#282824] rounded-[8px] px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
           <div class="flex items-center gap-2">
-            <span class="text-[#A1A1AA] text-[11px] font-medium tracking-wider">Baseline (A):</span>
+            <span class="text-[#A1A1AA] text-[11px] font-medium">Baseline (A):</span>
             <select
               v-model="selectedA"
               @change="onSelectSessionChange"
               class="bg-[#191917] border border-[#282824] text-white text-[11.5px] rounded-[4px] px-2.5 py-1 focus:border-[#D5FF40] outline-none cursor-pointer"
             >
               <option v-for="r in userReports" :key="'opt_a_' + r.id" :value="r.id">
-                Sesi #{{ r.id }} ({{ r.song_title || 'Sesi Vokal' }}) — Skor {{ Math.round(r.overall_score || 0) }}%
+                Sesi #{{ r.id }} ({{ r.song_title || 'Sesi Vokal' }}) - Skor {{ Math.round(r.overall_score || 0) }}%
               </option>
             </select>
           </div>
 
           <div class="flex items-center gap-1.5 text-[#D5FF40] font-semibold text-[11px]">
-            <span>VS</span>
+            <span>vs</span>
           </div>
 
           <div class="flex items-center gap-2">
-            <span class="text-[#A1A1AA] text-[11px] font-medium tracking-wider">Evaluasi Terbaru (B):</span>
+            <span class="text-[#A1A1AA] text-[11px] font-medium">Evaluasi Terbaru (B):</span>
             <select
               v-model="selectedB"
               @change="onSelectSessionChange"
               class="bg-[#191917] border border-[#282824] text-white text-[11.5px] rounded-[4px] px-2.5 py-1 focus:border-[#D5FF40] outline-none cursor-pointer"
             >
               <option v-for="r in userReports" :key="'opt_b_' + r.id" :value="r.id">
-                Sesi #{{ r.id }} ({{ r.song_title || 'Sesi Vokal' }}) — Skor {{ Math.round(r.overall_score || 0) }}%
+                Sesi #{{ r.id }} ({{ r.song_title || 'Sesi Vokal' }}) - Skor {{ Math.round(r.overall_score || 0) }}%
               </option>
             </select>
           </div>
@@ -1086,19 +1086,19 @@ onUnmounted(() => {
           <div class="flex-1 w-full flex flex-col justify-between gap-1.5">
             <div class="flex items-center justify-between h-[20px]">
               <span class="text-[13px] xl:text-[14px] font-semibold text-white truncate">
-                Sesi #{{ sessionLatest.id }} • {{ sessionLatest.title }}
+                Sesi #{{ sessionLatest.id }}: {{ sessionLatest.title }}
               </span>
               <span class="text-[11px] text-[#A1A1AA] shrink-0">{{ fmtDate(sessionLatest.created_at) }}</span>
             </div>
 
             <div class="flex items-center gap-4 min-h-[54px]">
-              <span class="text-[40px] xl:text-[46px] font-bold leading-none text-[#D5FF40] tracking-tight tabular-nums">
+              <span class="text-[40px] xl:text-[46px] font-bold leading-none text-[#D5FF40] tracking-tight font-mono tabular-nums">
                 {{ Math.round(sessionLatest.score) }}
               </span>
               <div class="flex flex-col gap-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[12px] xl:text-[13px] font-medium text-white">
-                    Grade {{ gradeFromScore(sessionLatest.score).letter }} • {{ gradeFromScore(sessionLatest.score).label }}
+                    Grade {{ gradeFromScore(sessionLatest.score).letter }} ({{ gradeFromScore(sessionLatest.score).label }})
                   </span>
                   <span
                     class="h-[22px] px-2 rounded-[4px] border text-[10px] font-semibold flex items-center gap-1 shrink-0"
@@ -1111,7 +1111,7 @@ onUnmounted(() => {
                   </span>
                 </div>
                 <span class="text-[11px] xl:text-[11.5px] text-[#A1A1AA] truncate">
-                  Akurasi Nada {{ delta.pitch_accuracy >= 0 ? 'naik' : 'turun' }} {{ Math.abs(delta.pitch_accuracy) }}% • {{ jitterSummary }}
+                  Akurasi nada {{ delta.pitch_accuracy >= 0 ? 'naik' : 'turun' }} {{ Math.abs(delta.pitch_accuracy) }}%, {{ jitterSummary }}
                 </span>
               </div>
             </div>
@@ -1121,19 +1121,19 @@ onUnmounted(() => {
           <div class="flex-1 w-full flex flex-col justify-between gap-1.5">
             <div class="flex items-center justify-between h-[20px]">
               <span class="text-[13px] xl:text-[14px] font-semibold text-[#C0C2B8] truncate">
-                Sesi #{{ sessionBaseline.id }} • {{ sessionBaseline.title }}
+                Sesi #{{ sessionBaseline.id }}: {{ sessionBaseline.title }}
               </span>
               <span class="text-[11px] text-[#A1A1AA] shrink-0">{{ fmtDate(sessionBaseline.created_at) }}</span>
             </div>
 
             <div class="flex items-center gap-4 min-h-[54px]">
-              <span class="text-[40px] xl:text-[46px] font-bold leading-none text-[#A1A1AA] tracking-tight tabular-nums">
+              <span class="text-[40px] xl:text-[46px] font-bold leading-none text-[#A1A1AA] tracking-tight font-mono tabular-nums">
                 {{ Math.round(sessionBaseline.score) }}
               </span>
               <div class="flex flex-col gap-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="text-[12px] xl:text-[13px] font-medium text-[#C0C2B8]">
-                    Grade {{ gradeFromScore(sessionBaseline.score).letter }} • {{ gradeFromScore(sessionBaseline.score).label }}
+                    Grade {{ gradeFromScore(sessionBaseline.score).letter }} ({{ gradeFromScore(sessionBaseline.score).label }})
                   </span>
                   <span class="h-[22px] px-2 rounded-[4px] bg-[#131313] border border-[#282824] text-[10px] font-semibold text-[#A1A1AA] flex items-center shrink-0">
                     Acuan Baseline
@@ -1164,12 +1164,12 @@ onUnmounted(() => {
             <!-- 1. head (26px) -->
             <div class="h-[26px] flex items-center justify-between shrink-0">
               <h2 class="text-[14px] xl:text-[15px] font-semibold text-white truncate">
-                Rekaman Vokal Terkini • Sesi #{{ sessionLatest.id }}
+                Rekaman Vokal Terkini (Sesi #{{ sessionLatest.id }})
               </h2>
               <div class="h-[24px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
                 <span class="text-[10.5px] font-semibold text-[#D5FF40]">
-                  {{ ((sessionLatest.sample_rate || 44100) / 1000).toFixed(1) }} kHz • {{ sessionLatest.audio_url ? 'Rekaman Audio' : 'Telemetri DSP' }}
+                  <span class="font-mono tabular-nums">{{ ((sessionLatest.sample_rate || 44100) / 1000).toFixed(1) }}</span> kHz ({{ sessionLatest.audio_url ? 'Rekaman Audio' : 'Telemetri DSP' }})
                 </span>
               </div>
             </div>
@@ -1347,7 +1347,7 @@ onUnmounted(() => {
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-1.5 truncate">
                         <span class="text-[12px] xl:text-[13px] font-medium text-white">{{ PILLAR_LABELS[i] }}</span>
-                        <span class="text-[10.5px] xl:text-[11px] text-[#A1A1AA]">• {{ metricDetail(key, extractPillars(sessionLatest)[key], sessionLatest) }}</span>
+                        <span class="text-[10.5px] xl:text-[11px] text-[#A1A1AA]">({{ metricDetail(key, extractPillars(sessionLatest)[key], sessionLatest) }})</span>
                       </div>
                       <div class="flex items-center gap-2 shrink-0">
                         <span class="text-[12px] xl:text-[13px] font-bold text-white tabular-nums">{{ extractPillars(sessionLatest)[key].toFixed(1) }}%</span>
@@ -1399,12 +1399,12 @@ onUnmounted(() => {
             <!-- 1. head (26px) -->
             <div class="h-[26px] flex items-center justify-between shrink-0">
               <h2 class="text-[14px] xl:text-[15px] font-semibold text-[#C0C2B8] truncate">
-                Rekaman Baseline Awal • Sesi #{{ sessionBaseline.id }}
+                Rekaman Baseline Awal (Sesi #{{ sessionBaseline.id }})
               </h2>
               <div class="h-[24px] px-2.5 rounded-[4px] bg-[#131313] border border-[#282824] flex items-center gap-1.5 shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#A1A1AA]"></span>
                 <span class="text-[10.5px] font-semibold text-[#A1A1AA]">
-                  {{ ((sessionBaseline.sample_rate || 44100) / 1000).toFixed(1) }} kHz • Acuan Baseline
+                  <span class="font-mono tabular-nums">{{ ((sessionBaseline.sample_rate || 44100) / 1000).toFixed(1) }}</span> kHz (Acuan Baseline)
                 </span>
               </div>
             </div>
@@ -1580,7 +1580,7 @@ onUnmounted(() => {
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-1.5 truncate">
                         <span class="text-[12px] xl:text-[13px] font-medium text-[#C0C2B8]">{{ PILLAR_LABELS[i] }}</span>
-                        <span class="text-[10.5px] xl:text-[11px] text-[#52525B]">• {{ metricDetail(key, extractPillars(sessionBaseline)[key], sessionBaseline) }}</span>
+                        <span class="text-[10.5px] xl:text-[11px] text-[#71717A]">({{ metricDetail(key, extractPillars(sessionBaseline)[key], sessionBaseline) }})</span>
                       </div>
                       <div class="flex items-center gap-2 shrink-0">
                         <span class="text-[12px] xl:text-[13px] font-bold text-[#C0C2B8] tabular-nums">{{ extractPillars(sessionBaseline)[key].toFixed(1) }}%</span>

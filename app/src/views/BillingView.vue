@@ -20,7 +20,7 @@
           <router-link to="/" class="text-[13px] font-semibold text-white hover:text-[#D5FF40] transition-colors shrink-0">
             VocalSense AI
           </router-link>
-          <span class="text-[#71717A] text-xs">•</span>
+          <span class="text-[#52525B] text-xs">/</span>
           <span class="text-xs text-[#C0C2B8] truncate">Profil dan Tagihan Langganan</span>
         </div>
       </div>
@@ -93,9 +93,9 @@
         </p>
 
         <ul class="flex flex-col gap-2 text-[11.5px] text-[#C0C2B8]">
-          <li>• Pembayaran DOKU: QRIS, Virtual Account bank, E-Wallet, dan Kartu Kredit</li>
-          <li>• Bukti Pembayaran &amp; Invoice: Tersimpan otomatis dan siap diunduh</li>
-          <li>• Lisensi Cloud Instan: Paket langsung aktif otomatis setelah pembayaran terkonfirmasi</li>
+          <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Pembayaran DOKU: QRIS, Virtual Account bank, E-Wallet, dan Kartu Kredit</span></li>
+          <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Bukti Pembayaran &amp; Invoice: Tersimpan otomatis dan siap diunduh</span></li>
+          <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Lisensi Cloud Instan: Paket langsung aktif otomatis setelah pembayaran terkonfirmasi</span></li>
         </ul>
 
         <div>
@@ -131,9 +131,9 @@
         </p>
 
         <ul class="flex flex-col gap-2 text-[11.5px] text-[#C0C2B8]">
-          <li>• Saldo Terlindungi: Dana Anda aman dan tidak terdebit oleh sistem pembayaran</li>
-          <li>• Kode Transaksi Baru: Anda dapat membuat kode QRIS atau VA baru tanpa denda</li>
-          <li>• Bantuan Siaga: Tim finance VocalSense siap membantu konfirmasi manual</li>
+          <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0"></span><span>Saldo Terlindungi: Dana Anda aman dan tidak terdebit oleh sistem pembayaran</span></li>
+          <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0"></span><span>Kode Transaksi Baru: Anda dapat membuat kode QRIS atau VA baru tanpa denda</span></li>
+          <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#EF4444] shrink-0"></span><span>Bantuan Siaga: Tim finance VocalSense siap membantu konfirmasi manual</span></li>
         </ul>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -191,7 +191,7 @@
           >
             <div class="flex flex-col gap-0.5">
               <div class="flex items-center gap-2.5">
-                <span class="text-xs font-semibold text-white font-mono">{{ tx.order_id }}</span>
+                <span class="text-xs font-semibold text-white tabular-nums">{{ tx.order_id }}</span>
                 <span
                   class="px-2 py-0.5 rounded-[5px] text-[10px] font-semibold"
                   :class="tx.status === 'settled'
@@ -201,8 +201,12 @@
                   {{ tx.status === 'settled' ? 'Berhasil' : (tx.status === 'pending' ? 'Menunggu' : 'Gagal') }}
                 </span>
               </div>
-              <div class="text-[11px] text-[#8E8E93]">
-                {{ tx.plan_name }} • {{ tx.payment_method }} • {{ formatDate(tx.created_at) }}
+              <div class="text-[11px] text-[#8E8E93] flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                <span>{{ tx.plan_name }}</span>
+                <span class="text-[#52525B]">/</span>
+                <span>{{ tx.payment_method }}</span>
+                <span class="text-[#52525B]">/</span>
+                <span>{{ formatDate(tx.created_at) }}</span>
               </div>
             </div>
 
@@ -250,7 +254,7 @@
       </div>
       <div class="flex items-center gap-3 flex-wrap">
         <span>
-          {{ viewMode === 'error' ? 'Kode Diagnostik: DOKU_TRX_EXPIRED • Respon Gateway: 408 TIMEOUT' : 'SSL 256-Bit • PCI-DSS • HMAC-SHA256' }}
+          {{ viewMode === 'error' ? 'Kode Diagnostik: DOKU_TRX_EXPIRED, Respon Gateway: 408 Timeout' : 'SSL 256-bit, PCI-DSS, HMAC-SHA256' }}
         </span>
         <span class="text-[#3F3F3E]">|</span>
         <router-link to="/terms" class="hover:text-[#D5FF40] transition-colors">Syarat &amp; Ketentuan</router-link>

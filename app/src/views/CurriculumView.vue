@@ -287,7 +287,7 @@ const chatContainer = ref(null);
 const coachMessages = ref([
   {
     role: 'ai',
-    text: 'Halo! Saya Maestro AI. Berdasarkan rekaman telemetri akustik Anda, saya siap memandu teknik vokal dan menjawab pertanyaan seputar latihan harian.'
+    text: 'Halo, saya Maestro AI. Berdasarkan rekaman telemetri akustik Anda, saya siap memandu teknik vokal dan menjawab pertanyaan seputar latihan harian.'
   }
 ]);
 
@@ -378,7 +378,7 @@ onMounted(() => {
 
         <div class="flex flex-col justify-center">
           <span class="text-[11px] font-semibold text-[#D5FF40]">
-            Kurikulum Vokal Personal • {{ activePlan ? `Siklus ${activePlan.duration_days} Hari` : 'Status: Belum Dibuat' }}
+            Kurikulum Vokal Personal ({{ activePlan ? `Siklus ${activePlan.duration_days} Hari` : 'Belum Dibuat' }})
           </span>
           <h1 class="text-[16px] font-semibold text-white tracking-tight leading-tight">
             Rencana Latihan Harian & Panduan Maestro AI
@@ -390,7 +390,7 @@ onMounted(() => {
         <div class="h-[28px] px-3 rounded-full bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 hidden md:flex">
           <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
           <span class="text-[10.5px] font-semibold text-[#D5FF40]">
-            {{ totalUserSessions > 0 ? `Kebugaran Vokal ${vocalFitness}% • Terverifikasi DSP` : 'Kebugaran Vokal --% • Belum Ada Rekaman' }}
+            {{ totalUserSessions > 0 ? `Kebugaran Vokal ${vocalFitness}% (Terverifikasi DSP)` : 'Kebugaran Vokal --% (Belum Ada Rekaman)' }}
           </span>
         </div>
 
@@ -416,10 +416,10 @@ onMounted(() => {
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                   <img src="/favicon.svg" alt="VocalSense AI" class="w-6 h-6 object-contain" />
-                  <span class="text-xs font-mono text-[#D5FF40] font-semibold">PRO STUDIO ACCESS</span>
+                  <span class="text-xs text-[#D5FF40] font-semibold">Akses Pro Studio</span>
                 </div>
-                <span class="px-2.5 py-1 rounded-[6px] bg-[#191917] border border-[#282824] text-[11px] font-mono text-[#A1A1AA]">
-                  Rp 79.000 / bln • DOKU
+                <span class="px-2.5 py-1 rounded-[6px] bg-[#191917] border border-[#282824] text-[11px] text-[#A1A1AA]">
+                  <span class="font-mono tabular-nums text-white">Rp 79.000</span> / bln via DOKU
                 </span>
               </div>
 
@@ -435,23 +435,23 @@ onMounted(() => {
               <div class="divide-y divide-[#282824] border-y border-[#282824] text-xs sm:text-sm mt-1">
                 <div class="py-3 grid grid-cols-12 items-center gap-2">
                   <span class="col-span-6 text-[#C0C2B8]">Chromatic Tuner &amp; Range Finder</span>
-                  <span class="col-span-3 font-mono text-xs text-[#A1A1AA] text-right">Free</span>
-                  <span class="col-span-3 font-mono text-xs text-[#D5FF40] font-semibold text-right">Pro Studio</span>
+                  <span class="col-span-3 text-xs text-[#A1A1AA] text-right">Free</span>
+                  <span class="col-span-3 text-xs text-[#D5FF40] font-semibold text-right">Pro Studio</span>
                 </div>
                 <div class="py-3 grid grid-cols-12 items-center gap-2">
                   <span class="col-span-6 text-[#C0C2B8]">Batas Rekaman &amp; Rapor</span>
-                  <span class="col-span-3 font-mono text-xs text-[#A1A1AA] text-right">3x (60d)</span>
-                  <span class="col-span-3 font-mono text-xs text-[#D5FF40] font-semibold text-right">Tanpa Batas</span>
+                  <span class="col-span-3 text-xs text-[#A1A1AA] text-right"><span class="font-mono tabular-nums">3x</span> (<span class="font-mono tabular-nums">60</span>d)</span>
+                  <span class="col-span-3 text-xs text-[#D5FF40] font-semibold text-right">Tanpa Batas</span>
                 </div>
                 <div class="py-3 grid grid-cols-12 items-center gap-2">
                   <span class="col-span-6 text-white font-medium">Silabus Harian &amp; Panduan Visual</span>
-                  <span class="col-span-3 font-mono text-xs text-[#6E7179] text-right">Terkunci</span>
-                  <span class="col-span-3 font-mono text-xs text-[#D5FF40] font-semibold text-right">Aktif Penuh</span>
+                  <span class="col-span-3 text-xs text-[#6E7179] text-right">Terkunci</span>
+                  <span class="col-span-3 text-xs text-[#D5FF40] font-semibold text-right">Aktif Penuh</span>
                 </div>
                 <div class="py-3 grid grid-cols-12 items-center gap-2">
                   <span class="col-span-6 text-white font-medium">Konsultasi Maestro AI Vokal</span>
-                  <span class="col-span-3 font-mono text-xs text-[#6E7179] text-right">Terkunci</span>
-                  <span class="col-span-3 font-mono text-xs text-[#D5FF40] font-semibold text-right">Aktif Penuh</span>
+                  <span class="col-span-3 text-xs text-[#6E7179] text-right">Terkunci</span>
+                  <span class="col-span-3 text-xs text-[#D5FF40] font-semibold text-right">Aktif Penuh</span>
                 </div>
               </div>
             </div>
@@ -487,15 +487,15 @@ onMounted(() => {
               aria-hidden="true"
             ></div>
 
-            <div class="relative p-7 sm:p-9 flex items-center justify-between text-xs font-mono">
-              <span class="px-2.5 py-1 rounded-[6px] bg-[#0E0E0D]/85 border border-[#282824] text-[#D5FF40]">
-                PRATINJAU PRO STUDIO
+            <div class="relative p-7 sm:p-9 flex items-center justify-between text-xs">
+              <span class="px-2.5 py-1 rounded-[6px] bg-[#0E0E0D]/85 border border-[#282824] text-[#D5FF40] font-medium">
+                Pratinjau Pro Studio
               </span>
-              <span class="text-[#C0C2B8]">DSP YIN v2.4 + GEMINI AI</span>
+              <span class="text-[#C0C2B8]">DSP YIN v2.4 + Gemini AI</span>
             </div>
 
             <div class="relative p-7 sm:p-9 flex flex-col gap-4">
-              <div class="text-xs font-mono text-[#A1A1AA]">YANG ANDA DAPATKAN DI HALAMAN INI</div>
+              <div class="text-xs font-medium text-[#A1A1AA]">Yang Anda dapatkan di halaman ini</div>
               <div class="divide-y divide-white/[0.1] border-t border-white/[0.1]">
                 <div class="py-3">
                   <div class="text-sm font-semibold text-white">01. Silabus Latihan Adaptif 5 hingga 14 Hari</div>
@@ -523,8 +523,8 @@ onMounted(() => {
       </div>
 
       <footer class="w-full h-[36px] flex items-center justify-between text-[11px] text-[#A1A1AA] shrink-0 border-t border-[#282824] pt-2">
-        <span>Akun Free: 3x Rekaman &amp; Rapor Tersimpan • Upgrade via DOKU Checkout</span>
-        <span class="hidden sm:inline font-mono">VocalSense AI • Workstation Bio-Akustik</span>
+        <span>Akun Free: 3x Rekaman &amp; Rapor Tersimpan, Upgrade via DOKU Checkout</span>
+        <span class="hidden sm:inline">VocalSense AI / Workstation Bio-Akustik</span>
       </footer>
     </main>
 
@@ -533,7 +533,7 @@ onMounted(() => {
       <div class="w-full flex-1 min-h-0 flex items-center justify-center p-4">
         <div class="w-full max-w-[560px] text-center flex flex-col items-center gap-4">
           <div class="w-12 h-12 rounded-full bg-[#D5FF40]/10 flex items-center justify-center text-[#D5FF40]">
-            <span class="material-symbols-rounded text-[24px]">auto_awesome</span>
+            <span class="material-symbols-rounded text-[24px]">graphic_eq</span>
           </div>
 
           <div class="space-y-1.5">
@@ -572,7 +572,7 @@ onMounted(() => {
           <span>Rapor Terverifikasi & Tersimpan di Cloud</span>
         </div>
         <div>
-          <span>Mesin Analisis: DSP YIN v2.4 • Powered by Google Gemini</span>
+          <span>Mesin Analisis: DSP YIN v2.4 dengan Google Gemini</span>
         </div>
       </footer>
     </main>
@@ -587,10 +587,10 @@ onMounted(() => {
         <div class="flex items-center justify-between pb-3 shrink-0">
           <div>
             <h2 class="text-[14px] font-semibold text-white">
-              Daftar Tugas Latihan • {{ activePlan.title }}
+              Daftar Tugas Latihan: {{ activePlan.title }}
             </h2>
             <span class="text-[11px] text-[#A1A1AA]">
-              Fokus: {{ activePlan.target_weakness }} • {{ activePlan.duration_days }} Hari Siklus
+              Fokus {{ activePlan.target_weakness }} (Siklus {{ activePlan.duration_days }} Hari)
             </span>
           </div>
 
@@ -617,7 +617,7 @@ onMounted(() => {
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-1.5 text-[#D5FF40] font-bold text-[11px]">
                   <span class="w-2 h-2 rounded-full bg-[#D5FF40]"></span>
-                  <span>Hari Ke-{{ task.day }} • Tugas Prioritas</span>
+                  <span>Hari ke-{{ task.day }} (Tugas Prioritas)</span>
                 </div>
                 <span class="text-[#A1A1AA] text-[10.5px] font-medium">
                   {{ task.duration_minutes }} Menit
@@ -653,10 +653,10 @@ onMounted(() => {
                   </svg>
                   <div class="min-w-0">
                     <div class="text-[11px] font-semibold text-white group-hover:text-[#D5FF40] transition-colors truncate">
-                      {{ getTaskVisualPreview(task).typeLabel }} • {{ getTaskVisualPreview(task).noteRange }}
+                      {{ getTaskVisualPreview(task).typeLabel }} ({{ getTaskVisualPreview(task).noteRange }})
                     </div>
-                    <div class="text-[10px] text-[#A1A1AA] font-mono truncate">
-                      {{ getTaskVisualPreview(task).vowelGuide }} • Resonansi {{ getTaskVisualPreview(task).zoneLabel }} • {{ getTaskVisualPreview(task).bpm }} BPM
+                    <div class="text-[10px] text-[#A1A1AA] truncate">
+                      {{ getTaskVisualPreview(task).vowelGuide }}, resonansi {{ getTaskVisualPreview(task).zoneLabel }}, <span class="font-mono tabular-nums">{{ getTaskVisualPreview(task).bpm }}</span> BPM
                     </div>
                   </div>
                 </div>
@@ -764,7 +764,7 @@ onMounted(() => {
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#D5FF40]"></span>
               <span class="text-[13px] font-bold text-white">Maestro AI Vokal</span>
-              <span class="text-[10px] text-[#A1A1AA]">• Instruktur Pribadi Gemini</span>
+              <span class="text-[10px] text-[#A1A1AA]">(Instruktur Pribadi Gemini)</span>
             </div>
             <div class="text-[10.5px] text-[#D5FF40] font-medium">
               {{ totalUserSessions > 0 ? `Sesi #${latestReport ? latestReport.id : '01'} Terdeteksi` : 'Mode Panduan' }}
@@ -788,7 +788,7 @@ onMounted(() => {
               <span>{{ isPlayingDemo ? `Berhenti (${demoSecondsLeft}s)` : 'Contoh Audio E5 (659 Hz)' }}</span>
             </button>
             <span class="text-[10.5px] text-[#A1A1AA] truncate">
-              Transisi resonansi AH ke UH
+              Transisi resonansi Ah ke Uh
             </span>
           </div>
         </div>

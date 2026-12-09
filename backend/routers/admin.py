@@ -379,7 +379,7 @@ def _serialize_admin_user(u: User, db: Session, now: datetime) -> Dict[str, Any]
     voice_type = (p.voice_type if p and p.voice_type else "Tenore Lirico")
     low_note = (p.lowest_note if p and p.lowest_note else "C3")
     high_note = (p.highest_note if p and p.highest_note else "A4")
-    fach_str = f"{voice_type} • {low_note}-{high_note}"
+    fach_str = f"{voice_type} ({low_note}-{high_note})"
 
     reports = u.reports or []
     session_count = len(reports)
@@ -723,25 +723,25 @@ def _build_live_telemetry(db: Session, now: datetime) -> Dict[str, Any]:
     telemetry_nodes = [
         {
             "name": "Engine DSP Core",
-            "meta": f"{cfg.dsp_algorithm} • FFT {fft_size} / Hop {hop_size}",
+            "meta": f"{cfg.dsp_algorithm}, FFT {fft_size} / Hop {hop_size}",
             "metric": f"{dsp_latency_ms:.2f} ms",
             "status": "Aktif",
         },
         {
             "name": f"Basis Data ({_db_engine_label()})",
-            "meta": f"{total_users} akun • {total_reports_count} rapor tersimpan",
+            "meta": f"{total_users} akun, {total_reports_count} rapor tersimpan",
             "metric": f"{db_ping_ms:.2f} ms",
             "status": "Sinkron",
         },
         {
             "name": "Memori & CPU Host Server",
-            "meta": f"CPU {cpu_pct:.1f}% ({cpu_threads} Threads) • {ram_used_gb} / {ram_total_gb} GB RAM",
+            "meta": f"CPU {cpu_pct:.1f}% ({cpu_threads} Threads), {ram_used_gb} / {ram_total_gb} GB RAM",
             "metric": f"{cpu_pct:.1f}% CPU",
             "status": f"{ram_pct:.0f}% RAM",
         },
         {
             "name": "Penyimpanan Audio Studio",
-            "meta": f"{audio_files_count} berkas take WebM/WAV • {audio_storage_mb:.2f} MB",
+            "meta": f"{audio_files_count} berkas take WebM/WAV ({audio_storage_mb:.2f} MB)",
             "metric": f"{active_sessions} Sesi",
             "status": "Siap",
         },
@@ -860,7 +860,7 @@ def get_admin_analytics(
         else "Belum ada transaksi settled"
     )
     peak_callout = (
-        f"{peak_bucket['label']} (Puncak): {_format_rupiah(peak_bucket['amount'])} • {peak_bucket['tx_count']} Transaksi"
+        f"{peak_bucket['label']} (Puncak): {_format_rupiah(peak_bucket['amount'])} ({peak_bucket['tx_count']} Transaksi)"
         if peak_bucket["amount"] > 0
         else "Belum ada puncak transaksi pada periode ini"
     )
@@ -908,7 +908,7 @@ def get_admin_analytics(
             "status": st_label,
             "raw_status": raw_st,
             "relative_time": _format_relative_time(eff_dt, now),
-            "time": eff_dt.strftime("%H:%M • %d %b"),
+            "time": eff_dt.strftime("%H:%M, %d %b"),
         })
 
     # Real report & audio storage metrics
@@ -946,7 +946,7 @@ def get_admin_analytics(
             "throughput_daily_avg": throughput_daily_avg,
             "avg_pitch_accuracy": avg_pitch_accuracy,
             "dsp_latency_ms": dsp_latency_ms,
-            "dsp_meta_label": f"{cfg.dsp_algorithm} • Toleransi ±{int(cfg.pitch_tolerance_cents)}c",
+            "dsp_meta_label": f"{cfg.dsp_algorithm} (Toleransi ±{int(cfg.pitch_tolerance_cents)}c)",
         },
         "revenue_curve": revenue_curve,
         "peak_callout": peak_callout,
@@ -1167,7 +1167,7 @@ def get_audit_logs(
             "reason": l.reason,
             "details": json.loads(l.details_json) if l.details_json else None,
             "created_at": l.created_at.isoformat(),
-            "created_at_formatted": _ensure_utc(l.created_at).strftime("%d %b %Y • %H:%M UTC"),
+            "created_at_formatted": _ensure_utc(l.created_at).strftime("%d %b %Y, %H:%M UTC"),
         }
         for l in logs
     ]

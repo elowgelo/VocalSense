@@ -143,7 +143,7 @@ const isHigherThanLowest = computed(() => {
 // Classical Fach Database & Conservatory Specs
 const FACH_SPECS = {
   SOPRANO: {
-    name: 'Soprano Coloratura • Lyric Soprano',
+    name: 'Soprano Coloratura / Lyric Soprano',
     desc: 'Karakter vokal cerah, transparan, dan sangat lincah pada oktaf 4 hingga 6. Piawai dalam melodi bertempo cepat dan registrasi kepala tinggi.',
     primo: 'F#4',
     secondo: 'F#5',
@@ -157,7 +157,7 @@ const FACH_SPECS = {
     drill: 'Arpeggio Menengah A3–E5'
   },
   TENOR: {
-    name: 'Tenor Leggero • Lyric Tenor',
+    name: 'Tenor Leggero / Lyric Tenor',
     desc: 'Karakter vokal cerah dan lincah pada oktaf 4. Cocok untuk opera liris, solfeggio bertempo cepat, dan vokal kontemporer.',
     primo: 'E4',
     secondo: 'A4',
@@ -171,7 +171,7 @@ const FACH_SPECS = {
     drill: 'Staccato Dada A2–E4'
   },
   BASS: {
-    name: 'Basso Cantante • Basso Profondo',
+    name: 'Basso Cantante / Basso Profondo',
     desc: 'Resonansi sub-harmonik mendalam dengan warna nada gelap dan berbobot. Memberikan kestabilan fondasi harmonik vokal.',
     primo: 'B3',
     secondo: 'E4',
@@ -194,9 +194,9 @@ const currentFach = computed(() => {
 // Stage Tagline & Status Bar
 const stageTagline = computed(() => {
   if (currentStage.value === 'intro') return 'Panduan Interaktif 2 Langkah';
-  if (currentStage.value === 'step1') return 'Langkah 1 • Nada Terendah';
-  if (currentStage.value === 'step2') return 'Langkah 2 • Nada Tertinggi';
-  if (currentStage.value === 'result') return 'Pengujian Selesai • Terverifikasi';
+  if (currentStage.value === 'step1') return 'Langkah 1: Nada Terendah';
+  if (currentStage.value === 'step2') return 'Langkah 2: Nada Tertinggi';
+  if (currentStage.value === 'result') return 'Pengujian Selesai (Terverifikasi)';
   return 'Deteksi Kurang Stabil';
 });
 
@@ -476,7 +476,8 @@ onUnmounted(() => {
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
           <span class="font-bold text-xs text-white">VocalSense Studio</span>
-          <span class="text-[11px] text-[#A1A1AA] font-medium hidden sm:inline">• Uji Jangkauan Vokal</span>
+          <span class="text-[#52525B] text-xs hidden sm:inline">/</span>
+          <span class="text-[11px] text-[#A1A1AA] font-medium hidden sm:inline">Uji Jangkauan Vokal</span>
         </div>
       </div>
 
@@ -577,7 +578,7 @@ onUnmounted(() => {
         <!-- Piano Visualizer Section -->
         <div class="flex flex-col gap-2">
           <div class="text-xs text-[#8E8E93] font-medium">
-            Peta Tessitura Papan Piano (C2 — C6 • 49 Tuts): Tekan tuts untuk mendengar nada pemanasan
+            Peta Tessitura Papan Piano (C2 - C6, 49 Tuts): Tekan tuts untuk mendengar nada pemanasan
           </div>
 
           <!-- Piano Deck Chassis -->
@@ -632,15 +633,18 @@ onUnmounted(() => {
         <!-- Det_Bar_Step1: Active Detection Card -->
         <div class="rounded-[10px] bg-[#141413] border-[1.5px] border-[#D5FF40] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-col gap-1.5">
-            <span class="text-[10px] font-semibold text-[#8E8E93] tracking-wider">
+            <span class="text-[10.5px] font-medium text-[#8E8E93]">
               Nada terendah terdeteksi saat ini:
             </span>
             <div class="flex items-baseline gap-3">
-              <span class="text-4xl sm:text-5xl font-bold font-mono text-[#D5FF40]">
+              <span class="text-4xl sm:text-5xl font-bold text-[#D5FF40]">
                 {{ currentNote || '—' }}
               </span>
-              <span class="text-xs sm:text-sm text-[#8E8E93] font-mono">
-                {{ currentFreq > 0 ? `${currentFreq.toFixed(1)} Hz • Terkalibrasi` : 'Mendengarkan suara...' }}
+              <span class="text-xs sm:text-sm text-[#8E8E93]">
+                <template v-if="currentFreq > 0">
+                  <span class="font-mono tabular-nums text-white">{{ currentFreq.toFixed(1) }} Hz</span> (Terkalibrasi)
+                </template>
+                <template v-else>Mendengarkan suara...</template>
               </span>
             </div>
 
@@ -648,7 +652,7 @@ onUnmounted(() => {
             <div v-if="holdProgress > 0" class="w-48 mt-1">
               <div class="flex justify-between text-[10px] text-[#8E8E93] mb-1">
                 <span>Kestabilan Nada</span>
-                <span class="text-[#D5FF40] font-mono">{{ Math.round(holdProgress) }}%</span>
+                <span class="text-[#D5FF40] font-mono tabular-nums">{{ Math.round(holdProgress) }}%</span>
               </div>
               <div class="w-full h-1.5 rounded-[2px] bg-[#0A0A09] overflow-hidden">
                 <div class="h-full bg-[#D5FF40] transition-[width,left,transform,background-color,border-color] duration-75" :style="{ width: `${holdProgress}%` }"></div>
@@ -712,8 +716,9 @@ onUnmounted(() => {
           <!-- Step 1 Locked Card -->
           <div class="rounded-[10px] bg-[#141413] border border-[#282824] p-4 flex flex-col justify-between">
             <span class="text-[11px] font-medium text-[#8E8E93] block">Langkah 1: Nada Terendah</span>
-            <div class="text-xs sm:text-sm font-semibold text-white font-mono mt-1">
-              ✓ {{ lowestNote }} • {{ lowestFreq.toFixed(1) }} Hz • Terkunci
+            <div class="text-xs sm:text-sm font-semibold text-white mt-1 flex items-center gap-1.5">
+              <span class="material-symbols-rounded text-[15px] text-[#D5FF40]">check_circle</span>
+              <span>{{ lowestNote }} (<span class="font-mono tabular-nums">{{ lowestFreq.toFixed(1) }}</span> Hz, terkunci)</span>
             </div>
           </div>
 
@@ -721,8 +726,14 @@ onUnmounted(() => {
           <div class="rounded-[10px] bg-[#141413] border-[1.5px] border-[#D5FF40] p-4 flex items-center justify-between gap-3">
             <div>
               <span class="text-[11px] font-medium text-[#D5FF40] block">Langkah 2: Nada Tertinggi (Live)</span>
-              <div class="text-xs sm:text-sm font-semibold text-white font-mono mt-1">
-                {{ currentNote || '...' }} • {{ currentFreq > 0 ? `${currentFreq.toFixed(1)} Hz • Stabil` : 'Merekam' }}
+              <div class="text-xs sm:text-sm font-semibold text-white mt-1">
+                {{ currentNote || '...' }}
+                <span class="text-[#A1A1AA] font-normal ml-1.5">
+                  <template v-if="currentFreq > 0">
+                    (<span class="font-mono tabular-nums text-white">{{ currentFreq.toFixed(1) }}</span> Hz, stabil)
+                  </template>
+                  <template v-else>(Merekam)</template>
+                </span>
               </div>
             </div>
 
@@ -780,7 +791,7 @@ onUnmounted(() => {
         <!-- Tessitura range label & Piano Deck -->
         <div class="flex flex-col gap-2">
           <div class="text-xs font-semibold text-[#D5FF40]">
-            Tessitura: {{ lowestNote }} – {{ highestNote }} • {{ semitonesSpan }} Semitone • {{ octavesSpan }} Oktaf
+            Tessitura: {{ lowestNote }} - {{ highestNote }} (<span class="font-mono tabular-nums">{{ semitonesSpan }}</span> semitone, <span class="font-mono tabular-nums">{{ octavesSpan }}</span> oktaf)
           </div>
 
           <div class="w-full bg-[#141413] border border-[#232320] rounded-[10px] p-2.5 overflow-x-auto select-none shadow-inner">
@@ -821,7 +832,8 @@ onUnmounted(() => {
               <span class="text-lg sm:text-xl font-bold text-[#D5FF40] font-sans">{{ currentFach.name }}</span>
             </div>
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A2204] border border-[#3E520A] text-[#D5FF40] text-[11px] font-semibold w-fit">
-              <span>✓ Standar Konservatori Terverifikasi</span>
+              <span class="material-symbols-rounded text-[14px]">verified</span>
+              <span>Standar Konservatori Terverifikasi</span>
             </div>
           </div>
 
@@ -836,24 +848,24 @@ onUnmounted(() => {
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Col 1: Rentang Biometrik -->
             <div class="flex flex-col gap-1">
-              <span class="text-[10px] font-semibold text-[#A1A1AA] tracking-wider">
+              <span class="text-[11px] font-medium text-[#A1A1AA]">
                 Rentang Nada Vokal
               </span>
-              <span class="text-sm font-semibold text-white font-mono">
-                {{ lowestNote }} – {{ highestNote }} • {{ Math.round(lowestFreq) }} – {{ Math.round(highestFreq) }} Hz
+              <span class="text-sm font-semibold text-white">
+                {{ lowestNote }} - {{ highestNote }} (<span class="font-mono tabular-nums">{{ Math.round(lowestFreq) }} - {{ Math.round(highestFreq) }}</span> Hz)
               </span>
               <span class="text-xs text-[#8E8E93]">
-                {{ semitonesSpan }} Semitone • {{ octavesSpan }} Oktaf
+                <span class="font-mono tabular-nums">{{ semitonesSpan }}</span> semitone, <span class="font-mono tabular-nums">{{ octavesSpan }}</span> oktaf
               </span>
             </div>
 
             <!-- Col 2: Passaggio -->
             <div class="flex flex-col gap-1">
-              <span class="text-[10px] font-semibold text-[#A1A1AA] tracking-wider">
+              <span class="text-[11px] font-medium text-[#A1A1AA]">
                 Titik Transisi Passaggio
               </span>
-              <span class="text-sm font-semibold text-white font-mono">
-                Primo: {{ currentFach.primo }} • Secondo: {{ currentFach.secondo }}
+              <span class="text-sm font-semibold text-white">
+                Primo {{ currentFach.primo }}, Secondo {{ currentFach.secondo }}
               </span>
               <span class="text-xs text-[#8E8E93]">
                 Zona perpindahan resonansi dada ke kepala
@@ -862,7 +874,7 @@ onUnmounted(() => {
 
             <!-- Col 3: Solfeggio Recommendation -->
             <div class="flex flex-col gap-1">
-              <span class="text-[10px] font-semibold text-[#A1A1AA] tracking-wider">
+              <span class="text-[11px] font-medium text-[#A1A1AA]">
                 Rekomendasi Latihan Awal
               </span>
               <span class="text-sm font-semibold text-white">
@@ -894,8 +906,9 @@ onUnmounted(() => {
             Ulangi Pengujian
           </button>
 
-          <div v-if="saveSuccess" class="p-2 px-3 rounded-[6px] bg-[#1A2204] border border-[#3E520A] text-[#D5FF40] text-xs font-semibold flex items-center gap-2 ml-auto animate-fade-in">
-            <span>✓ Profil vokal disinkronkan. Mengarahkan ke Studio...</span>
+          <div v-if="saveSuccess" class="p-2 px-3 rounded-[6px] bg-[#1A2204] border border-[#3E520A] text-[#D5FF40] text-xs font-semibold flex items-center gap-1.5 ml-auto animate-fade-in">
+            <span class="material-symbols-rounded text-[15px]">check_circle</span>
+            <span>Profil vokal disinkronkan. Mengarahkan ke Studio...</span>
           </div>
         </div>
       </div>

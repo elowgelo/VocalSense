@@ -175,7 +175,7 @@ onUnmounted(() => {
           Pencapaian Konsistensi Vokal Harian
         </span>
         <h2 class="text-[28px] sm:text-[34px] font-bold text-white leading-tight tracking-tight">
-          {{ displayStreakDays > 0 ? `Streak ${displayStreakDays} Hari Berturut-turut!` : 'Aktifkan Streak Latihan Harian!' }}
+          {{ displayStreakDays > 0 ? `Streak ${displayStreakDays} Hari Berturut-turut` : 'Aktifkan Streak Latihan Harian' }}
         </h2>
         <p class="text-[12.5px] text-[#C0C2B8] max-w-[640px] leading-[19px]">
           Konsistensi vokal Anda luar biasa. Rutinitas latihan harian Anda berhasil mengunci stabilitas laring pada standar konservatori.
@@ -254,11 +254,11 @@ onUnmounted(() => {
         @click="handleClaimAndContinue"
         class="h-[44px] px-[20px] rounded-[10px] bg-[#D5FF40] hover:bg-[#c6f030] disabled:opacity-60 text-[#191917] text-[13.5px] font-semibold inline-flex items-center justify-center gap-[8px] cursor-pointer transition-[background-color,border-color,color,transform] active:scale-[0.98] shadow-sm"
       >
-        <span class="material-symbols-rounded text-[#191917] text-[16px]">auto_awesome</span>
+        <span class="material-symbols-rounded text-[#191917] text-[16px]">emoji_events</span>
         <span>
           {{ isClaiming
             ? 'Mengklaim Hadiah...'
-            : (isClaimedToday ? 'Hadiah Terklaim • Lanjutkan Latihan' : 'Klaim Hadiah Harian dan Lanjutkan Latihan') }}
+            : (isClaimedToday ? 'Hadiah Terklaim, Lanjutkan Latihan' : 'Klaim Hadiah Harian dan Lanjutkan Latihan') }}
         </span>
       </button>
 

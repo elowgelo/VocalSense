@@ -87,7 +87,7 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
   startRouteLoading();
-  document.title = `${to.meta.title || 'Studio'} — VocalSense AI`;
+  document.title = `${to.meta.title || 'Studio'} - VocalSense AI`;
   const token = localStorage.getItem('vs_token');
   if (to.meta.requiresAuth && !token) {
     return next({ path: '/login', query: { redirect: to.fullPath } });

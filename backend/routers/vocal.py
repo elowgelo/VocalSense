@@ -643,40 +643,40 @@ def get_report_pdf(report_id: int, user: User = Depends(get_current_user), db: S
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>VocalSense AI — Sertifikat & Rapor Vokal #{report.id}</title>
+<title>VocalSense AI - Sertifikat & Rapor Vokal #{report.id}</title>
 <style>
   body {{ font-family: 'Poppins', sans-serif; background: #0E0E0D; color: #FFFFFF; padding: 40px; margin: 0; }}
   .cert-box {{ border: 2px solid #D5FF40; border-radius: 12px; padding: 32px; background: #141413; max-width: 800px; margin: 0 auto; }}
   .title {{ color: #D5FF40; font-size: 24px; font-weight: 700; margin-bottom: 8px; }}
   .subtitle {{ color: #C4C7BA; font-size: 13px; margin-bottom: 24px; }}
-  .score-badge {{ background: #1A2204; border: 1px solid #3E520A; color: #D5FF40; padding: 12px 24px; border-radius: 8px; font-size: 28px; font-weight: 700; display: inline-block; }}
+  .score-badge {{ background: #1A2204; border: 1px solid #3E520A; color: #D5FF40; padding: 12px 24px; border-radius: 8px; font-size: 28px; font-weight: 700; display: inline-block; font-variant-numeric: tabular-nums; }}
   .grid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }}
   .pillar {{ background: #0E0E0D; border: 1px solid #1F1F1D; border-radius: 8px; padding: 16px; text-align: center; }}
   .pillar-name {{ font-size: 11px; color: #6E7179; margin-bottom: 4px; }}
-  .pillar-val {{ font-size: 18px; font-weight: 600; color: #FFFFFF; }}
+  .pillar-val {{ font-size: 18px; font-weight: 600; color: #FFFFFF; font-variant-numeric: tabular-nums; }}
   .meta {{ color: #6E7179; font-size: 11px; margin-top: 32px; border-top: 1px solid #1F1F1D; padding-top: 16px; }}
 </style>
 </head>
 <body>
   <div class="cert-box">
-    <div class="title">VOCALSENSE AI — RESMI EVALUASI VOKAL</div>
-    <div class="subtitle">ID Transkrip: VS-EVAL-{report.id} • Penyanyi: {safe_name} ({safe_email})</div>
+    <div class="title">VocalSense AI - Laporan Resmi Evaluasi Vokal</div>
+    <div class="subtitle">ID Transkrip: VS-EVAL-{report.id}, Penyanyi: {safe_name} ({safe_email})</div>
     
     <div>
-      <div class="score-badge">SKOR AKURASI: {report.overall_score}%</div>
+      <div class="score-badge">Skor Akurasi: {report.overall_score}%</div>
     </div>
 
     <div class="grid">
-      <div class="pillar"><div class="pillar-name">PITCH ACCURACY</div><div class="pillar-val">{report.pitch_accuracy}%</div></div>
-      <div class="pillar"><div class="pillar-name">PITCH STABILITY</div><div class="pillar-val">{report.stability}%</div></div>
-      <div class="pillar"><div class="pillar-name">VIBRATO CONTROL</div><div class="pillar-val">{report.vibrato}%</div></div>
-      <div class="pillar"><div class="pillar-name">RESONANCE</div><div class="pillar-val">{report.resonance}%</div></div>
-      <div class="pillar"><div class="pillar-name">BREATH SUPPORT</div><div class="pillar-val">{report.breath_support}%</div></div>
-      <div class="pillar"><div class="pillar-name">DURASI REKAMAN</div><div class="pillar-val">{safe_dur:.1f}s</div></div>
+      <div class="pillar"><div class="pillar-name">Akurasi Nada</div><div class="pillar-val">{report.pitch_accuracy}%</div></div>
+      <div class="pillar"><div class="pillar-name">Stabilitas Nada</div><div class="pillar-val">{report.stability}%</div></div>
+      <div class="pillar"><div class="pillar-name">Kontrol Vibrato</div><div class="pillar-val">{report.vibrato}%</div></div>
+      <div class="pillar"><div class="pillar-name">Resonansi</div><div class="pillar-val">{report.resonance}%</div></div>
+      <div class="pillar"><div class="pillar-name">Dukungan Napas</div><div class="pillar-val">{report.breath_support}%</div></div>
+      <div class="pillar"><div class="pillar-name">Durasi Rekaman</div><div class="pillar-val">{safe_dur:.1f}s</div></div>
     </div>
 
     <div class="meta">
-      Diverifikasi oleh VocalSense DSP Engine YIN v2.4 • Dicetak pada {datetime.now(timezone.utc).strftime("%d %B %Y %H:%M UTC")}
+      Diverifikasi oleh VocalSense DSP Engine YIN v2.4, dicetak pada {datetime.now(timezone.utc).strftime("%d %B %Y, %H:%M UTC")}
     </div>
   </div>
 </body>

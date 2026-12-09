@@ -13,7 +13,7 @@
                 <div class="w-8 h-8 rounded bg-zinc-900 text-white flex items-center justify-center font-black text-sm">VS</div>
                 <h1 class="text-2xl font-black tracking-tight text-zinc-900">VocalSense AI</h1>
               </div>
-              <p class="text-xs font-sans tabular-nums text-zinc-600 mt-1 tracking-wider">Sertifikasi Diagnostik Vokal dan Lembar Evaluasi Konservatori</p>
+              <p class="text-xs font-sans tabular-nums text-zinc-600 mt-1">Sertifikasi Diagnostik Vokal dan Lembar Evaluasi Konservatori</p>
             </div>
             <div class="text-right">
               <span class="inline-block px-3 py-1 bg-zinc-100 border border-zinc-700 text-zinc-900 text-xs font-sans tabular-nums font-bold rounded">
@@ -26,7 +26,7 @@
         </header>
 
         <section class="mb-4">
-          <h2 class="text-xs font-sans tabular-nums tracking-widest text-zinc-500 font-bold mb-2">1. Identitas Penyanyi dan Klasifikasi Vokal</h2>
+          <h2 class="text-xs font-sans tabular-nums text-zinc-500 font-bold mb-2">1. Identitas Penyanyi dan Klasifikasi Vokal</h2>
           <div class="grid grid-cols-4 gap-4 p-4 bg-zinc-50 border border-zinc-200 rounded text-xs font-sans tabular-nums">
             <div>
               <span class="text-zinc-500 block text-[10px]">Nama Vokalis</span>
@@ -48,7 +48,7 @@
         </section>
 
         <section class="mb-4">
-          <h2 class="text-xs font-sans tabular-nums tracking-widest text-zinc-500 font-bold mb-2">2. Hasil Uji Bio-Akustik 5 Pilar DSP</h2>
+          <h2 class="text-xs font-sans tabular-nums text-zinc-500 font-bold mb-2">2. Hasil Uji Bio-Akustik 5 Pilar DSP</h2>
           <div class="grid grid-cols-6 gap-2 text-center font-sans tabular-nums">
             <div class="p-3 border-2 border-zinc-900 bg-zinc-100 rounded">
               <span class="text-[10px] text-zinc-600 font-bold block">Skor Total</span>
@@ -84,7 +84,7 @@
         </section>
 
         <section class="mb-4 flex-1">
-          <h2 class="text-xs font-sans tabular-nums tracking-widest text-zinc-500 font-bold mb-2">3. Tabel Evaluasi Nada dan Deviasi Intonasi</h2>
+          <h2 class="text-xs font-sans tabular-nums text-zinc-500 font-bold mb-2">3. Tabel Evaluasi Nada dan Deviasi Intonasi</h2>
           <div class="border border-zinc-300 rounded overflow-hidden">
             <table class="w-full text-xs font-sans tabular-nums text-left">
               <thead class="bg-zinc-100 border-b border-zinc-300 text-zinc-700">
@@ -112,7 +112,7 @@
         <footer class="border-t-2 border-zinc-900 pt-3 mt-auto flex items-end justify-between text-xs font-sans tabular-nums text-zinc-600">
           <div>
             <p class="text-[10px] font-bold text-zinc-800">Sistem Evaluasi Akustik Otomatis VocalSense AI</p>
-            <p class="text-[9px] text-zinc-500">ID Sesi #{{ sessionId }} • Tanggal Evaluasi: {{ sessionDateFormatted }}</p>
+            <p class="text-[9px] text-zinc-500">ID Sesi #{{ sessionId }}, Tanggal Evaluasi: {{ sessionDateFormatted }}</p>
           </div>
           <div class="text-right">
             <span class="text-[10px] font-bold text-zinc-800 block">DSP Engine: YIN CMNDF + 3-Band FFT</span>
@@ -143,7 +143,8 @@
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
           <span class="font-bold text-xs text-white">VocalSense Studio</span>
-          <span class="text-[11px] text-[#A1A1AA] font-medium">• Rapor Diagnostik Bio-Akustik • Sesi Vokal #{{ sessionId || '01' }}</span>
+          <span class="text-[#52525B] text-xs">/</span>
+          <span class="text-[11px] text-[#A1A1AA] font-medium">Rapor Diagnostik Bio-Akustik (Sesi #{{ sessionId || '01' }})</span>
         </div>
       </div>
 
@@ -192,7 +193,7 @@
         <!-- Hdr_Row -->
         <div class="flex items-center gap-4">
           <div class="w-12 h-12 rounded-[8px] bg-[#191917] border border-[#282824] flex items-center justify-center shrink-0">
-            <span class="material-symbols-rounded text-[#D4FF40] text-[22px]">auto_awesome</span>
+            <span class="material-symbols-rounded text-[#D4FF40] text-[22px]">graphic_eq</span>
           </div>
           <div>
             <h2 class="text-xl font-bold text-white tracking-tight">Studio Rekam Siap Digunakan</h2>
@@ -210,16 +211,16 @@
 
         <!-- F_List -->
         <div class="flex flex-col gap-2.5 text-xs text-[#D4D4D8]">
-          <div class="flex items-start gap-2">
-            <span class="text-[#D4FF40] font-bold">•</span>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4FF40] shrink-0"></span>
             <span><strong>Deteksi Nada Otomatis:</strong> Mengenali perpindahan register vokal secara langsung</span>
           </div>
-          <div class="flex items-start gap-2">
-            <span class="text-[#D4FF40] font-bold">•</span>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4FF40] shrink-0"></span>
             <span><strong>Evaluasi Presisi:</strong> Mengukur akurasi nada hingga hitungan cents yang akurat</span>
           </div>
-          <div class="flex items-start gap-2">
-            <span class="text-[#D4FF40] font-bold">•</span>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D4FF40] shrink-0"></span>
             <span><strong>Rekomendasi Latihan:</strong> Materi latihan harian yang disesuaikan dengan kebutuhan vokal Anda</span>
           </div>
         </div>
@@ -265,16 +266,16 @@
 
         <!-- D_List -->
         <div class="flex flex-col gap-2.5 text-xs text-[#D4D4D8]">
-          <div class="flex items-start gap-2">
-            <span class="text-[#F59E0B] font-bold">•</span>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#F59E0B] shrink-0"></span>
             <span><strong>Durasi Minimal:</strong> 5 detik bernyanyi atau latihan kontinu</span>
           </div>
-          <div class="flex items-start gap-2">
-            <span class="text-[#38BDF8] font-bold">•</span>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#38BDF8] shrink-0"></span>
             <span><strong>Tips Bernyanyi:</strong> Ambil napas rileks dan tahan satu nada penuh</span>
           </div>
-          <div class="flex items-start gap-2">
-            <span class="text-[#D5FF40] font-bold">•</span>
+          <div class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
             <span><strong>Posisi Mikrofon:</strong> Posisikan perangkat sekitar 15–20 cm dari mulut Anda</span>
           </div>
         </div>
@@ -323,11 +324,9 @@
             {{ calmPredicateText }}
           </div>
           
-          <div class="text-xs text-[#A1A1AA] font-medium flex items-center gap-1.5 flex-wrap">
-            <span class="text-[#D4FF40] font-semibold">{{ pitchAccuracy }}% Nada In-Tune</span>
-            <span>•</span>
-            <span>Durasi {{ formatTimePrecise(totalDuration) }}</span>
-            <span>•</span>
+          <div class="text-xs text-[#A1A1AA] font-medium flex items-center gap-x-3 gap-y-1 flex-wrap">
+            <span class="text-[#D4FF40] font-semibold"><span class="font-mono tabular-nums">{{ pitchAccuracy }}%</span> Nada In-Tune</span>
+            <span>Durasi <span class="font-mono tabular-nums text-white">{{ formatTimePrecise(totalDuration) }}</span></span>
             <span>Rentang {{ tessituraRangeLabel }}</span>
           </div>
 
@@ -450,7 +449,7 @@
                 class="absolute bottom-2 right-2 z-20 w-[210px] bg-[#141413] border border-[#282824] rounded-[6px] p-2.5 shadow-2xl text-[10px] space-y-1.5"
               >
                 <div class="font-bold text-white text-xs">Detail Pilar: Akurasi Nada</div>
-                <div class="text-[#D4FF40] font-semibold text-[11px]">Skor: {{ pitchAccuracy }}% • {{ pitchAccuracy >= 80 ? 'Memenuhi Standar' : 'Perlu Latihan' }}</div>
+                <div class="text-[#D4FF40] font-semibold text-[11px]">Skor <span class="font-mono tabular-nums">{{ pitchAccuracy }}%</span> ({{ pitchAccuracy >= 80 ? 'Memenuhi Standar' : 'Perlu Latihan' }})</div>
                 <div class="h-px bg-[#282824] w-full"></div>
                 <div class="space-y-1 text-[#A1A1AA]">
                   <div class="flex justify-between">
@@ -485,9 +484,9 @@
             <div class="flex items-center justify-between text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="font-medium text-white">Akurasi Nada</span>
-                <span class="text-[#A1A1AA] text-[11px]">• Deviasi ±{{ avgPitchCents.toFixed(1) }} sen</span>
+                <span class="text-[#A1A1AA] text-[11px]">(Deviasi ±{{ avgPitchCents.toFixed(1) }} sen)</span>
               </div>
-              <span class="font-bold text-xs" :class="pitchAccuracy >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ pitchAccuracy }}%</span>
+              <span class="font-bold font-mono tabular-nums text-xs" :class="pitchAccuracy >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ pitchAccuracy }}%</span>
             </div>
             <div class="h-[3px] bg-[#191917] rounded-full overflow-hidden">
               <div class="h-full rounded-full" :class="pitchAccuracy >= 80 ? 'bg-[#D4FF40]' : 'bg-[#F49E0B]'" :style="{ width: `${pitchAccuracy}%` }"></div>
@@ -499,9 +498,9 @@
             <div class="flex items-center justify-between text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="font-medium text-white">Stabilitas Pitch</span>
-                <span class="text-[#A1A1AA] text-[11px]">• Bebas Micro-Jitter</span>
+                <span class="text-[#A1A1AA] text-[11px]">(Bebas Micro-Jitter)</span>
               </div>
-              <span class="font-bold text-xs" :class="pitchStability >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ pitchStability }}%</span>
+              <span class="font-bold font-mono tabular-nums text-xs" :class="pitchStability >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ pitchStability }}%</span>
             </div>
             <div class="h-[3px] bg-[#191917] rounded-full overflow-hidden">
               <div class="h-full rounded-full" :class="pitchStability >= 80 ? 'bg-[#D4FF40]' : 'bg-[#F49E0B]'" :style="{ width: `${pitchStability}%` }"></div>
@@ -513,9 +512,9 @@
             <div class="flex items-center justify-between text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="font-medium text-white">Kualitas Vibrato</span>
-                <span class="text-[#A1A1AA] text-[11px]">• {{ vibratoRateHz > 0 ? `Modulasi ${vibratoRateHz.toFixed(1)} Hz` : 'Nada Lurus' }}</span>
+                <span class="text-[#A1A1AA] text-[11px]">({{ vibratoRateHz > 0 ? `Modulasi ${vibratoRateHz.toFixed(1)} Hz` : 'Nada Lurus' }})</span>
               </div>
-              <span class="font-bold text-xs" :class="vibratoQuality >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ vibratoQuality }}%</span>
+              <span class="font-bold font-mono tabular-nums text-xs" :class="vibratoQuality >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ vibratoQuality }}%</span>
             </div>
             <div class="h-[3px] bg-[#191917] rounded-full overflow-hidden">
               <div class="h-full rounded-full" :class="vibratoQuality >= 80 ? 'bg-[#D4FF40]' : 'bg-[#F49E0B]'" :style="{ width: `${vibratoQuality}%` }"></div>
@@ -527,9 +526,9 @@
             <div class="flex items-center justify-between text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="font-medium text-white">Kontrol Napas</span>
-                <span class="text-[#A1A1AA] text-[11px]">• Support Diafragma</span>
+                <span class="text-[#A1A1AA] text-[11px]">(Support Diafragma)</span>
               </div>
-              <span class="font-bold text-xs" :class="breathSupport >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ breathSupport }}%</span>
+              <span class="font-bold font-mono tabular-nums text-xs" :class="breathSupport >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ breathSupport }}%</span>
             </div>
             <div class="h-[3px] bg-[#191917] rounded-full overflow-hidden">
               <div class="h-full rounded-full" :class="breathSupport >= 80 ? 'bg-[#D4FF40]' : 'bg-[#F49E0B]'" :style="{ width: `${breathSupport}%` }"></div>
@@ -541,9 +540,9 @@
             <div class="flex items-center justify-between text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="font-medium text-white">Resonansi</span>
-                <span class="text-[#A1A1AA] text-[11px]">• Seimbang F1-F2</span>
+                <span class="text-[#A1A1AA] text-[11px]">(Seimbang F1-F2)</span>
               </div>
-              <span class="font-bold text-xs" :class="resonance >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ resonance }}%</span>
+              <span class="font-bold font-mono tabular-nums text-xs" :class="resonance >= 80 ? 'text-[#D4FF40]' : 'text-[#F49E0B]'">{{ resonance }}%</span>
             </div>
             <div class="h-[3px] bg-[#191917] rounded-full overflow-hidden">
               <div class="h-full rounded-full" :class="resonance >= 80 ? 'bg-[#D4FF40]' : 'bg-[#F49E0B]'" :style="{ width: `${resonance}%` }"></div>
@@ -578,14 +577,14 @@
             <!-- Tile_Stab -->
             <div class="min-h-[58px] p-2 rounded-[4px] bg-[#141413] border border-[#282824] flex flex-col justify-between">
               <span class="text-[10px] text-[#A1A1AA]">Stabilitas Laring</span>
-              <span class="text-xs font-bold text-[#D4FF40] leading-tight my-0.5">{{ jitterPct.toFixed(2) }}% Jitter • {{ shimmerPct.toFixed(2) }}% Shimmer</span>
+              <span class="text-xs font-bold text-[#D4FF40] leading-tight my-0.5"><span class="font-mono tabular-nums">{{ jitterPct.toFixed(2) }}%</span> Jitter, <span class="font-mono tabular-nums">{{ shimmerPct.toFixed(2) }}%</span> Shimmer</span>
               <span class="text-[10px] text-[#A1A1AA]">{{ medianF0Hz > 0 ? `Median F0: ${medianF0Hz.toFixed(1)} Hz` : 'Belum ada sinyal F0' }}</span>
             </div>
             <!-- Tile_Vibr -->
             <div class="min-h-[58px] p-2 rounded-[4px] bg-[#141413] border border-[#282824] flex flex-col justify-between">
               <span class="text-[10px] text-[#A1A1AA]">Vibrato dan Fonasi</span>
               <span class="text-xs font-bold text-[#D4FF40] leading-tight my-0.5">
-                {{ vibratoRateHz > 0 ? `${vibratoRateHz.toFixed(1)} Hz • ±${Math.round(vibratoExtentCents)} sen` : 'Nada Lurus (0 Hz)' }}
+                {{ vibratoRateHz > 0 ? `${vibratoRateHz.toFixed(1)} Hz (±${Math.round(vibratoExtentCents)} sen)` : 'Nada Lurus (0 Hz)' }}
               </span>
               <span class="text-[10px] text-[#A1A1AA]">Voiced Time: {{ voicedSecondsDisplay }}s</span>
             </div>
@@ -614,7 +613,7 @@
 
         <!-- 5. Tip_Box (CARDLESS: No enclosing card border, sits freely) -->
         <div class="flex items-start gap-2.5 shrink-0 py-1">
-          <span class="material-symbols-rounded text-[#D4FF40] text-[16px] shrink-0 mt-0.5">auto_awesome</span>
+          <span class="material-symbols-rounded text-[#D4FF40] text-[16px] shrink-0 mt-0.5">tips_and_updates</span>
           <div class="flex-1 min-w-0">
             <span class="text-xs font-bold text-[#D4FF40] block">Saran Instruktur DSP:</span>
             <p class="text-[10.5px] text-[#A1A1AA] leading-relaxed mt-0.5">
@@ -635,7 +634,7 @@
           <!-- Left: Title & Sub -->
           <div>
             <h2 class="text-sm font-semibold text-white leading-none">Jalur Nada dan Sinkronisasi Audio</h2>
-            <p class="text-[11px] text-[#A1A1AA] mt-0.5">Visualisasi Nada Interaktif • Pelacakan Intonasi Real-time</p>
+            <p class="text-[11px] text-[#A1A1AA] mt-0.5">Visualisasi nada interaktif dan pelacakan intonasi real-time</p>
           </div>
 
           <!-- Right: Putar Audio + T_Chip -->
@@ -734,7 +733,7 @@
                 }"
                 @click.stop="seekToTime(blob.start)"
               >
-                <span class="truncate">{{ blob.note }} • {{ blob.register }}</span>
+                <span class="truncate">{{ blob.note }} ({{ blob.register }})</span>
                 <span class="text-[8.5px] opacity-90 ml-1 shrink-0">{{ blob.cents >= 0 ? '+' : '' }}{{ blob.cents.toFixed(1) }}c</span>
               </div>
 
@@ -750,7 +749,7 @@
 
           <!-- Wave_Lane (FigCraft Exact 1:1, 910x34px) -->
           <div class="h-[34px] bg-[#141413] border-t border-[#282824] px-3.5 flex items-center justify-start gap-3 text-xs text-[#A1A1AA] shrink-0">
-            <span class="w-[50px] shrink-0 text-[8.5px] font-bold tracking-wider text-[#A1A1AA]">AUDIO PCM</span>
+            <span class="w-[54px] shrink-0 text-[9px] font-semibold text-[#A1A1AA]">Audio PCM</span>
             <div class="flex-1 h-full flex items-center justify-between gap-[3px] py-1 px-1 overflow-hidden">
               <span
                 v-for="(h, i) in dynamicPcmBars"
@@ -777,7 +776,7 @@
                 :class="activeFilter === 'all' ? 'bg-[#D4FF40] text-[#0F0F0F] font-bold' : 'bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-white'"
                 @click="activeFilter = 'all'"
               >
-                Semua • {{ allCount }}
+                Semua ({{ allCount }})
               </button>
               <button
                 type="button"
@@ -785,7 +784,7 @@
                 :class="activeFilter === 'flat' ? 'bg-[#D4FF40] text-[#0F0F0F] font-bold' : 'bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-[#F49E0B]'"
                 @click="activeFilter = 'flat'"
               >
-                Hanya Flat • {{ flatCount }}
+                Hanya Flat ({{ flatCount }})
               </button>
               <button
                 type="button"
@@ -793,7 +792,7 @@
                 :class="activeFilter === 'sharp' ? 'bg-[#D4FF40] text-[#0F0F0F] font-bold' : 'bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-[#EE4444]'"
                 @click="activeFilter = 'sharp'"
               >
-                Hanya Sharp • {{ sharpCount }}
+                Hanya Sharp ({{ sharpCount }})
               </button>
             </div>
           </div>
@@ -825,7 +824,7 @@
               <div class="w-[110px] shrink-0 flex flex-col justify-center">
                 <span class="font-bold text-xs text-white">Nada {{ item.note }}</span>
                 <span class="text-xs font-semibold" :class="item.cents < 0 ? 'text-[#F49E0B]' : 'text-[#EE4444]'">
-                  {{ item.cents > 0 ? `+${item.cents}` : item.cents }} sen • {{ item.cents < 0 ? 'Flat' : 'Sharp' }}
+                  <span class="font-mono tabular-nums">{{ item.cents > 0 ? `+${item.cents}` : item.cents }}</span> sen ({{ item.cents < 0 ? 'Flat' : 'Sharp' }})
                 </span>
               </div>
 
@@ -835,7 +834,7 @@
                   {{ item.desc }}
                 </p>
                 <span v-if="isCueActive(item)" class="text-[11px] font-semibold text-[#D4FF40]">
-                  Sedang Diputar • Live Playback Sync
+                  Sedang Diputar (Live Playback Sync)
                 </span>
               </div>
 
@@ -846,7 +845,7 @@
                 @click.stop="openTargetedDrill(item)"
                 title="Buka Latihan Terarah"
               >
-                Latih Terarah →
+                Latih Terarah
               </button>
             </div>
           </div>
@@ -864,12 +863,12 @@
           :class="!hasSessionData && !isErrorState ? 'bg-[#F59E0B]' : (isErrorState ? 'bg-[#EE4444]' : 'bg-[#10B981]')"
         ></span>
         <span>{{ isCloudVerified ? 'Rapor Terverifikasi dan Tersimpan di Database' : 'Pratinjau Rapor Sesi Lokal' }}</span>
-        <span v-if="hasSessionData" class="text-[#52525B] hidden sm:inline">• ID: #{{ sessionId }}</span>
-        <span v-else class="text-[#52525B] hidden sm:inline">• Status: {{ isErrorState ? 'Evaluasi Gagal (< 5.0s)' : 'Belum Ada Data Rekaman' }}</span>
-        <span class="text-[#52525B] hidden sm:inline">• DSP McLeod YIN v2.4</span>
+        <span v-if="hasSessionData" class="text-[#52525B] hidden sm:inline">/ ID #{{ sessionId }}</span>
+        <span v-else class="text-[#52525B] hidden sm:inline">/ Status: {{ isErrorState ? 'Evaluasi Gagal (< 5.0s)' : 'Belum Ada Data Rekaman' }}</span>
+        <span class="text-[#52525B] hidden sm:inline">/ DSP McLeod YIN v2.4</span>
       </div>
       <div class="hidden md:block text-[10px] text-[#52525B]">
-        Mesin Analisis: DSP YIN v2.4 • WebAudio FFT 60 FPS • Standar Konservatori Musik
+        Mesin Analisis: DSP YIN v2.4, WebAudio FFT 60 FPS, Standar Konservatori Musik
       </div>
     </footer>
 
@@ -898,14 +897,14 @@
             class="w-7 h-7 rounded-[4px] bg-[#191917] border border-[#282824] hover:text-white text-[#A1A1AA] flex items-center justify-center cursor-pointer transition-colors"
             @click="showTargetedDrillModal = false"
           >
-            ✕
+            <span class="material-symbols-rounded text-[16px]">close</span>
           </button>
         </div>
 
         <div class="space-y-3">
           <div class="p-3.5 rounded-[6px] bg-[#191917] border border-[#282824] space-y-1">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#D4FF40]">Latihan 1 • Koreksi Pitch Melorot {{ selectedDrillNote || 'F#4' }}</span>
+              <span class="font-bold text-[#D4FF40]">Latihan 1: Koreksi Pitch Melorot {{ selectedDrillNote || 'F#4' }}</span>
               <span class="text-[#A1A1AA]">Durasi: 04:30 Menit</span>
             </div>
             <div class="text-xs font-semibold text-white">Solfeggio Interval Pentatonik</div>
@@ -916,7 +915,7 @@
 
           <div class="p-3.5 rounded-[6px] bg-[#191917] border border-[#282824] space-y-1">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#D4FF40]">Latihan 2 • Kontrol Resonansi Head Voice</span>
+              <span class="font-bold text-[#D4FF40]">Latihan 2: Kontrol Resonansi Head Voice</span>
               <span class="text-[#A1A1AA]">Durasi: 05:00 Menit</span>
             </div>
             <div class="text-xs font-semibold text-white">Lip Trill dan Resonansi Faring</div>
@@ -963,22 +962,22 @@
             class="w-7 h-7 rounded-[4px] bg-[#191917] border border-[#282824] hover:text-white text-[#A1A1AA] flex items-center justify-center cursor-pointer transition-colors"
             @click="showA4CertModal = false"
           >
-            ✕
+            <span class="material-symbols-rounded text-[16px]">close</span>
           </button>
         </div>
 
         <div class="bg-white text-zinc-900 rounded-[6px] p-6 border-2 border-zinc-800 shadow-lg space-y-4">
           <div class="flex items-center justify-between border-b-2 border-zinc-900 pb-2.5">
             <div>
-              <div class="text-[10px] font-bold text-zinc-500 tracking-wider">
+              <div class="text-[10px] font-bold text-zinc-500">
                 Institut Musik Bio-Akustik VocalSense
               </div>
               <div class="text-lg font-bold tracking-tight text-zinc-900">
                 Sertifikat Kelayakan Vokal
               </div>
             </div>
-            <div class="text-right text-[10px] font-bold text-zinc-600 font-mono">
-              NO. REG: VS-REC-{{ sessionId }}
+            <div class="text-right text-[10px] font-semibold text-zinc-600 tabular-nums">
+              No. Reg: VS-REC-{{ sessionId }}
             </div>
           </div>
 
@@ -988,7 +987,7 @@
               {{ user ? user.name : 'Vokalis VocalSense' }}
             </div>
             <div class="text-[11px] font-semibold text-zinc-700">
-              Klasifikasi Vokal: {{ vocalFachDisplay }} • Rentang Nada: {{ tessituraRangeLabel }}
+              Klasifikasi Vokal: {{ vocalFachDisplay }}, Rentang Nada: {{ tessituraRangeLabel }}
             </div>
             <p class="text-[11px] text-zinc-600 leading-relaxed pt-1">
               Telah menyelesaikan sesi evaluasi vokal komprehensif bio-akustik DSP YIN v2.4 dan meraih Skor Agregat <strong>{{ displayedScore }}</strong> dari 100 dengan predikat <strong>{{ calmPredicateText }}</strong>.
@@ -1021,7 +1020,7 @@
           <div class="flex items-center justify-between pt-2 border-t border-zinc-300 text-[10px] text-zinc-500">
             <div>
               <span class="font-bold text-zinc-700 block">Sistem Evaluasi Akustik Otomatis VocalSense AI</span>
-              <span>ID Sesi #{{ sessionId }} • {{ sessionDateFormatted }}</span>
+              <span>ID Sesi #{{ sessionId }}, {{ sessionDateFormatted }}</span>
             </div>
             <div class="text-right">
               <span class="font-bold text-zinc-800 block">DSP YIN CMNDF + 3-Band FFT</span>
@@ -1032,7 +1031,7 @@
 
         <div class="flex items-center justify-between pt-2">
           <span class="text-[11px] text-[#A1A1AA]">
-            Ukuran cetak 210 x 297 mm • Resolusi 300 DPI siap cetak
+            Ukuran cetak 210 x 297 mm, resolusi 300 DPI siap cetak
           </span>
           <div class="flex items-center gap-2">
             <button
@@ -1076,7 +1075,7 @@
             class="w-7 h-7 rounded-[4px] bg-[#191917] border border-[#282824] hover:text-white text-[#A1A1AA] flex items-center justify-center cursor-pointer transition-colors"
             @click="showExportModal = false"
           >
-            ✕
+            <span class="material-symbols-rounded text-[16px]">close</span>
           </button>
         </div>
 
@@ -1309,10 +1308,10 @@ const tessituraRangeLabel = computed(() => {
       if (minM === maxM) {
         return `${minNote} (1 Nada)`;
       }
-      return `${minNote} — ${maxNote} (${semitones} Semiton)`;
+      return `${minNote} - ${maxNote} (${semitones} Semiton)`;
     }
   }
-  return 'A3 — C5 (15 Semiton)';
+  return 'A3 - C5 (15 Semiton)';
 });
 
 const vocalFachDisplay = computed(() => {
@@ -1328,9 +1327,9 @@ const vocalFachDisplay = computed(() => {
 
 const calmPredicateText = computed(() => {
   const sc = displayedScore.value;
-  if (sc >= 90) return 'Sangat Baik • Standar Konservatori';
-  if (sc >= 80) return 'Baik • Kriteria Konservatori Terpenuhi';
-  if (sc >= 70) return 'Cukup • Perlu Stabilisasi Nada';
+  if (sc >= 90) return 'Sangat Baik (Standar Konservatori)';
+  if (sc >= 80) return 'Baik (Kriteria Konservatori Terpenuhi)';
+  if (sc >= 70) return 'Cukup (Perlu Stabilisasi Nada)';
   return 'Perlu Latihan Dasar Intonasi';
 });
 
@@ -1383,7 +1382,7 @@ const pedagogicalAdviceText = computed(() => {
       return recs.map(r => {
         if (typeof r === 'string') return r;
         return `${r.title ? r.title + ': ' : ''}${r.description || r.desc || ''}`;
-      }).filter(Boolean).join(' • ');
+      }).filter(Boolean).join('; ');
     } else if (typeof recs === 'string' && recs.trim().length > 0 && !recs.startsWith('[') && !recs.includes('G4 ke C5')) {
       return recs;
     }
@@ -1525,9 +1524,9 @@ const activeKeys16 = computed(() => {
     const name = `${noteLetter}${oct}`;
     const isBlack = [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
     let tag = null;
-    if (name === 'C5' || (name === 'G3' && minMidi < 45)) tag = 'HEAD';
-    else if (name === 'G4' || (name === 'C3' && minMidi < 40)) tag = 'MIX';
-    else if (name === 'C4' || (name === 'A2' && minMidi < 38)) tag = 'CHEST';
+    if (name === 'C5' || (name === 'G3' && minMidi < 45)) tag = 'Head';
+    else if (name === 'G4' || (name === 'C3' && minMidi < 40)) tag = 'Mix';
+    else if (name === 'C4' || (name === 'A2' && minMidi < 38)) tag = 'Chest';
     keys.push({ name, isBlack, midi: m, tag });
   }
 

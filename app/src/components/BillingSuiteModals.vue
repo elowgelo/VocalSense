@@ -17,8 +17,8 @@
           <div class="flex items-center gap-3.5">
             <img src="/favicon.svg" alt="VocalSense" class="w-7 h-7 object-contain" />
             <div class="h-4 w-px bg-white/[0.12]"></div>
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-              01 / Kapasitas Studio
+            <span class="text-[11px] font-medium text-[#A1A1AA]">
+              <span class="font-mono tabular-nums">01</span> / Kapasitas Studio
             </span>
           </div>
 
@@ -71,7 +71,7 @@
                 <span class="text-[15px] font-semibold text-white">{{ card.name }}</span>
                 <span
                   v-if="card.recommended"
-                  class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#D5FF40]"
+                  class="text-[11px] font-medium text-[#D5FF40]"
                 >
                   Populer
                 </span>
@@ -87,7 +87,7 @@
               </div>
 
               <div class="border-y border-white/[0.08] py-4 flex flex-col gap-1">
-                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8E8E93]">
+                <span class="text-[11px] font-medium text-[#8E8E93]">
                   Durasi Rekaman
                 </span>
                 <span class="text-[14px] font-semibold" :class="card.recommended ? 'text-[#D5FF40]' : 'text-white'">
@@ -123,7 +123,7 @@
         <!-- Footer Strip -->
         <div class="px-6 sm:px-9 py-4 border-t border-white/[0.08] bg-[#0A0B09] flex flex-wrap items-center justify-between gap-3 text-[11.5px] text-[#8E8E93]">
           <span>Pembayaran diproses aman melalui DOKU Checkout (Virtual Account, E-Wallet, Gerai Retail, dan QRIS).</span>
-          <span class="font-mono text-[11px] text-[#A1A1AA]">PPN 11% dihitung saat checkout</span>
+          <span class="text-[11px] text-[#A1A1AA]">PPN 11% dihitung saat checkout</span>
         </div>
       </div>
 
@@ -137,18 +137,18 @@
           <div class="flex items-center gap-3.5">
             <img src="/favicon.svg" alt="VocalSense" class="w-7 h-7 object-contain" />
             <div class="h-4 w-px bg-white/[0.12]"></div>
-            <div class="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em]">
+            <div class="flex items-center gap-2 text-[11.5px] font-medium">
               <button
                 type="button"
                 @click="step = 'pricing'"
                 class="text-[#8E8E93] hover:text-white transition-colors cursor-pointer"
               >
-                01 Paket
+                <span class="font-mono tabular-nums">01</span> Paket
               </button>
               <span class="text-white/20">/</span>
-              <span class="text-[#D5FF40]">02 Pembayaran</span>
+              <span class="text-[#D5FF40]"><span class="font-mono tabular-nums">02</span> Pembayaran</span>
               <span class="text-white/20 hidden sm:inline">/</span>
-              <span class="text-[#6E6E73] hidden sm:inline">03 Konfirmasi</span>
+              <span class="text-[#6E6E73] hidden sm:inline"><span class="font-mono tabular-nums">03</span> Konfirmasi</span>
             </div>
           </div>
 
@@ -213,7 +213,7 @@
                         <span class="text-[14px] font-semibold text-white">{{ ch.title }}</span>
                         <span
                           v-if="ch.tag"
-                          class="font-mono text-[10px] uppercase tracking-[0.12em] text-[#D5FF40]"
+                          class="text-[11px] font-medium text-[#D5FF40]"
                         >
                           {{ ch.tag }}
                         </span>
@@ -273,14 +273,14 @@
           <div class="bg-[#0A0B09] border-t lg:border-t-0 lg:border-l border-white/[0.08] p-6 sm:p-9 lg:p-10 flex flex-col justify-between gap-8">
             <div class="flex flex-col gap-6">
               <div>
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8E8E93]">
+                <span class="text-[11px] font-medium text-[#8E8E93]">
                   Ringkasan Tagihan
                 </span>
                 <div class="mt-2 flex items-baseline justify-between gap-3">
                   <h3 class="text-[18px] font-bold text-white">
                     VocalSense {{ selectedPlan?.name }}
                   </h3>
-                  <span class="font-mono text-[12px] text-[#D5FF40] shrink-0">
+                  <span class="text-[12px] font-medium text-[#D5FF40] shrink-0">
                     {{ billingCycle === 'yearly' ? '12 Bulan' : '1 Bulan' }}
                   </span>
                 </div>
@@ -312,7 +312,7 @@
               <!-- Oversized Tabular Total -->
               <div class="flex items-end justify-between gap-4">
                 <div>
-                  <span class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#8E8E93]">
+                  <span class="text-[11px] font-medium text-[#8E8E93]">
                     Total Dibayar
                   </span>
                   <div class="text-[11px] text-[#6E6E73] mt-0.5">Termasuk PPN 11%</div>
@@ -330,7 +330,7 @@
                     type="text"
                     placeholder="Kode promo (opsional)"
                     aria-label="Kode promo"
-                    class="w-full min-h-[40px] bg-transparent text-[12.5px] text-white placeholder:text-[#6E6E73] outline-none uppercase font-mono tracking-wider"
+                    class="w-full min-h-[40px] bg-transparent text-[12.5px] text-white placeholder:text-[#6E6E73] outline-none"
                   />
                   <button
                     type="button"
@@ -378,18 +378,18 @@
           <div class="flex items-center gap-3.5">
             <img src="/favicon.svg" alt="VocalSense" class="w-7 h-7 object-contain" />
             <div class="h-4 w-px bg-white/[0.12]"></div>
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D5FF40]">
+            <span class="text-[11.5px] font-semibold text-[#D5FF40]">
               DOKU Checkout
             </span>
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#8E8E93]">
+            <span class="text-[11px] text-[#8E8E93]">
               {{ activeTx.is_production ? 'Live' : 'Sandbox' }}
             </span>
           </div>
 
           <div class="flex items-center gap-4">
-            <div class="flex items-center gap-2 font-mono text-[12px] text-[#FBBF24] tabular-nums">
+            <div class="flex items-center gap-2 text-[12px] text-[#FBBF24]">
               <span class="material-symbols-rounded text-[16px]">schedule</span>
-              <span>Sisa waktu {{ formattedCountdown }}</span>
+              <span>Sisa waktu <span class="font-mono tabular-nums">{{ formattedCountdown }}</span></span>
             </div>
             <button
               type="button"
@@ -415,7 +415,7 @@
           <div class="relative p-7 sm:p-10 flex flex-col justify-between gap-8 bg-[radial-gradient(ellipse_at_top_left,rgba(213,255,64,0.06),transparent_55%)]">
             <div class="flex flex-col gap-7">
               <div>
-                <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8E8E93]">
+                <span class="text-[11px] font-medium text-[#8E8E93]">
                   Total Tagihan
                 </span>
                 <div class="mt-2 text-[42px] sm:text-[50px] font-bold tracking-tight text-white leading-none tabular-nums">
@@ -435,11 +435,11 @@
                 <div class="py-3 flex items-center justify-between gap-4">
                   <span class="text-[#8E8E93]">Referensi Order</span>
                   <div class="flex items-center gap-2">
-                    <span class="font-mono text-[12px] text-[#E4E4E7]">{{ activeTx.order_id }}</span>
+                    <span class="text-[12px] tabular-nums text-[#E4E4E7]">{{ activeTx.order_id }}</span>
                     <button
                       type="button"
                       @click="copyOrderId"
-                      class="h-8 px-2 rounded-[6px] border border-white/[0.1] hover:border-[#D5FF40] text-[11px] font-mono text-[#A1A1AA] hover:text-[#D5FF40] transition-colors cursor-pointer"
+                      class="h-8 px-2.5 rounded-[6px] border border-white/[0.1] hover:border-[#D5FF40] text-[11px] font-medium text-[#A1A1AA] hover:text-[#D5FF40] transition-colors cursor-pointer"
                     >
                       {{ copiedOrder ? 'Disalin' : 'Salin' }}
                     </button>
@@ -475,7 +475,7 @@
                 v-else
                 class="border-l-2 border-[#FBBF24] bg-[#FBBF24]/[0.08] px-4 py-3 text-[12px] text-[#FDE68A]"
               >
-                Kredensial <code class="font-mono">DOKU_CLIENT_ID</code> dan <code class="font-mono">DOKU_SECRET_KEY</code> belum aktif di <code class="font-mono">.env</code>.
+                Kredensial DOKU_CLIENT_ID dan DOKU_SECRET_KEY belum aktif di file .env.
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -511,11 +511,11 @@
             <div class="absolute inset-0 bg-gradient-to-b from-[#080908]/65 via-[#080908]/88 to-[#080908] pointer-events-none"></div>
 
             <div class="relative z-10 flex items-center justify-between gap-2">
-              <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#A1A1AA]">
+              <span class="text-[11px] font-medium text-[#A1A1AA]">
                 Alur Verifikasi
               </span>
-              <span class="font-mono text-[10.5px] text-[#D5FF40]">
-                Sinkronisasi 5 dtk
+              <span class="text-[11px] text-[#D5FF40]">
+                Sinkronisasi <span class="font-mono tabular-nums">5</span> dtk
               </span>
             </div>
 
@@ -525,7 +525,7 @@
                 :key="item.title"
                 class="py-4 first:pt-0 last:pb-0 grid grid-cols-[28px_1fr] gap-3 items-baseline"
               >
-                <span class="font-mono text-[11px] text-[#D5FF40]">0{{ idx + 1 }}</span>
+                <span class="font-mono tabular-nums text-[11px] text-[#D5FF40]">0{{ idx + 1 }}</span>
                 <div>
                   <div class="text-[13px] font-semibold text-white">{{ item.title }}</div>
                   <p class="text-[12px] text-[#A1A1AA] mt-0.5 leading-relaxed">{{ item.desc }}</p>
@@ -552,11 +552,11 @@
           <div class="flex items-center gap-3.5">
             <img src="/favicon.svg" alt="VocalSense" class="w-7 h-7 object-contain" />
             <div class="h-4 w-px bg-white/[0.12]"></div>
-            <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D5FF40]">
-              04 / Transaksi Selesai
+            <span class="text-[11.5px] font-semibold text-[#D5FF40]">
+              <span class="font-mono tabular-nums">04</span> / Transaksi Selesai
             </span>
           </div>
-          <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#D5FF40]">
+          <span class="text-[11.5px] font-medium text-[#D5FF40]">
             Lunas &amp; Terverifikasi
           </span>
         </div>
@@ -609,13 +609,13 @@
 
           <!-- Right Hairline Receipt Ledger -->
           <div class="border-t md:border-t-0 md:border-l border-white/[0.08] pt-6 md:pt-0 md:pl-9 flex flex-col justify-center">
-            <span class="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8E8E93] mb-3">
+            <span class="text-[11px] font-medium text-[#8E8E93] mb-3">
               Bukti Transaksi &amp; e-Faktur
             </span>
             <div class="divide-y divide-white/[0.07] text-[12.5px]">
               <div class="py-3 flex justify-between gap-4">
                 <span class="text-[#8E8E93]">ID Transaksi</span>
-                <span class="font-mono text-white">{{ activeTx.order_id }}</span>
+                <span class="tabular-nums text-white">{{ activeTx.order_id }}</span>
               </div>
               <div class="py-3 flex justify-between gap-4">
                 <span class="text-[#8E8E93]">Waktu</span>

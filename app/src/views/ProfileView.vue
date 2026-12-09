@@ -168,8 +168,8 @@
                 </div>
 
                 <div class="flex items-center gap-4 shrink-0">
-                  <span class="hidden sm:inline-block w-[138px] text-right text-[11px] text-[#A1A1AA] font-mono">
-                    Puncak {{ rec.peak_note }} • {{ rec.peak_freq_hz }} Hz
+                  <span class="hidden sm:inline-block w-[148px] text-right text-[11px] text-[#A1A1AA]">
+                    Puncak {{ rec.peak_note }} (<span class="font-mono tabular-nums">{{ rec.peak_freq_hz }}</span> Hz)
                   </span>
                   <span class="px-2.5 py-1 rounded-[6px] bg-[#1F2605] text-[#D5FF40] text-[11px] font-semibold tabular-nums">
                     {{ rec.pitch_accuracy }}% Akurasi
@@ -227,7 +227,7 @@
               <div class="flex items-center justify-between gap-2 py-2.5">
                 <span class="text-[#8E8E93]">Rentang Nada</span>
                 <span class="font-semibold text-white text-right">
-                  {{ profile.lowest_note && profile.highest_note ? `${profile.lowest_note} – ${profile.highest_note}` : 'Belum Diuji' }}{{ profile.vocal_range_octaves ? ` • ${profile.vocal_range_octaves} Oktaf` : '' }}
+                  {{ profile.lowest_note && profile.highest_note ? `${profile.lowest_note} - ${profile.highest_note}` : 'Belum Diuji' }}{{ profile.vocal_range_octaves ? ` (${profile.vocal_range_octaves} Oktaf)` : '' }}
                 </span>
               </div>
               <div class="flex items-center justify-between gap-2 py-2.5">
@@ -241,7 +241,7 @@
               <div class="flex items-center justify-between gap-2 py-2.5">
                 <span class="text-[#8E8E93]">Keseimbangan Resonansi</span>
                 <span class="font-semibold text-white text-right">
-                  {{ stats.resonance_balance.chest_pct }}% Chest • {{ stats.resonance_balance.head_pct }}% Head
+                  <span class="font-mono tabular-nums">{{ stats.resonance_balance.chest_pct }}%</span> Chest / <span class="font-mono tabular-nums">{{ stats.resonance_balance.head_pct }}%</span> Head
                 </span>
               </div>
             </div>
@@ -361,7 +361,7 @@
                   >
                     {{ item.badge }}
                   </span>
-                  <span class="text-[11px] text-[#8E8E93] font-mono w-[68px] text-right tabular-nums">
+                  <span class="text-[11px] text-[#8E8E93] w-[68px] text-right tabular-nums">
                     {{ item.date_label }}
                   </span>
                 </div>
@@ -459,7 +459,7 @@ const heroSubtitle = computed(() => {
   } else {
     parts.push('Rentang Belum Diuji');
   }
-  return parts.join(' • ');
+  return parts.join(', ');
 });
 
 const resolvedBio = computed(() => {

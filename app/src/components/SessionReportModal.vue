@@ -207,14 +207,14 @@ function fmtMMSS(sec) {
 
 const formatBadgeText = computed(() => {
   const rep = report.value;
-  if (!rep) return 'DSP Telemetri • 44.1 kHz';
+  if (!rep) return 'DSP Telemetri (44.1 kHz)';
   const kHz = ((Number(rep.sample_rate) || 44100) / 1000).toFixed(1);
   const url = String(rep.audio_url || '').toLowerCase();
-  if (url.endsWith('.wav')) return `WAV Audio • ${kHz} kHz`;
-  if (url.endsWith('.ogg')) return `OGG Audio • ${kHz} kHz`;
-  if (url.endsWith('.mp3')) return `MP3 Audio • ${kHz} kHz`;
-  if (url) return `WebM Audio • ${kHz} kHz`;
-  return `DSP Telemetri • ${kHz} kHz`;
+  if (url.endsWith('.wav')) return `WAV Audio (${kHz} kHz)`;
+  if (url.endsWith('.ogg')) return `OGG Audio (${kHz} kHz)`;
+  if (url.endsWith('.mp3')) return `MP3 Audio (${kHz} kHz)`;
+  if (url) return `WebM Audio (${kHz} kHz)`;
+  return `DSP Telemetri (${kHz} kHz)`;
 });
 
 const overallScore = computed(() => Number(report.value?.overall_score ?? 0));
@@ -261,25 +261,30 @@ const pillarRows = computed(() => {
   const resKhz = (resonanceScore.value * 0.032).toFixed(1);
   return [
     {
-      label: `Akurasi Nada • Deviasi rata-rata ±${avgCentsDisplay.value} sen`,
+      title: 'Akurasi Nada',
+      detail: `Deviasi rata-rata ±${avgCentsDisplay.value} sen`,
       value: pitchAccuracy.value,
     },
     {
-      label: stabilityScore.value >= 80
-        ? 'Stabilitas Laring • Bebas dari tremor tak terkendali'
-        : `Stabilitas Laring • Mikro-jitter ${jitterPct}% terdeteksi`,
+      title: 'Stabilitas Laring',
+      detail: stabilityScore.value >= 80
+        ? 'Bebas dari tremor tak terkendali'
+        : `Mikro-jitter ${jitterPct}% terdeteksi`,
       value: stabilityScore.value,
     },
     {
-      label: `Vibrato Natural • Modulasi frekuensi ${vibHz} Hz ${vibratoScore.value >= 75 ? 'teratur' : 'fluktuatif'}`,
+      title: 'Vibrato Natural',
+      detail: `Modulasi frekuensi ${vibHz} Hz ${vibratoScore.value >= 75 ? 'teratur' : 'fluktuatif'}`,
       value: vibratoScore.value,
     },
     {
-      label: `Kontrol Napas • Dukungan subglotal ${Math.round(breathSupport.value)}% sustain`,
+      title: 'Kontrol Napas',
+      detail: `Dukungan subglotal ${Math.round(breathSupport.value)}% sustain`,
       value: breathSupport.value,
     },
     {
-      label: `Resonansi Vokal • Proyeksi harmonik ${resKhz} kHz F1–F3`,
+      title: 'Resonansi Vokal',
+      detail: `Proyeksi harmonik ${resKhz} kHz F1-F3`,
       value: resonanceScore.value,
     },
   ];
@@ -398,7 +403,7 @@ onUnmounted(() => {
               Rapor Sesi Vokal #{{ report.id }}
             </span>
             <span v-if="isLoadingDetail" class="text-[9.5px] text-[#A1A1AA] animate-pulse">
-              • Menyinkronkan DB...
+              Menyinkronkan DB...
             </span>
           </div>
           <h3 class="text-[15px] font-bold text-white truncate">
@@ -498,8 +503,11 @@ onUnmounted(() => {
           <div class="flex flex-col gap-2">
             <div v-for="(row, idx) in pillarRows" :key="'pillar_' + idx" class="flex flex-col gap-1.5">
               <div class="flex items-center justify-between gap-3">
-                <span class="text-[10.5px] text-[#C0C2B8] truncate">{{ row.label }}</span>
-                <span class="text-[11px] font-bold text-[#D5FF40] tabular-nums shrink-0">
+                <div class="text-[10.5px] truncate">
+                  <span class="text-white font-medium">{{ row.title }}</span>
+                  <span class="text-[#A1A1AA] ml-1.5">{{ row.detail }}</span>
+                </div>
+                <span class="text-[11px] font-bold text-[#D5FF40] font-mono tabular-nums shrink-0">
                   {{ row.value.toFixed(1) }}%
                 </span>
               </div>

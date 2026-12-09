@@ -16,7 +16,7 @@
         <div class="flex items-center justify-between border-b border-[#262622] pb-3.5 gap-3">
           <div class="flex items-center gap-2 flex-wrap">
             <h3 class="text-[14px] font-bold text-white">Detail Pengguna dan Penyesuaian Paket</h3>
-            <span v-if="activeUser" class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] font-mono text-[#C4C7BA]">
+            <span v-if="activeUser" class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] tabular-nums text-[#C4C7BA]">
               {{ activeUser.id }}
             </span>
           </div>
@@ -32,7 +32,7 @@
 
         <!-- Optional User Selector when opened from toolbar -->
         <div v-if="allowUserSwitch && allUsers.length > 0" class="space-y-1.5">
-          <label class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <label class="text-[11px] font-medium text-[#A1A1AA]">
             Pilih Akun Vokalis Target
           </label>
           <select
@@ -41,7 +41,7 @@
             class="w-full h-9 bg-[#0D0D0C] border border-[#282824] rounded-[8px] px-3 text-xs text-white focus:outline-none focus:border-[#D5FF40]"
           >
             <option v-for="u in allUsers" :key="u.raw_id" :value="u.raw_id">
-              {{ u.id }} — {{ u.name }} ({{ u.email }}) [{{ u.tier }}]
+              {{ u.id }} - {{ u.name }} ({{ u.email }}) [{{ u.tier }}]
             </option>
           </select>
         </div>
@@ -54,8 +54,9 @@
             </div>
             <div class="min-w-0">
               <div class="text-[13.5px] font-semibold text-white truncate">{{ activeUser.name }}</div>
-              <div class="text-[11px] text-[#8E8E93] truncate">
-                {{ activeUser.email }} • Terdaftar {{ activeUser.joined }}
+              <div class="text-[11px] text-[#8E8E93] flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                <span class="truncate">{{ activeUser.email }}</span>
+                <span class="text-[#6E6E73]">Terdaftar {{ activeUser.joined }}</span>
               </div>
               <div class="text-[11px] text-[#C4C7BA] truncate">
                 Fach: {{ activeUser.fach }} ({{ activeUser.pitch_stability }} In-Tune)
@@ -82,7 +83,7 @@
 
         <!-- Tier Cards -->
         <div class="space-y-2">
-          <div class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <div class="text-[11px] font-medium text-[#A1A1AA]">
             Pilih Tier Target Penyesuaian Manual
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -123,7 +124,7 @@
 
         <!-- Duration Mode -->
         <div class="space-y-2">
-          <div class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <div class="text-[11px] font-medium text-[#A1A1AA]">
             Durasi Penambahan Masa Aktif
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -145,7 +146,7 @@
 
         <!-- Audit Memo -->
         <div class="space-y-1.5">
-          <label class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <label class="text-[11px] font-medium text-[#A1A1AA]">
             Catatan Alasan Penyesuaian (Wajib Diisi)
           </label>
           <textarea
@@ -220,7 +221,7 @@
         <div class="flex items-center justify-between border-b border-[#262622] pb-3.5 gap-3">
           <div class="flex items-center gap-2 flex-wrap">
             <h3 class="text-[14px] font-bold text-white">Konfigurasi Parameter Sistem dan Mesin AI</h3>
-            <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] font-mono text-[#C4C7BA]">
+            <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] font-medium text-[#C4C7BA]">
               DSP Core v2.4
             </span>
           </div>
@@ -237,7 +238,7 @@
         <!-- Section 1: Visual Pitch Tolerance Reticle -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2 flex-wrap">
-            <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+            <span class="text-[11px] font-medium text-[#A1A1AA]">
               Ambang Batas Toleransi Pitch (Pitch Tolerance Window)
             </span>
             <span class="px-2.5 py-0.5 rounded-[5px] bg-[#1A2204] border border-[#3E520A] text-[10.5px] font-semibold text-[#D5FF40]">
@@ -262,11 +263,11 @@
                 class="h-full bg-[#1F2605] border-x border-[#D5FF40]/70 flex items-center justify-between px-2 transition-[width,left,transform,background-color,border-color] duration-150"
                 :style="{ width: `${reticleWidthPct}%` }"
               >
-                <span class="text-[10px] font-mono text-[#D5FF40]">-{{ localCfg.pitch_tolerance_cents }}</span>
-                <span class="text-[10px] font-semibold text-[#D5FF40] tracking-wide truncate px-1">
-                  ZONA IN-TUNE RESMI (±{{ localCfg.pitch_tolerance_cents }} CENTS)
+                <span class="text-[10px] font-mono tabular-nums text-[#D5FF40]">-{{ localCfg.pitch_tolerance_cents }}</span>
+                <span class="text-[10px] font-semibold text-[#D5FF40] truncate px-1">
+                  Zona in-tune resmi (<span class="font-mono tabular-nums">±{{ localCfg.pitch_tolerance_cents }}</span> cents)
                 </span>
-                <span class="text-[10px] font-mono text-[#D5FF40]">+{{ localCfg.pitch_tolerance_cents }}</span>
+                <span class="text-[10px] font-mono tabular-nums text-[#D5FF40]">+{{ localCfg.pitch_tolerance_cents }}</span>
               </div>
               <!-- Center 0-cent hairline -->
               <div class="absolute inset-y-0 left-1/2 w-[1px] bg-[#D5FF40]/40 pointer-events-none"></div>
@@ -281,7 +282,7 @@
               class="w-full accent-[#D5FF40] cursor-pointer"
             />
             <div class="text-[10px] text-[#A1A1AA] text-center">
-              Skala logaritmik 100 Cents per Semitone • Presisi floating point 64-bit
+              Skala logaritmik 100 cents per semitone dengan presisi floating point 64-bit
             </div>
           </div>
 
@@ -313,7 +314,7 @@
 
         <!-- Section 2: Free Tier Quotas -->
         <div class="space-y-2">
-          <div class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <div class="text-[11px] font-medium text-[#A1A1AA]">
             Batasan Penggunaan dan Kuota Paket Free
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -321,8 +322,8 @@
             <div class="rounded-[10px] bg-[#0D0D0C] border border-[#262622] p-3 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11.5px] font-medium text-[#C4C7BA]">Maksimal Durasi Lagu Free</span>
-                <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] text-[10px] font-mono text-[#D5FF40]">
-                  {{ (localCfg.free_tier_duration_limit / 60).toFixed(1) }} Menit
+                <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] text-[10px] text-[#D5FF40]">
+                  <span class="font-mono tabular-nums">{{ (localCfg.free_tier_duration_limit / 60).toFixed(1) }}</span> menit
                 </span>
               </div>
               <div class="flex items-center justify-between gap-2">
@@ -350,8 +351,8 @@
             <div class="rounded-[10px] bg-[#0D0D0C] border border-[#262622] p-3 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11.5px] font-medium text-[#C4C7BA]">Kuota Latihan Vokal Harian Free</span>
-                <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] text-[10px] font-mono text-[#D5FF40]">
-                  {{ localCfg.free_tier_daily_drills }} Sesi / Hari
+                <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] text-[10px] text-[#D5FF40]">
+                  <span class="font-mono tabular-nums">{{ localCfg.free_tier_daily_drills }}</span> sesi / hari
                 </span>
               </div>
               <div class="flex items-center justify-between gap-2">
@@ -379,7 +380,7 @@
 
         <!-- Section 3: DSP Compute Parameters -->
         <div class="space-y-2">
-          <div class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <div class="text-[11px] font-medium text-[#A1A1AA]">
             Parameter Komputasi dan Algoritma Audio
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -429,7 +430,7 @@
 
         <!-- Audit Reason -->
         <div class="space-y-1.5">
-          <label class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+          <label class="text-[11px] font-medium text-[#A1A1AA]">
             Catatan Alasan Perubahan (Wajib Diisi)
           </label>
           <textarea

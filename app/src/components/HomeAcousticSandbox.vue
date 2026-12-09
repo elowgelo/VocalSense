@@ -7,14 +7,14 @@
           class="w-2 h-2 rounded-full transition-colors"
           :class="isMicActive ? 'bg-[#D5FF40]' : (activeKeyMidi ? 'bg-[#D5FF40]/80' : 'bg-[#52525B]')"
         ></span>
-        <span class="text-xs font-mono font-medium text-white">
+        <span class="text-xs font-medium text-white">
           {{ isMicActive ? 'Live mic spectrum analyzer' : 'Interactive pitch & FFT sandbox' }}
         </span>
       </div>
 
       <div class="flex items-center gap-3">
-        <span class="hidden sm:inline text-xs font-mono text-[#A1A1AA]">
-          A4 = 440.0 Hz
+        <span class="hidden sm:inline text-xs text-[#A1A1AA]">
+          A4 = <span class="font-mono tabular-nums">440.0</span> Hz
         </span>
         <button
           type="button"
@@ -45,29 +45,29 @@
         <!-- Left 4-col: High-Contrast Precision Readout -->
         <div class="lg:col-span-4 rounded-[12px] bg-[#0E0E0D] border border-white/[0.08] p-5 flex flex-col justify-between gap-4">
           <div class="flex items-baseline justify-between">
-            <span class="text-xs font-mono text-[#A1A1AA]">Nada aktif</span>
-            <span class="text-xs font-mono text-[#D5FF40]">
+            <span class="text-xs text-[#A1A1AA]">Nada aktif</span>
+            <span class="text-xs font-medium text-[#D5FF40]">
               {{ isMicActive ? 'Mic input' : 'Synth ref' }}
             </span>
           </div>
 
           <div class="flex items-baseline gap-2 py-2">
-            <span class="text-5xl sm:text-6xl font-semibold font-mono tracking-tight text-white leading-none">
+            <span class="text-5xl sm:text-6xl font-semibold tracking-tight text-white leading-none">
               {{ displayNote }}
             </span>
-            <span class="text-lg font-mono text-[#D5FF40] font-medium">
+            <span class="text-lg text-[#D5FF40] font-medium" :class="displayFreq > 0 ? 'font-mono tabular-nums' : ''">
               {{ displayFreq > 0 ? `${displayFreq.toFixed(1)} Hz` : 'Siaga' }}
             </span>
           </div>
 
           <!-- Precision Cents Bar -->
           <div class="flex flex-col gap-2">
-            <div class="flex justify-between text-[11px] font-mono text-[#A1A1AA]">
-              <span>-50¢</span>
-              <span :class="Math.abs(displayCents) <= 15 && displayFreq > 0 ? 'text-[#D5FF40] font-medium' : 'text-[#C4C7BA]'">
+            <div class="flex justify-between text-[11px] text-[#A1A1AA]">
+              <span class="font-mono tabular-nums">-50¢</span>
+              <span :class="[Math.abs(displayCents) <= 15 && displayFreq > 0 ? 'text-[#D5FF40] font-medium' : 'text-[#C4C7BA]', displayFreq > 0 ? 'font-mono tabular-nums' : '']">
                 {{ displayFreq > 0 ? `${displayCents > 0 ? '+' : ''}${displayCents} sen` : 'Klik tuts atau nyanyi' }}
               </span>
-              <span>+50¢</span>
+              <span class="font-mono tabular-nums">+50¢</span>
             </div>
             <div class="h-2.5 rounded-[4px] bg-[#191917] border border-white/[0.08] relative overflow-hidden">
               <div class="absolute left-[34%] right-[34%] top-0 bottom-0 bg-[#D5FF40]/12 border-x border-[#D5FF40]/30"></div>
@@ -83,7 +83,7 @@
 
         <!-- Right 8-col: Real-Time 32-Band FFT Spectrum + Waveform Canvas -->
         <div class="lg:col-span-8 rounded-[12px] bg-[#0E0E0D] border border-white/[0.08] p-3 relative min-h-[212px] flex flex-col">
-          <div class="flex items-center justify-between px-2 pb-2 text-[11px] font-mono text-[#A1A1AA]">
+          <div class="flex items-center justify-between px-2 pb-2 text-[11px] text-[#A1A1AA]">
             <span>Spektrum frekuensi &amp; gelombang audio</span>
             <span>{{ isMicActive ? '48 kHz live' : 'Klik tuts piano di bawah' }}</span>
           </div>
@@ -97,7 +97,7 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between text-xs text-[#A1A1AA]">
           <span>Keyboard referensi (C4 hingga C5): klik tuts untuk mendengar nada murni</span>
-          <span class="font-mono text-[#C4C7BA]">Web Audio synth</span>
+          <span class="text-[#C4C7BA]">Web Audio synth</span>
         </div>
 
         <div class="relative w-full h-[96px] sm:h-[108px] select-none rounded-[8px] overflow-hidden border border-white/[0.08] bg-[#0E0E0D]">
@@ -114,8 +114,8 @@
                 ? 'bg-[#D5FF40] text-[#0E0E0D]'
                 : 'bg-[#191917] hover:bg-[#22221F] text-[#C4C7BA]'"
             >
-              <span class="text-xs font-mono font-medium">{{ key.label }}</span>
-              <span class="text-[10px] font-mono opacity-75">{{ key.solfege }}</span>
+              <span class="text-xs font-medium">{{ key.label }}</span>
+              <span class="text-[10px] opacity-75">{{ key.solfege }}</span>
             </button>
           </div>
 
@@ -132,7 +132,7 @@
               : 'bg-[#0E0E0D] hover:bg-[#141413] text-[#A1A1AA]'"
             :style="{ left: `${bKey.leftPct}%` }"
           >
-            <span class="text-[10px] font-mono font-medium">{{ bKey.label }}</span>
+            <span class="text-[10px] font-medium">{{ bKey.label }}</span>
           </button>
         </div>
       </div>

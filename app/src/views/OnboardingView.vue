@@ -87,7 +87,7 @@ async function initAudioEngine(preferredDeviceId = null) {
     const settings = activeTrack ? activeTrack.getSettings() : {};
     sampleRateKhz.value = Math.round((settings.sampleRate || audioCtx.sampleRate || 48000) / 1000);
     const channels = settings.channelCount || 1;
-    audioHardwareDetails.value = `Driver WebAudio DSP • ${sampleRateKhz.value} kHz, ${channels > 1 ? 'Stereo' : '1 Kanal Mono'}`;
+    audioHardwareDetails.value = `Driver WebAudio DSP (${sampleRateKhz.value} kHz, ${channels > 1 ? 'Stereo' : '1 Kanal Mono'})`;
 
     if (activeTrack && activeTrack.label) {
       selectedDeviceLabel.value = activeTrack.label;
@@ -331,69 +331,69 @@ function stopLivePitchTest() {
 const fachCards = [
   {
     name: 'Sopran',
-    span: 'Rentang: C4 – C6 • 262 – 1047 Hz',
-    passaggio: 'Primo: Eb5 • Secondo: F#5',
+    span: 'Rentang C4 - C6 (262 - 1047 Hz)',
+    passaggio: 'Primo Eb5, Secondo F#5',
     repertoire: 'Coloratura / Lirico / Soubrette',
     primoNote: 'Eb5 / 622 Hz',
     secondoNote: 'F#5 / 740 Hz',
-    tessitura: 'G4 – C6 (392 – 1047 Hz)',
+    tessitura: 'G4 - C6 (392 - 1047 Hz)',
     tolerance: '±10 cents',
-    drill: 'Solfeggio Bellini Soprano C4–C6',
+    drill: 'Solfeggio Bellini Soprano C4-C6',
   },
   {
     name: 'Mezzo-Sopran',
-    span: 'Rentang: A3 – A5 • 220 – 880 Hz',
-    passaggio: 'Primo: E4 • Secondo: F5',
+    span: 'Rentang A3 - A5 (220 - 880 Hz)',
+    passaggio: 'Primo E4, Secondo F5',
     repertoire: 'Drammatico / Rossini / Bel Canto',
     primoNote: 'E4 / 330 Hz',
     secondoNote: 'F5 / 698 Hz',
-    tessitura: 'C4 – A5 (262 – 880 Hz)',
+    tessitura: 'C4 - A5 (262 - 880 Hz)',
     tolerance: '±12 cents',
-    drill: 'Solfeggio Cantabile A3–E5',
+    drill: 'Solfeggio Cantabile A3-E5',
   },
   {
     name: 'Contralto',
-    span: 'Rentang: F3 – F5 • 175 – 699 Hz',
-    passaggio: 'Primo: D4 • Secondo: D5',
+    span: 'Rentang F3 - F5 (175 - 699 Hz)',
+    passaggio: 'Primo D4, Secondo D5',
     repertoire: 'Deep Alto / Baroque Cantatas',
     primoNote: 'D4 / 294 Hz',
     secondoNote: 'D5 / 587 Hz',
-    tessitura: 'A3 – F5 (220 – 699 Hz)',
+    tessitura: 'A3 - F5 (220 - 699 Hz)',
     tolerance: '±15 cents',
-    drill: 'Solfeggio Gravitas F3–D5',
+    drill: 'Solfeggio Gravitas F3-D5',
   },
   {
-    name: 'Tenor • Lyric / Spinto',
-    span: 'Rentang: C3 – C5 • 131 – 523 Hz',
-    passaggio: 'Primo: E4 • Secondo: A4',
+    name: 'Tenor (Lyric / Spinto)',
+    span: 'Rentang C3 - C5 (131 - 523 Hz)',
+    passaggio: 'Primo E4, Secondo A4',
     repertoire: 'Puccini / Verdi / Bel Canto Tenore',
     primoNote: 'E4 / 330 Hz',
     secondoNote: 'A4 / 440 Hz',
-    tessitura: 'C3 – C5 (131 – 523 Hz)',
+    tessitura: 'C3 - C5 (131 - 523 Hz)',
     tolerance: '±15 cents untuk repertoar tenor',
-    drill: 'Solfeggio Arpeggio C3–G4',
+    drill: 'Solfeggio Arpeggio C3-G4',
   },
   {
     name: 'Bariton',
-    span: 'Rentang: A2 – F4 • 110 – 349 Hz',
-    passaggio: 'Primo: B3 • Secondo: E4',
+    span: 'Rentang A2 - F4 (110 - 349 Hz)',
+    passaggio: 'Primo B3, Secondo E4',
     repertoire: 'Kavalierbariton / Lieder / Operatik',
     primoNote: 'B3 / 247 Hz',
     secondoNote: 'E4 / 330 Hz',
-    tessitura: 'C3 – E4 (131 – 330 Hz)',
+    tessitura: 'C3 - E4 (131 - 330 Hz)',
     tolerance: '±12 cents',
-    drill: 'Solfeggio Mozart Baritono A2–D4',
+    drill: 'Solfeggio Mozart Baritono A2-D4',
   },
   {
     name: 'Bass',
-    span: 'Rentang: E2 – E4 • 82 – 330 Hz',
-    passaggio: 'Primo: A3 • Secondo: D4',
+    span: 'Rentang E2 - E4 (82 - 330 Hz)',
+    passaggio: 'Primo A3, Secondo D4',
     repertoire: 'Basso Cantante / Basso Profondo',
     primoNote: 'A3 / 220 Hz',
     secondoNote: 'D4 / 294 Hz',
-    tessitura: 'G2 – C4 (98 – 262 Hz)',
+    tessitura: 'G2 - C4 (98 - 262 Hz)',
     tolerance: '±15 cents',
-    drill: 'Solfeggio Basso Profondo E2–C4',
+    drill: 'Solfeggio Basso Profondo E2-C4',
   },
 ];
 
@@ -489,7 +489,8 @@ onUnmounted(() => {
       <div class="w-full max-w-[1080px] flex items-center gap-2 mb-4 px-1">
         <span class="w-1 h-[18px] rounded-[2px] bg-[#D5FF40]"></span>
         <span class="text-[14px] font-bold text-white">VocalSense AI</span>
-        <span class="text-[12px] text-[#C0C2B8] font-normal">• Conservatory Workstation</span>
+        <span class="text-[#52525B] text-xs">/</span>
+        <span class="text-[12px] text-[#C0C2B8] font-normal">Conservatory Workstation</span>
       </div>
 
       <!-- =================================================================================== -->
@@ -528,7 +529,7 @@ onUnmounted(() => {
           <div class="flex items-center justify-between">
             <label class="text-[14px] font-semibold text-white flex items-center gap-2">
               <span>Perangkat Input Audio</span>
-              <span v-if="audioDevices.length > 0" class="text-[11px] text-[#A1A1AA] font-normal font-mono">
+              <span v-if="audioDevices.length > 0" class="text-[11px] text-[#A1A1AA] font-normal">
                 ({{ audioDevices.length }} perangkat terdeteksi)
               </span>
             </label>
@@ -536,7 +537,7 @@ onUnmounted(() => {
               class="px-3 py-1 text-[11px] font-bold rounded-full transition-colors shrink-0"
               :class="micConnected ? 'bg-[#D5FF40] text-[#191917]' : 'bg-[#EF4444]/20 text-[#EF4444] border border-[#EF4444]/40'"
             >
-              {{ micConnected ? 'Terhubung • Optimal' : 'Menghubungkan...' }}
+              {{ micConnected ? 'Terhubung (Optimal)' : 'Menghubungkan...' }}
             </span>
           </div>
 
@@ -559,13 +560,13 @@ onUnmounted(() => {
               <span class="text-[13px] font-medium text-white truncate">
                 {{ selectedDeviceLabel }}
               </span>
-              <span class="text-[11px] text-[#94A3B8] font-mono shrink-0">
+              <span class="text-[11px] text-[#94A3B8] shrink-0">
                 Default
               </span>
             </div>
           </div>
 
-          <div class="flex items-center justify-between text-[11px] text-[#94A3B8] px-1 font-mono">
+          <div class="flex items-center justify-between text-[11px] text-[#94A3B8] px-1">
             <span>{{ audioHardwareDetails }}</span>
             <button
               type="button"
@@ -588,7 +589,7 @@ onUnmounted(() => {
             </div>
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full" :class="vuLevel > -45 ? 'bg-[#D5FF40] animate-pulse' : 'bg-[#A1A1AA]'"></span>
-              <span class="text-[11px] font-mono font-medium" :class="vuLevel > -45 ? 'text-[#D5FF40]' : 'text-[#A1A1AA]'">
+              <span class="text-[11px] font-medium" :class="vuLevel > -45 ? 'text-[#D5FF40]' : 'text-[#A1A1AA]'">
                 {{ vuLevel > -45 ? 'Sinyal Aktif' : 'Senyap' }}
               </span>
             </div>
@@ -602,18 +603,18 @@ onUnmounted(() => {
                 :style="{ width: `${vuPercent}%` }"
               >
                 <span class="text-[11.5px] font-extrabold text-[#191917] whitespace-nowrap">
-                  {{ vuLevel }} dBFS • {{ vuLevel >= -22 && vuLevel <= -10 ? 'Optimal' : (vuLevel > -10 ? 'Keras' : 'Sensitif') }}
+                  <span class="font-mono tabular-nums">{{ vuLevel }}</span> dBFS ({{ vuLevel >= -22 && vuLevel <= -10 ? 'Optimal' : (vuLevel > -10 ? 'Keras' : 'Sensitif') }})
                 </span>
               </div>
             </div>
 
             <!-- VU Scale Legend [8589942170] -->
-            <div class="flex justify-between text-[11px] text-[#A1A1AA] font-mono px-1">
-              <span>-60 dBFS</span>
-              <span>-36 dBFS</span>
-              <span class="text-[#D5FF40] font-semibold">-18 dBFS • Ideal</span>
-              <span>-6 dBFS</span>
-              <span class="text-[#EF4444]">0 dBFS • Clip</span>
+            <div class="flex justify-between text-[11px] text-[#A1A1AA] px-1">
+              <span class="font-mono tabular-nums">-60 dBFS</span>
+              <span class="font-mono tabular-nums">-36 dBFS</span>
+              <span class="text-[#D5FF40] font-semibold"><span class="font-mono tabular-nums">-18</span> dBFS (Ideal)</span>
+              <span class="font-mono tabular-nums">-6 dBFS</span>
+              <span class="text-[#EF4444]"><span class="font-mono tabular-nums">0</span> dBFS (Clip)</span>
             </div>
           </div>
 
@@ -627,15 +628,15 @@ onUnmounted(() => {
             >
               <!-- Filled Rounded Mic Icon -->
               <span class="material-symbols-rounded text-[16px]">mic</span>
-              <span>{{ isCalibratingMic ? `Menganalisis... ${calibCountdown}s` : 'Uji Suara • 3 Detik' }}</span>
+              <span>{{ isCalibratingMic ? `Menganalisis... ${calibCountdown}s` : 'Uji Suara (3 Detik)' }}</span>
             </button>
 
             <!-- Calibration Result Status -->
-            <div v-if="calibResult" class="text-[11px] text-[#D5FF40] flex items-center gap-1.5 font-mono">
+            <div v-if="calibResult" class="text-[11px] text-[#D5FF40] flex items-center gap-1.5">
               <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">check_circle</span>
-              <span>Rata-rata: {{ calibResult.avgDb }} dBFS (Peak: {{ calibResult.peakDb }} dBFS) • {{ calibResult.status }}</span>
+              <span>Rata-rata <span class="font-mono tabular-nums">{{ calibResult.avgDb }}</span> dBFS, puncak <span class="font-mono tabular-nums">{{ calibResult.peakDb }}</span> dBFS ({{ calibResult.status }})</span>
             </div>
-            <div v-else class="text-[11px] text-[#A1A1AA] font-mono">
+            <div v-else class="text-[11px] text-[#A1A1AA]">
               Sensitivitas live aktif merespons suara ruangan.
             </div>
           </div>
@@ -646,18 +647,18 @@ onUnmounted(() => {
           <div class="flex flex-col justify-between">
             <span class="text-[13px] font-semibold text-white">Pemeriksaan Noise Floor</span>
             <p class="text-[12px] text-[#94A3B8] mt-1 leading-relaxed">
-              Noise floor terukur: <strong class="text-white">{{ measuredNoiseFloor }} dBFS</strong> • {{ measuredNoiseFloor < -42 ? 'Kamar Senyap' : 'Tingkat Derau Sedang' }}. Noise Gate adaptif aktif otomatis.
+              Noise floor terukur: <strong class="text-white font-mono tabular-nums">{{ measuredNoiseFloor }} dBFS</strong> ({{ measuredNoiseFloor < -42 ? 'Kamar Senyap' : 'Tingkat Derau Sedang' }}). Noise Gate adaptif aktif otomatis.
             </p>
           </div>
           <div class="flex flex-col justify-between">
             <div>
               <span class="text-[13px] font-semibold text-white">Latensi Audio Buffer</span>
               <p class="text-[12px] text-[#94A3B8] mt-1 leading-relaxed">
-                Buffer: {{ bufferSizeSamples }} samples • Latensi Terukur: {{ bufferLatencyMs }} ms. Pelacakan nada real-time aktif.
+                Buffer <span class="font-mono tabular-nums">{{ bufferSizeSamples }}</span> samples dengan latensi terukur <span class="font-mono tabular-nums">{{ bufferLatencyMs }}</span> ms. Pelacakan nada real-time aktif.
               </p>
             </div>
             <span class="text-[12px] font-bold text-[#D5FF40] mt-2 block">
-              Latensi Rendah ({{ bufferLatencyMs }} ms) • Siap Real-time
+              Latensi Rendah (<span class="font-mono tabular-nums">{{ bufferLatencyMs }}</span> ms), siap real-time
             </span>
           </div>
         </div>
@@ -739,7 +740,7 @@ onUnmounted(() => {
                 <span class="material-symbols-rounded text-[16px]">mic</span>
               </div>
               <div>
-                <span class="text-[13px] font-medium text-[#F8FAFC] block">Uji Jangkauan Vokal • 30 Detik (Live)</span>
+                <span class="text-[13px] font-medium text-[#F8FAFC] block">Uji Jangkauan Vokal Live (30 Detik)</span>
                 <span class="text-[11px] text-[#94A3B8] block leading-tight">Lantunkan vokal dari nada terendah ke tertinggi dengan pelacakan frekuensi real-time.</span>
               </div>
             </div>
@@ -793,42 +794,42 @@ onUnmounted(() => {
           <!-- Real-Time Pitch Detection HUD -->
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-[#191917] p-4 rounded-[8px] border border-[#282824]">
             <div class="flex flex-col">
-              <span class="text-[10px] font-mono text-[#A1A1AA]">Nada Terdeteksi</span>
+              <span class="text-[10.5px] text-[#A1A1AA]">Nada Terdeteksi</span>
               <span class="text-[22px] font-black text-[#D5FF40] mt-0.5">
                 {{ livePitchNote }}
               </span>
-              <span class="text-[11px] text-[#94A3B8] font-mono">
+              <span class="text-[11px] text-[#94A3B8]" :class="livePitchFreq > 0 ? 'font-mono tabular-nums' : ''">
                 {{ livePitchFreq > 0 ? `${livePitchFreq} Hz` : 'Menunggu vokal...' }}
               </span>
             </div>
 
             <div class="flex flex-col">
-              <span class="text-[10px] font-mono text-[#A1A1AA]">Nada Terendah</span>
+              <span class="text-[10.5px] text-[#A1A1AA]">Nada Terendah</span>
               <span class="text-[18px] font-bold text-white mt-0.5">
                 {{ testedLowestNote || '-' }}
               </span>
-              <span class="text-[11px] text-[#94A3B8] font-mono">
+              <span class="text-[11px] text-[#94A3B8] font-mono tabular-nums">
                 {{ testedLowestFreq > 0 ? `${testedLowestFreq} Hz` : '-' }}
               </span>
             </div>
 
             <div class="flex flex-col">
-              <span class="text-[10px] font-mono text-[#A1A1AA]">Nada Tertinggi</span>
+              <span class="text-[10.5px] text-[#A1A1AA]">Nada Tertinggi</span>
               <span class="text-[18px] font-bold text-white mt-0.5">
                 {{ testedHighestNote || '-' }}
               </span>
-              <span class="text-[11px] text-[#94A3B8] font-mono">
+              <span class="text-[11px] text-[#94A3B8] font-mono tabular-nums">
                 {{ testedHighestFreq > 0 ? `${testedHighestFreq} Hz` : '-' }}
               </span>
             </div>
 
             <div class="flex flex-col">
-              <span class="text-[10px] font-mono text-[#A1A1AA]">Lebar Jangkauan</span>
+              <span class="text-[10.5px] text-[#A1A1AA]">Lebar Jangkauan</span>
               <span class="text-[18px] font-bold text-white mt-0.5">
                 {{ detectedRangeSemitones > 0 ? `${detectedRangeSemitones} Semitone` : '-' }}
               </span>
-              <span class="text-[11px] text-[#D5FF40] font-mono">
-                {{ liveRecommendedFach ? `Cocok: ${liveRecommendedFach.split('•')[0].trim()}` : '-' }}
+              <span class="text-[11px] text-[#D5FF40]">
+                {{ liveRecommendedFach ? `Cocok: ${liveRecommendedFach.split('(')[0].trim()}` : '-' }}
               </span>
             </div>
           </div>
@@ -897,10 +898,10 @@ onUnmounted(() => {
             Profil {{ fachCards[selectedFachIndex].name }} mengaktifkan pemantauan register vokal:
           </p>
 
-          <ul class="text-[11px] space-y-1 text-[#F8FAFC]">
-            <li>• <strong class="text-white">Primo Passaggio {{ fachCards[selectedFachIndex].primoNote }}:</strong> Deteksi transisi register chest ke mixed voice.</li>
-            <li>• <strong class="text-white">Secondo Passaggio {{ fachCards[selectedFachIndex].secondoNote }}:</strong> Pemantauan stabilitas laring di atas nada {{ fachCards[selectedFachIndex].secondoNote }}.</li>
-            <li>• <strong class="text-white">Toleransi Pitch:</strong> {{ fachCards[selectedFachIndex].tolerance }}.</li>
+          <ul class="text-[11px] space-y-1.5 text-[#F8FAFC]">
+            <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span><strong class="text-white">Primo Passaggio {{ fachCards[selectedFachIndex].primoNote }}:</strong> Deteksi transisi register chest ke mixed voice.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span><strong class="text-white">Secondo Passaggio {{ fachCards[selectedFachIndex].secondoNote }}:</strong> Pemantauan stabilitas laring di atas nada {{ fachCards[selectedFachIndex].secondoNote }}.</span></li>
+            <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span><strong class="text-white">Toleransi Pitch:</strong> {{ fachCards[selectedFachIndex].tolerance }}.</span></li>
           </ul>
 
           <div class="h-[24px] px-3 rounded-[4px] bg-[#191917] border border-[#282824] text-[11px] text-[#F8FAFC] flex items-center w-fit mt-1">
@@ -949,12 +950,12 @@ onUnmounted(() => {
           <!-- Step 1 (Done) -->
           <div class="h-full rounded-[6px] bg-[#141413] border border-white/10 text-[#A0A09A] text-[12px] flex items-center justify-center gap-2">
             <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">check_circle</span>
-            <span>1. Mikrofon • Selesai</span>
+            <span>1. Mikrofon (Selesai)</span>
           </div>
           <!-- Step 2 (Done) -->
           <div class="h-full rounded-[6px] bg-[#141413] border border-white/10 text-[#A0A09A] text-[12px] flex items-center justify-center gap-2">
             <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">check_circle</span>
-            <span>2. Fach • Selesai</span>
+            <span>2. Fach (Selesai)</span>
           </div>
           <!-- Step 3 (Active) -->
           <div class="h-full rounded-[6px] bg-[#1E2614] border border-[#D5FF40] text-[#D5FF40] font-semibold text-[12px] flex items-center justify-center">
@@ -1038,9 +1039,9 @@ onUnmounted(() => {
         <!-- Panel Rangkuman Profil Terkalibrasi [8589943016] -->
         <div class="p-5 rounded-[12px] bg-[#141413] border border-white/15 flex flex-col gap-3">
           <div class="flex items-center justify-between pb-1">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-2">
               <span class="text-[13px] font-bold text-white">Profil Terkalibrasi</span>
-              <span class="text-[13px] text-[#8E8E93]">• {{ userName }}</span>
+              <span class="text-[13px] text-[#8E8E93]">({{ userName }})</span>
             </div>
             <span class="px-2.5 py-1 text-[11px] font-bold rounded-full bg-[#1E2614] text-[#D5FF40] border border-[#D5FF40] flex items-center gap-1.5">
               <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">check_circle</span>
@@ -1052,31 +1053,31 @@ onUnmounted(() => {
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 text-left">
             <div>
-              <span class="text-[10px] font-bold tracking-wider text-[#A1A1AA] block">
+              <span class="text-[10.5px] font-semibold text-[#A1A1AA] block">
                 Klasifikasi Karakter Vokal
               </span>
               <span class="text-[14px] font-bold text-white mt-0.5 block">
                 {{ fachCards[selectedFachIndex].name }}
               </span>
               <span class="text-[11px] text-[#8E8E93] block mt-0.5">
-                {{ testedLowestNote && testedHighestNote ? `Teruji: ${testedLowestNote} – ${testedHighestNote}` : fachCards[selectedFachIndex].span }}
+                {{ testedLowestNote && testedHighestNote ? `Teruji: ${testedLowestNote} - ${testedHighestNote}` : fachCards[selectedFachIndex].span }}
               </span>
             </div>
 
             <div>
-              <span class="text-[10px] font-bold tracking-wider text-[#A1A1AA] block">
+              <span class="text-[10.5px] font-semibold text-[#A1A1AA] block">
                 Perangkat Audio
               </span>
               <span class="text-[14px] font-bold text-white mt-0.5 block truncate" :title="selectedDeviceLabel">
                 {{ selectedDeviceLabel }}
               </span>
               <span class="text-[11px] text-[#8E8E93] block mt-0.5">
-                Noise Floor: {{ measuredNoiseFloor }} dBFS • Latensi: {{ bufferLatencyMs }} ms
+                Noise floor <span class="font-mono tabular-nums">{{ measuredNoiseFloor }}</span> dBFS, latensi <span class="font-mono tabular-nums">{{ bufferLatencyMs }}</span> ms
               </span>
             </div>
 
             <div>
-              <span class="text-[10px] font-bold tracking-wider text-[#A1A1AA] block">
+              <span class="text-[10.5px] font-semibold text-[#A1A1AA] block">
                 Rencana Latihan Awal
               </span>
               <span class="text-[14px] font-bold text-white mt-0.5 block">
@@ -1103,8 +1104,8 @@ onUnmounted(() => {
 
     <!-- Bottom Chassis Footer -->
     <footer class="h-10 border-t border-[#282824] px-6 sm:px-12 flex items-center justify-between text-[11px] text-[#A1A1AA] bg-[#141413]">
-      <span>&copy; 2026 VocalSense AI • Konservatori Akustik</span>
-      <span>Konservatori Wizard Flow • Terkalibrasi</span>
+      <span>&copy; 2026 VocalSense AI, Konservatori Akustik</span>
+      <span>Kalibrasi Wizard Terkalibrasi</span>
     </footer>
 
   </div>

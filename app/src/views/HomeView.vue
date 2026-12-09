@@ -40,7 +40,7 @@
               class="group relative block rounded-[16px] bg-[#141413] border border-white/[0.1] hover:border-white/[0.18] transition-colors overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
               title="Masuk ke VocalSense Studio"
             >
-              <div class="px-5 sm:px-6 py-3 bg-[#191917] border-b border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#A1A1AA]">
+              <div class="px-5 sm:px-6 py-3 bg-[#191917] border-b border-white/[0.08] flex items-center justify-between text-xs text-[#A1A1AA]">
                 <div class="flex items-center gap-3">
                   <img src="/favicon.svg" alt="" class="w-4 h-4 object-contain" aria-hidden="true" />
                   <span class="text-white font-medium">VocalSense Studio DAW</span>
@@ -80,7 +80,7 @@
           <div class="relative rounded-[16px] bg-[#141413] border border-white/[0.08] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[380px]">
             <div class="relative z-10 lg:col-span-5 p-6 sm:p-8 lg:p-12 flex flex-col justify-between gap-6">
               <div class="flex flex-col items-start gap-3">
-                <span class="text-xs font-mono text-[#A1A1AA]">YIN v2.4 fast autocorrelation</span>
+                <span class="text-xs font-medium text-[#A1A1AA]">YIN v2.4 fast autocorrelation</span>
                 <h3 class="text-2xl sm:text-3xl font-semibold text-white tracking-tight leading-tight">
                   Presisi Nada, Bukan Tebakan
                 </h3>
@@ -90,10 +90,10 @@
               </div>
 
               <div class="flex flex-col gap-5">
-                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.08] text-xs font-mono">
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/[0.08] text-xs">
                   <div>
                     <div class="text-[#A1A1AA]">Rentang F0</div>
-                    <div class="text-white font-medium mt-1">75 - 1150 Hz</div>
+                    <div class="text-white font-mono tabular-nums font-medium mt-1">75 - 1150 Hz</div>
                   </div>
                   <div>
                     <div class="text-[#A1A1AA]">Noise Gate</div>
@@ -101,7 +101,7 @@
                   </div>
                   <div>
                     <div class="text-[#A1A1AA]">Kalibrasi</div>
-                    <div class="text-[#D5FF40] font-medium mt-1">A4 = 440 Hz</div>
+                    <div class="text-[#D5FF40] font-medium mt-1">A4 = <span class="font-mono tabular-nums">440</span> Hz</div>
                   </div>
                 </div>
 
@@ -144,9 +144,9 @@
                 aria-hidden="true"
               ></div>
 
-              <div class="relative p-6 sm:p-8 flex items-center justify-between text-xs font-mono">
+              <div class="relative p-6 sm:p-8 flex items-center justify-between text-xs">
                 <span class="px-3 py-1 rounded-[6px] bg-[#0E0E0D]/85 border border-white/[0.1] text-[#C4C7BA]">Maestro AI + Live mic</span>
-                <span class="text-[#C4C7BA]">55 - 110 BPM</span>
+                <span class="font-mono tabular-nums text-[#C4C7BA]">55 - 110 BPM</span>
               </div>
 
               <div class="relative p-6 sm:p-8 flex flex-col items-start gap-3">
@@ -176,9 +176,9 @@
                 aria-hidden="true"
               ></div>
 
-              <div class="relative p-6 sm:p-8 flex items-center justify-between text-xs font-mono">
+              <div class="relative p-6 sm:p-8 flex items-center justify-between text-xs">
                 <span class="px-3 py-1 rounded-[6px] bg-[#0E0E0D]/85 border border-white/[0.1] text-[#C4C7BA]">Welch PSD 3-band</span>
-                <span class="text-[#C4C7BA]">100 Hz - 3000 Hz</span>
+                <span class="font-mono tabular-nums text-[#C4C7BA]">100 Hz - 3000 Hz</span>
               </div>
 
               <div class="relative p-6 sm:p-8 flex flex-col gap-3">
@@ -186,10 +186,10 @@
                 <p class="text-sm sm:text-[15px] text-[#C4C7BA] leading-relaxed max-w-[52ch]">
                   Pantau pembagian energi suara pada pita Chest (100-300 Hz), Mask (300-1000 Hz), dan Head Voice (1000-3000 Hz) agar proyeksi tetap jernih tanpa tegangan laring.
                 </p>
-                <div class="flex flex-wrap gap-2 pt-1 text-xs font-mono">
-                  <span class="px-3 py-1.5 rounded-[6px] bg-[#141413]/90 border border-white/[0.1] text-[#C4C7BA]">Chest 100-300 Hz</span>
-                  <span class="px-3 py-1.5 rounded-[6px] bg-[#1A2204]/95 border border-[#3E520A] text-[#D5FF40]">Mask 300-1k Hz</span>
-                  <span class="px-3 py-1.5 rounded-[6px] bg-[#141413]/90 border border-white/[0.1] text-[#C4C7BA]">Head 1k-3k Hz</span>
+                <div class="flex flex-wrap gap-2 pt-1 text-xs">
+                  <span class="px-3 py-1.5 rounded-[6px] bg-[#141413]/90 border border-white/[0.1] text-[#C4C7BA]">Chest <span class="font-mono tabular-nums">100-300</span> Hz</span>
+                  <span class="px-3 py-1.5 rounded-[6px] bg-[#1A2204]/95 border border-[#3E520A] text-[#D5FF40]">Mask <span class="font-mono tabular-nums">300-1k</span> Hz</span>
+                  <span class="px-3 py-1.5 rounded-[6px] bg-[#141413]/90 border border-white/[0.1] text-[#C4C7BA]">Head <span class="font-mono tabular-nums">1k-3k</span> Hz</span>
                 </div>
               </div>
             </div>
@@ -198,12 +198,12 @@
           <!-- Row 3: Full-Width DAW Workflow Strip -->
           <div class="relative rounded-[16px] bg-[#141413] border border-white/[0.08] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
             <div class="relative z-10 lg:col-span-7 p-6 sm:p-10 flex flex-col gap-3">
-              <span class="text-xs font-mono text-[#A1A1AA]">Alur terintegrasi</span>
+              <span class="text-xs font-medium text-[#A1A1AA]">Alur terintegrasi</span>
               <h3 class="text-xl sm:text-2xl font-semibold text-white">Dari Browser Langsung ke DAW Anda</h3>
               <p class="text-sm text-[#C4C7BA] max-w-[54ch] leading-relaxed">
                 Rekam, potong segmen dengan trimmer bawaan, evaluasi lewat DSP server, lalu ekspor hasil notasi ke berkas MIDI (.mid) atau rapor PDF siap cetak.
               </p>
-              <div class="flex flex-wrap items-center gap-2 pt-2 text-xs font-mono">
+              <div class="flex flex-wrap items-center gap-2 pt-2 text-xs">
                 <span class="px-3 py-2 rounded-[8px] bg-[#191917] border border-white/[0.08] text-[#C4C7BA]">Web Audio API</span>
                 <span class="text-[#52525B]">/</span>
                 <span class="px-3 py-2 rounded-[8px] bg-[#1A2204] border border-[#3E520A] text-[#D5FF40] font-medium">VocalSense DSP</span>
@@ -235,7 +235,7 @@
         <div class="max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left 5-col: Editorial Value Prop -->
           <div class="lg:col-span-5 flex flex-col items-start gap-5">
-            <span class="text-xs font-mono text-[#A1A1AA]">Maestro AI Vocal Coach</span>
+            <span class="text-xs font-medium text-[#A1A1AA]">Maestro AI Vocal Coach</span>
             <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-[-0.025em] leading-[1.12] text-white">
               Evaluasi AI yang membaca sinyal suara Anda
             </h2>
@@ -279,7 +279,7 @@
                 <img src="/favicon.svg" alt="" class="w-5 h-5 object-contain" aria-hidden="true" />
                 <span class="text-sm font-medium text-white">Contoh Evaluasi Maestro AI</span>
               </div>
-              <span class="text-xs font-mono text-[#A1A1AA]">Pilih skenario kendala vokal</span>
+              <span class="text-xs text-[#A1A1AA]">Pilih skenario kendala vokal</span>
             </div>
 
             <!-- Scenario Selector Tabs -->
@@ -302,13 +302,13 @@
 
             <!-- Active Diagnosis & Prescription Readout -->
             <div class="relative flex flex-col gap-5 pt-4 border-t border-white/[0.08]">
-              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span class="text-[#A1A1AA]">Temuan DSP terdeteksi</span>
-                <span class="text-[#D5FF40]">{{ activeCoachScenario.dspSignal }}</span>
+                <span class="text-[#D5FF40] font-medium">{{ activeCoachScenario.dspSignal }}</span>
               </div>
 
               <div class="flex flex-col gap-2">
-                <div class="text-xs font-mono text-[#A1A1AA]">Analisis Maestro AI</div>
+                <div class="text-xs text-[#A1A1AA]">Analisis Maestro AI</div>
                 <p class="text-sm sm:text-base text-white leading-relaxed">
                   {{ activeCoachScenario.diagnosis }}
                 </p>
@@ -316,14 +316,14 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/[0.08]">
                 <div>
-                  <div class="text-xs font-mono text-[#A1A1AA] mb-1">Latihan yang diresepkan</div>
+                  <div class="text-xs text-[#A1A1AA] mb-1">Latihan yang diresepkan</div>
                   <div class="text-sm font-medium text-white">{{ activeCoachScenario.prescriptionTitle }}</div>
                   <p class="text-xs text-[#C4C7BA] leading-relaxed mt-1">
                     {{ activeCoachScenario.prescriptionDetail }}
                   </p>
                 </div>
                 <div>
-                  <div class="text-xs font-mono text-[#A1A1AA] mb-1">Fokus parameter</div>
+                  <div class="text-xs text-[#A1A1AA] mb-1">Fokus parameter</div>
                   <div class="text-sm font-medium text-white">{{ activeCoachScenario.targetMetric }}</div>
                   <p class="text-xs text-[#C4C7BA] leading-relaxed mt-1">
                     Langsung tersedia sebagai modul panduan visual interaktif dengan pelacakan mikrofon live.
@@ -371,7 +371,7 @@
             <!-- 7-col: Klasifikasi Fach -->
             <div class="lg:col-span-7 rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div>
-                <span class="text-xs font-mono text-[#A1A1AA]">01 / Rentang vokal</span>
+                <span class="text-xs text-[#A1A1AA]"><span class="font-mono tabular-nums">01</span> / Rentang vokal</span>
                 <h3 class="text-xl sm:text-2xl font-semibold text-white mt-2 mb-2">Klasifikasi Rentang Fach</h3>
                 <p class="text-sm sm:text-[15px] text-[#C4C7BA] leading-relaxed max-w-[56ch]">
                   Pemetaan otomatis 6 kategori suara (Bass hingga Sopran) pada tuts piano interaktif yang tersimpan langsung ke profil untuk menyesuaikan kunci latihan.
@@ -380,7 +380,7 @@
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-4 pt-5 border-t border-white/[0.08]">
                 <div v-for="fach in fachRanges" :key="fach.name" class="flex flex-col gap-0.5">
                   <span class="text-sm font-medium text-white">{{ fach.name }}</span>
-                  <span class="text-xs font-mono text-[#A1A1AA]">{{ fach.range }}</span>
+                  <span class="text-xs text-[#A1A1AA]">{{ fach.range }}</span>
                 </div>
               </div>
               <router-link to="/range-finder" class="text-sm font-medium text-[#D5FF40] hover:underline self-start">
@@ -391,17 +391,17 @@
             <!-- 5-col: Rapor 5 Pilar -->
             <div class="lg:col-span-5 rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div>
-                <span class="text-xs font-mono text-[#A1A1AA]">02 / Diagnostik</span>
+                <span class="text-xs text-[#A1A1AA]"><span class="font-mono tabular-nums">02</span> / Diagnostik</span>
                 <h3 class="text-xl sm:text-2xl font-semibold text-white mt-2 mb-2">Rapor Diagnostik 5 Pilar</h3>
                 <p class="text-sm sm:text-[15px] text-[#C4C7BA] leading-relaxed">
                   Setiap sesi rekaman menghasilkan evaluasi objektif dalam 5 dimensi akustik siap cetak PDF.
                 </p>
               </div>
               <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
-                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Akurasi Intonasi</span><span class="font-mono text-xs text-[#A1A1AA]">Deviasi Cents</span></div>
-                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Stabilitas Nada</span><span class="font-mono text-xs text-[#A1A1AA]">Konsistensi F0</span></div>
-                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Kontrol Vibrato</span><span class="font-mono text-xs text-[#A1A1AA]">5 - 7 Hz Alami</span></div>
-                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Resonansi &amp; Napas</span><span class="font-mono text-xs text-[#A1A1AA]">3-Pita Welch PSD</span></div>
+                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Akurasi Intonasi</span><span class="text-xs text-[#A1A1AA]">Deviasi cents</span></div>
+                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Stabilitas Nada</span><span class="text-xs text-[#A1A1AA]">Konsistensi F0</span></div>
+                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Kontrol Vibrato</span><span class="text-xs text-[#A1A1AA]"><span class="font-mono tabular-nums">5 - 7</span> Hz alami</span></div>
+                <div class="py-2.5 flex items-center justify-between"><span class="text-white">Resonansi &amp; Napas</span><span class="text-xs text-[#A1A1AA]">3-Pita Welch PSD</span></div>
               </div>
               <router-link to="/report" class="text-sm font-medium text-[#D5FF40] hover:underline self-start">
                 Lihat Rapor Vokal
@@ -411,23 +411,23 @@
             <!-- 5-col: Komparasi DTW -->
             <div class="lg:col-span-5 rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div>
-                <span class="text-xs font-mono text-[#A1A1AA]">03 / Komparasi</span>
+                <span class="text-xs text-[#A1A1AA]"><span class="font-mono tabular-nums">03</span> / Komparasi</span>
                 <h3 class="text-xl sm:text-2xl font-semibold text-white mt-2 mb-2">Komparasi Take A/B (DTW)</h3>
                 <p class="text-sm sm:text-[15px] text-[#C4C7BA] leading-relaxed">
                   Bandingkan dua rekaman berbeda dengan Dynamic Time Warping untuk melihat progres akurasi nada, keselarasan ritme, dan selisih stabilitas.
                 </p>
               </div>
-              <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/[0.08] font-mono">
+              <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/[0.08]">
                 <div>
-                  <div class="text-xs text-[#A1A1AA]">Metrik 01</div>
+                  <div class="text-xs text-[#A1A1AA]">Metrik <span class="font-mono tabular-nums">01</span></div>
                   <div class="text-xs sm:text-sm font-medium text-white mt-1">Pitch Match</div>
                 </div>
                 <div>
-                  <div class="text-xs text-[#A1A1AA]">Metrik 02</div>
+                  <div class="text-xs text-[#A1A1AA]">Metrik <span class="font-mono tabular-nums">02</span></div>
                   <div class="text-xs sm:text-sm font-medium text-white mt-1">Tempo Sync</div>
                 </div>
                 <div>
-                  <div class="text-xs text-[#A1A1AA]">Metrik 03</div>
+                  <div class="text-xs text-[#A1A1AA]">Metrik <span class="font-mono tabular-nums">03</span></div>
                   <div class="text-xs sm:text-sm font-medium text-[#D5FF40] mt-1">Stability Delta</div>
                 </div>
               </div>
@@ -439,13 +439,13 @@
             <!-- 7-col: Audio Trimmer & Ekspor MIDI -->
             <div class="lg:col-span-7 rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div>
-                <span class="text-xs font-mono text-[#A1A1AA]">04 / Produksi DAW</span>
+                <span class="text-xs text-[#A1A1AA]"><span class="font-mono tabular-nums">04</span> / Produksi DAW</span>
                 <h3 class="text-xl sm:text-2xl font-semibold text-white mt-2 mb-2">Audio Trimmer &amp; Ekspor MIDI</h3>
                 <p class="text-sm sm:text-[15px] text-[#C4C7BA] leading-relaxed max-w-[58ch]">
                   Potong segmen rekaman dengan presisi sebelum dievaluasi, lalu ekspor lintasan nada vokal ke berkas .mid untuk Ableton Live, Logic Pro, atau FL Studio.
                 </p>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-white/[0.08] font-mono">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-white/[0.08]">
                 <div>
                   <div class="text-xs text-[#A1A1AA]">Input Audio</div>
                   <div class="text-xs sm:text-sm font-medium text-white mt-1">WAV / MP3 / FLAC</div>
@@ -456,7 +456,7 @@
                 </div>
                 <div>
                   <div class="text-xs text-[#A1A1AA]">Ekspor DAW</div>
-                  <div class="text-xs sm:text-sm font-medium text-[#D5FF40] mt-1">Standard .MID</div>
+                  <div class="text-xs sm:text-sm font-medium text-[#D5FF40] mt-1">Standar .mid</div>
                 </div>
                 <div>
                   <div class="text-xs text-[#A1A1AA]">Privasi</div>
@@ -509,9 +509,9 @@
             <!-- Free Singer -->
             <div class="rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-8">
               <div>
-                <div class="text-sm font-mono text-[#A1A1AA] mb-3">Free Singer</div>
-                <div class="text-4xl font-semibold font-mono text-white tracking-tight">
-                  Rp 0 <span class="text-sm font-normal text-[#A1A1AA]">/ trial</span>
+                <div class="text-sm font-medium text-[#A1A1AA] mb-3">Free Singer</div>
+                <div class="text-4xl font-semibold text-white tracking-tight">
+                  <span class="font-mono tabular-nums">Rp 0</span> <span class="text-sm font-normal text-[#A1A1AA]">/ trial</span>
                 </div>
                 <p class="text-sm text-[#C4C7BA] mt-3 mb-7">
                   Untuk mencoba akurasi deteksi nada dan tes jangkauan suara.
@@ -535,11 +535,11 @@
             <div class="relative rounded-[16px] bg-[#191917] border border-[#D5FF40]/45 p-6 sm:p-8 flex flex-col justify-between gap-8 overflow-hidden">
               <div class="relative">
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-sm font-mono text-[#D5FF40] font-medium">Pro Studio</span>
-                  <span class="text-xs font-mono text-[#D5FF40]">Rekomendasi</span>
+                  <span class="text-sm text-[#D5FF40] font-medium">Pro Studio</span>
+                  <span class="text-xs font-medium text-[#D5FF40]">Rekomendasi</span>
                 </div>
-                <div class="text-4xl font-semibold font-mono text-white tracking-tight">
-                  {{ billingInterval === 'yearly' ? 'Rp 59.250' : 'Rp 79.000' }}
+                <div class="text-4xl font-semibold text-white tracking-tight">
+                  <span class="font-mono tabular-nums">{{ billingInterval === 'yearly' ? 'Rp 59.250' : 'Rp 79.000' }}</span>
                   <span class="text-sm font-normal text-[#A1A1AA]">/ bln</span>
                 </div>
                 <p class="text-sm text-[#C4C7BA] mt-3 mb-7">
@@ -563,9 +563,9 @@
             <!-- Conservatory Master -->
             <div class="rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col justify-between gap-8">
               <div>
-                <div class="text-sm font-mono text-[#A1A1AA] mb-3">Conservatory Master</div>
-                <div class="text-4xl font-semibold font-mono text-white tracking-tight">
-                  {{ billingInterval === 'yearly' ? 'Rp 111.750' : 'Rp 149.000' }}
+                <div class="text-sm font-medium text-[#A1A1AA] mb-3">Conservatory Master</div>
+                <div class="text-4xl font-semibold text-white tracking-tight">
+                  <span class="font-mono tabular-nums">{{ billingInterval === 'yearly' ? 'Rp 111.750' : 'Rp 149.000' }}</span>
                   <span class="text-sm font-normal text-[#A1A1AA]">/ bln</span>
                 </div>
                 <p class="text-sm text-[#C4C7BA] mt-3 mb-7">
@@ -590,7 +590,7 @@
           <!-- Bottom Full-Width DOKU Payment Bar -->
           <div class="rounded-[16px] bg-[#141413] border border-white/[0.08] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
-              <div class="text-xs font-mono text-[#A1A1AA] mb-1.5">Pembayaran resmi DOKU Checkout</div>
+              <div class="text-xs font-medium text-[#A1A1AA] mb-1.5">Pembayaran resmi DOKU Checkout</div>
               <h3 class="text-xl font-semibold text-white">Transaksi Transparan dengan Verifikasi Otomatis</h3>
               <p class="text-sm text-[#C4C7BA] mt-1">
                 Mendukung QRIS, BCA VA, Mandiri VA, BNI VA, BRI VA, OVO, DANA, ShopeePay, dan Kartu Kredit.
@@ -726,8 +726,8 @@ const coachScenarios = [
     label: 'Suara Terasa di Tenggorokan',
     dspSignal: 'Resonansi Mask rendah, energi dominan di pita rendah',
     diagnosis: 'Proyeksi suara tertahan di pangkal tenggorokan sehingga pita suara cepat lelah saat menyanyikan frasa panjang.',
-    prescriptionTitle: 'Eksplorasi Formant AH ke UH',
-    prescriptionDetail: 'Tahan nada sustain 4 ketuk sambil menggeser bentuk mulut dari AH ke UH untuk memindahkan getaran ke area mask (300 hingga 1000 Hz).',
+    prescriptionTitle: 'Eksplorasi Formant Ah ke Uh',
+    prescriptionDetail: 'Tahan nada sustain 4 ketuk sambil menggeser bentuk mulut dari Ah ke Uh untuk memindahkan getaran ke area mask (300 hingga 1000 Hz).',
     targetMetric: 'Keseimbangan Resonansi 3-Pita',
   },
   {

@@ -159,8 +159,8 @@ const practiceStreakDays = computed(() => {
 const streakSubtext = computed(() => {
   const s = practiceStreakDays.value;
   if (s === 0) return 'Mulai sesi latihan baru hari ini';
-  if (s === 1) return 'Konsisten berlatih hari ini • Awal yang bagus!';
-  return `${s} hari berturut-turut • Pertahankan rekor!`;
+  if (s === 1) return 'Konsisten berlatih hari ini, awal yang bagus';
+  return `${s} hari berturut-turut, pertahankan rekor`;
 });
 
 // Real Vocal Range & Tessitura Computation
@@ -182,7 +182,7 @@ const rangeInfo = computed(() => {
       const maxM = noteNameToMidi(userProfile.value.highest_note);
       const semi = maxM - minM;
       return {
-        span: `${userProfile.value.lowest_note} hingga ${userProfile.value.highest_note} • ${semi} Semitone`,
+        span: `${userProfile.value.lowest_note} hingga ${userProfile.value.highest_note} (${semi} Semitone)`,
         tessitura: `Tessitura ${userProfile.value.lowest_note} hingga ${midiToName(minM + 7)}`,
         expansion: `Rentang ${semi} Semitone`,
         percent: Math.min(100, Math.max(25, Math.round((semi / 36) * 100)))
@@ -205,7 +205,7 @@ const rangeInfo = computed(() => {
   const tessHigh = midiToName(maxMidi - Math.min(4, Math.floor(semitones * 0.3)));
 
   return {
-    span: `${minNote} hingga ${maxNote} • ${semitones} Semitone`,
+    span: `${minNote} hingga ${maxNote} (${semitones} Semitone)`,
     tessitura: `Tessitura ${tessLow} hingga ${tessHigh}`,
     expansion: `Rentang ${semitones} Semitone`,
     percent: Math.min(100, Math.max(30, Math.round((semitones / 36) * 100)))
@@ -580,11 +580,10 @@ onUnmounted(() => {
             <span class="material-symbols-rounded text-[18px]">menu</span>
           </button>
 
-          <!-- brand: dot + VocalSense AI • Analitik Vokal & Riwayat Progres -->
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
             <span class="font-semibold text-sm text-white">VocalSense AI</span>
-            <span class="text-[#A1A1AA] text-xs">•</span>
+            <span class="text-[#52525B] text-xs">/</span>
             <span class="text-[13px] font-normal text-[#C0C2B8] hidden sm:inline">Analitik Vokal dan Riwayat Progres</span>
           </div>
         </div>
@@ -670,9 +669,9 @@ onUnmounted(() => {
             </p>
 
             <div class="flex flex-col gap-[8px] text-[10.5px] text-white leading-[16px]">
-              <div>• Data Lokal Terlindungi: Riwayat audio sesi terakhir tersimpan aman di disk lokal</div>
-              <div>• Otomatis Retry: Sistem akan mencoba re-koneksi otomatis saat jaringan pulih</div>
-              <div>• Mode Latihan Offline: Anda tetap dapat berlatih vokal tanpa sinkronisasi cloud</div>
+              <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Data Lokal Terlindungi: Riwayat audio sesi terakhir tersimpan aman di disk lokal</span></div>
+              <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Otomatis Retry: Sistem akan mencoba re-koneksi otomatis saat jaringan pulih</span></div>
+              <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Mode Latihan Offline: Anda tetap dapat berlatih vokal tanpa sinkronisasi cloud</span></div>
             </div>
 
             <button
@@ -719,7 +718,7 @@ onUnmounted(() => {
             <!-- Hdr_Row -->
             <div class="flex items-center gap-[14px]">
               <div class="w-[42px] h-[42px] rounded-[8px] bg-[#131313] border border-[#282824] flex items-center justify-center shrink-0">
-                <span class="material-symbols-rounded text-[#D5FF40] text-[20px]">auto_awesome</span>
+                <span class="material-symbols-rounded text-[#D5FF40] text-[20px]">graphic_eq</span>
               </div>
               <div class="flex flex-col gap-[2px]">
                 <h2 class="text-[16px] font-semibold text-white tracking-tight leading-[24px]">
@@ -738,9 +737,9 @@ onUnmounted(() => {
             </p>
 
             <div class="flex flex-col gap-[8px] text-[10.5px] text-white leading-[16px]">
-              <div>• Pelacakan akurasi nada dan kestabilan suara secara real-time</div>
-              <div>• Grafik tren perkembangan intonasi dari waktu ke waktu</div>
-              <div>• Arsip rekaman vokal dan laporan evaluasi personal</div>
+              <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Pelacakan akurasi nada dan kestabilan suara secara real-time</span></div>
+              <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Grafik tren perkembangan intonasi dari waktu ke waktu</span></div>
+              <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span>Arsip rekaman vokal dan laporan evaluasi personal</span></div>
             </div>
 
             <router-link
@@ -763,7 +762,7 @@ onUnmounted(() => {
             <span class="w-[5px] h-[5px] rounded-full bg-[#D5FF40]"></span>
             <span>Rapor Terverifikasi dan Tersimpan di Cloud</span>
           </div>
-          <span>Mesin Analisis: DSP Pitch Engine • Standar Konservatori</span>
+          <span>Mesin Analisis: DSP Pitch Engine (Standar Konservatori)</span>
         </footer>
       </template>
 
@@ -787,7 +786,7 @@ onUnmounted(() => {
               {{ avgConservatoryScore > 0 ? avgConservatoryScore : '—' }}
             </span>
             <span class="text-[11px] text-[#A1A1AA]">
-              dari 100 • Akumulasi {{ totalSessionsCount }} sesi vokal
+              dari 100 (akumulasi {{ totalSessionsCount }} sesi vokal)
             </span>
           </div>
         </div>
@@ -992,10 +991,10 @@ onUnmounted(() => {
               }"
             >
               <div class="text-[10px] font-semibold text-[#D5FF40] truncate">
-                {{ activeTooltipPoint.session }} • {{ activeTooltipPoint.label }}
+                {{ activeTooltipPoint.session }} ({{ activeTooltipPoint.label }})
               </div>
               <div class="text-[11.5px] font-bold text-white leading-tight mt-0.5">
-                Skor: {{ activeTooltipPoint.score }} • Akurasi {{ activeTooltipPoint.pitchAcc }}
+                Skor <span class="font-mono tabular-nums">{{ activeTooltipPoint.score }}</span>, akurasi <span class="font-mono tabular-nums">{{ activeTooltipPoint.pitchAcc }}</span>
               </div>
               <div class="text-[9.5px] text-[#C0C2B8] mt-0.5 font-medium truncate">
                 {{ activeTooltipPoint.deltaText }}
@@ -1030,7 +1029,7 @@ onUnmounted(() => {
               <div class="flex items-center justify-between text-[11px]">
                 <div class="flex items-center gap-1.5">
                   <span class="font-medium text-white">{{ param.name }}</span>
-                  <span class="text-[10px] text-[#A1A1AA]">• {{ param.sub }}</span>
+                  <span class="text-[10px] text-[#A1A1AA]">({{ param.sub }})</span>
                 </div>
                 <span class="font-semibold text-[#D5FF40]">{{ param.pct }}%</span>
               </div>
@@ -1051,7 +1050,7 @@ onUnmounted(() => {
           <div class="pt-2 border-t border-[#282824] flex items-center justify-between text-[10px] text-[#A1A1AA] shrink-0">
             <div class="flex items-center gap-1.5">
               <span class="material-symbols-rounded text-[#D5FF40] text-[13px]">bolt</span>
-              <span>DSP Pitch Engine • Standar Konservatori</span>
+              <span>DSP Pitch Engine (Standar Konservatori)</span>
             </div>
           </div>
         </div>
@@ -1117,7 +1116,7 @@ onUnmounted(() => {
 
                 <!-- c2: Modul latihan (flex-1) -->
                 <div class="flex-1 min-w-[200px] flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#131313] border border-[#282824] text-[#D5FF40] text-[9.5px] font-semibold shrink-0 font-mono">
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#131313] border border-[#282824] text-[#D5FF40] text-[9.5px] font-semibold shrink-0 tabular-nums">
                     {{ s.moduleBadge }}
                   </span>
                   <span class="text-[11.5px] font-medium text-white group-hover:text-[#D5FF40] transition-colors truncate">
@@ -1173,7 +1172,7 @@ onUnmounted(() => {
               <!-- Hdr_Row -->
               <div class="flex items-center gap-3.5">
                 <div class="w-[42px] h-[42px] rounded-[6px] bg-[#131313] border border-[#282824] flex items-center justify-center text-[#D5FF40] shrink-0">
-                  <span class="material-symbols-rounded text-[#D5FF40] text-[20px]">auto_awesome</span>
+                  <span class="material-symbols-rounded text-[#D5FF40] text-[20px]">graphic_eq</span>
                 </div>
                 <div class="flex flex-col">
                   <h3 class="text-[16px] font-semibold text-white tracking-tight">Studio Rekam Siap Digunakan</h3>
@@ -1191,9 +1190,9 @@ onUnmounted(() => {
 
               <!-- F_List: 3 Bullet Features -->
               <div class="space-y-1.5 text-[11px] text-white">
-                <div>• <span class="font-semibold text-white">Deteksi Register:</span> <span class="text-[#C0C2B8]">Klasifikasi register suara secara otomatis</span></div>
-                <div>• <span class="font-semibold text-white">Pengukuran Intonasi:</span> <span class="text-[#C0C2B8]">Evaluasi akurasi nada dengan standar konservatori</span></div>
-                <div>• <span class="font-semibold text-white">Arsip Permanen:</span> <span class="text-[#C0C2B8]">Simpan dan bandingkan riwayat latihan vokal Anda</span></div>
+                <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span><span class="font-semibold text-white">Deteksi Register:</span> <span class="text-[#C0C2B8]">Klasifikasi register suara secara otomatis</span></span></div>
+                <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span><span class="font-semibold text-white">Pengukuran Intonasi:</span> <span class="text-[#C0C2B8]">Evaluasi akurasi nada dengan standar konservatori</span></span></div>
+                <div class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span><span><span class="font-semibold text-white">Arsip Permanen:</span> <span class="text-[#C0C2B8]">Simpan dan bandingkan riwayat latihan vokal Anda</span></span></div>
               </div>
 
               <!-- Btn_Start_Studio -->
@@ -1292,7 +1291,7 @@ onUnmounted(() => {
             @click="showCompareModal = false"
             class="w-6 h-6 rounded-[4px] bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-white flex items-center justify-center cursor-pointer text-xs"
           >
-            ✕
+            <span class="material-symbols-rounded text-[15px]">close</span>
           </button>
         </div>
 
@@ -1343,7 +1342,7 @@ onUnmounted(() => {
             @click="showCompareModal = false; router.push({ path: '/comparison', query: { a: compareSessionA?.id, b: compareSessionB?.id } })"
             class="h-8 px-4 rounded-[4px] bg-[#D5FF40] text-black text-xs font-semibold cursor-pointer hover:brightness-110 transition"
           >
-            Buka Komparasi Penuh →
+            Buka Komparasi Penuh
           </button>
         </div>
       </div>

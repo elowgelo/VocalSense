@@ -232,7 +232,7 @@ function processAudio() {
 
       const vib = estimateVibrato(pitchHistory);
       if (vib.hasVibrato && vib.rate > 0) {
-        vibratoRate.value = `${vib.rate.toFixed(1)} Hz • Alami`;
+        vibratoRate.value = `${vib.rate.toFixed(1)} Hz (Alami)`;
       } else if (pitchHistory.length >= 15) {
         vibratoRate.value = 'Stabil (Lurus)';
       } else {
@@ -345,7 +345,8 @@ onUnmounted(() => {
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
             <span class="font-bold text-xs text-white">VocalSense Studio</span>
-            <span class="text-[11px] text-[#A1A1AA] font-medium hidden sm:inline">• Chromatic Tuner dan Noise Gate</span>
+            <span class="text-[#52525B] text-xs hidden sm:inline">/</span>
+            <span class="text-[11px] text-[#A1A1AA] font-medium hidden sm:inline">Chromatic Tuner dan Noise Gate</span>
           </div>
         </div>
 
@@ -391,7 +392,7 @@ onUnmounted(() => {
       <div class="shrink-0 flex flex-col gap-0.5 px-1">
         <div class="flex items-center gap-2">
           <div
-            class="inline-flex items-center gap-2 px-2 py-0.5 rounded-[4px] border text-[10px] font-semibold tracking-wider transition-colors"
+            class="inline-flex items-center gap-2 px-2 py-0.5 rounded-[4px] border text-[10.5px] font-semibold transition-colors"
             :class="statusBadgeClass"
           >
             <span
@@ -401,9 +402,9 @@ onUnmounted(() => {
             <span>{{ statusLabel }}</span>
           </div>
 
-          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#141413] border border-white/[0.06] text-[10px] text-[#8E8E93]">
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#141413] border border-white/[0.06] text-[10.5px] text-[#8E8E93]">
             <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-            <span>Sensor Nada • Toleransi ±10 Sen</span>
+            <span>Sensor Nada (Toleransi <span class="font-mono tabular-nums">±10</span> sen)</span>
           </div>
         </div>
 
@@ -444,9 +445,9 @@ onUnmounted(() => {
             <div class="relative flex items-baseline justify-center select-none">
               <span
                 class="text-6xl sm:text-7xl lg:text-8xl font-light tracking-tight transition-colors duration-150 font-sans"
-                :class="micError ?'text-[#EF4444] font-bold': (currentFreq === 0 ?'text-[#A1A1AA]': (isInTune ?'text-[#D5FF40] font-bold drop-': (isFlat ?'text-amber-400 font-medium':'text-[#EF4444] font-medium')))"
+                :class="micError ?'text-[#EF4444] font-bold': (currentFreq === 0 ?'text-[#A1A1AA]': (isInTune ?'text-[#D5FF40] font-bold': (isFlat ?'text-amber-400 font-medium':'text-[#EF4444] font-medium')))"
               >
-                {{ micError ? 'ERR' : (currentFreq > 0 && noteData ? noteData.note : '--') }}
+                {{ micError ? 'Err' : (currentFreq > 0 && noteData ? noteData.note : '--') }}
               </span>
               <span
                 v-if="!micError && currentFreq > 0 && noteData"
@@ -463,43 +464,43 @@ onUnmounted(() => {
                 <span class="text-[#EF4444] font-semibold">Mikrofon Terputus atau Akses Ditolak</span>
               </template>
               <template v-else-if="currentFreq > 0 && noteData">
-                <span class="text-white font-mono font-medium">{{ currentFreq.toFixed(1) }} Hz</span>
-                <span class="text-[#A1A1AA] mx-2">•</span>
-                <span class="text-[#E4E4E7]">Oktaf {{ noteData.octave }} • {{ isInTune ? 'Stabil' : (isFlat ? 'Terlalu Rendah' : 'Terlalu Tinggi') }}</span>
+                <span class="text-white font-mono tabular-nums font-medium">{{ currentFreq.toFixed(1) }} Hz</span>
+                <span class="text-[#E4E4E7] ml-2.5">Oktaf {{ noteData.octave }} ({{ isInTune ? 'Stabil' : (isFlat ? 'Terlalu Rendah' : 'Terlalu Tinggi') }})</span>
               </template>
               <template v-else-if="isRunning">
                 <span class="text-[#D5FF40]">Mendengarkan nada vokal melalui mikrofon...</span>
               </template>
               <template v-else>
-                <span>Menunggu Nada • Bunyikan Vokal ke Mikrofon</span>
+                <span>Menunggu nada, bunyikan vokal ke mikrofon</span>
               </template>
             </div>
 
             <!-- Cents Deviation Readout -->
             <div
-              class="text-base sm:text-lg font-medium mt-1 font-mono tracking-tight transition-colors"
+              class="text-base sm:text-lg font-medium mt-1 tracking-tight transition-colors"
               :class="micError ? 'text-[#EF4444]' : (currentFreq === 0 ? 'text-[#A1A1AA]' : (isInTune ? 'text-[#D5FF40]' : (isFlat ? 'text-amber-400' : 'text-[#EF4444]')))"
             >
               <template v-if="micError">
                 Periksa izin mikrofon pada peramban
               </template>
               <template v-else-if="currentFreq > 0">
-                {{ rawCents >= 0 ? `+${rawCents}` : `${rawCents}` }} sen • {{ isInTune ? 'Tepat' : (isFlat ? 'Flat' : 'Sharp') }}
+                <span class="font-mono tabular-nums">{{ rawCents >= 0 ? `+${rawCents}` : `${rawCents}` }} sen</span>
+                <span class="ml-2 text-sm font-normal">({{ isInTune ? 'Tepat' : (isFlat ? 'Flat' : 'Sharp') }})</span>
               </template>
               <template v-else>
-                0.0 sen
+                <span class="font-mono tabular-nums">0.0 sen</span>
               </template>
             </div>
           </div>
 
           <!-- Gauge Meter Track (Fixed Height Component in Space-Between Flow) -->
           <div class="flex flex-col gap-1.5 w-full max-w-[760px] mx-auto my-2 shrink-0">
-            <div class="flex items-center justify-between text-[10px] text-[#A1A1AA] font-mono px-1">
-              <span>-50 sen</span>
-              <span>-25 sen</span>
-              <span class="text-[#D5FF40] font-sans font-medium">0 sen (In-Tune)</span>
-              <span>+25 sen</span>
-              <span>+50 sen</span>
+            <div class="flex items-center justify-between text-[10px] text-[#A1A1AA] px-1">
+              <span class="font-mono tabular-nums">-50 sen</span>
+              <span class="font-mono tabular-nums">-25 sen</span>
+              <span class="text-[#D5FF40] font-medium"><span class="font-mono tabular-nums">0</span> sen (In-Tune)</span>
+              <span class="font-mono tabular-nums">+25 sen</span>
+              <span class="font-mono tabular-nums">+50 sen</span>
             </div>
 
             <!-- Track Meter (h-[36px]) -->
@@ -525,16 +526,16 @@ onUnmounted(() => {
             <!-- Active Note Metrics -->
             <div v-if="currentFreq > 0 && isRunning" class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
               <div class="p-2 rounded-[6px] bg-[#141413] border border-white/[0.06] flex flex-col">
-                <span class="text-[9px] text-[#A1A1AA] font-medium tracking-wider">Deteksi Frekuensi</span>
-                <span class="text-[11px] font-semibold text-white">YIN ACF • 99.2% Kunci</span>
+                <span class="text-[10px] text-[#A1A1AA] font-medium">Deteksi Frekuensi</span>
+                <span class="text-[11px] font-semibold text-white">YIN ACF (<span class="font-mono tabular-nums">99.2%</span> kunci)</span>
               </div>
               <div class="p-2 rounded-[6px] bg-[#141413] border border-white/[0.06] flex flex-col">
-                <span class="text-[9px] text-[#A1A1AA] font-medium tracking-wider">Kecepatan Vibrato</span>
-                <span class="text-[11px] font-semibold text-[#D5FF40] font-mono">{{ vibratoRate }}</span>
+                <span class="text-[10px] text-[#A1A1AA] font-medium">Kecepatan Vibrato</span>
+                <span class="text-[11px] font-semibold text-[#D5FF40]">{{ vibratoRate }}</span>
               </div>
               <div class="p-2 rounded-[6px] bg-[#141413] border border-white/[0.06] flex flex-col">
-                <span class="text-[9px] text-[#A1A1AA] font-medium tracking-wider">Kemurnian Nada</span>
-                <span class="text-[11px] font-semibold text-white">98.4% Kemurnian Resonansi</span>
+                <span class="text-[10px] text-[#A1A1AA] font-medium">Kemurnian Nada</span>
+                <span class="text-[11px] font-semibold text-white"><span class="font-mono tabular-nums">98.4%</span> kemurnian resonansi</span>
               </div>
             </div>
 
@@ -547,7 +548,7 @@ onUnmounted(() => {
                   :key="item.name"
                   type="button"
                   @click="triggerDrone(item)"
-                  class="h-7 px-2.5 rounded-[4px] border text-[11px] font-mono font-medium transition-[background-color,border-color,color,transform] shrink-0 cursor-pointer active:scale-95"
+                  class="h-7 px-2.5 rounded-[4px] border text-[11px] font-medium transition-[background-color,border-color,color,transform] shrink-0 cursor-pointer active:scale-95"
                   :class="activeDrone === item.name ?'bg-[#D5FF40] text-[#0F0F0F] border-[#D5FF40] font-bold':'bg-[#141413] border-white/[0.08] text-[#C4C7BA] hover:text-white hover:border-white/20'"
                 >
                   {{ item.name }}
@@ -567,7 +568,7 @@ onUnmounted(() => {
               <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-white">Noise Gate dan Ambang Batas Suara</span>
                 <span
-                  class="text-[9px] font-mono px-1.5 py-0.5 rounded-[3px] border"
+                  class="text-[10px] font-medium px-1.5 py-0.5 rounded-[3px] border"
                   :class="currentDbFs >= noiseThreshold ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]' : 'bg-[#141413] border-white/[0.08] text-[#A1A1AA]'"
                 >
                   {{ currentDbFs >= noiseThreshold ? 'Vokal Terbaca' : 'Senyap' }}
@@ -579,9 +580,9 @@ onUnmounted(() => {
 
               <!-- Threshold Slider -->
               <div class="flex flex-col gap-1 pt-0.5">
-                <div class="flex items-center justify-between text-[10px] font-mono text-[#8E8E93]">
+                <div class="flex items-center justify-between text-[10px] text-[#8E8E93]">
                   <span>Sensitivitas Ambang:</span>
-                  <span class="text-[#D5FF40]">{{ noiseThreshold }} dBFS</span>
+                  <span class="font-mono tabular-nums text-[#D5FF40]">{{ noiseThreshold }} dBFS</span>
                 </div>
                 <input
                   type="range"
@@ -595,9 +596,9 @@ onUnmounted(() => {
 
               <!-- Live VU Meter Input Level -->
               <div class="flex flex-col gap-1 pt-0.5">
-                <div class="flex items-center justify-between text-[10px] font-mono text-[#A1A1AA]">
+                <div class="flex items-center justify-between text-[10px] text-[#A1A1AA]">
                   <span>Level Masukan:</span>
-                  <span :class="currentDbFs >= noiseThreshold ? 'text-white' : 'text-[#A1A1AA]'">{{ currentDbFs }} dBFS</span>
+                  <span class="font-mono tabular-nums" :class="currentDbFs >= noiseThreshold ? 'text-white' : 'text-[#A1A1AA]'">{{ currentDbFs }} dBFS</span>
                 </div>
                 <div class="h-1.5 w-full rounded-full bg-[#131313] border border-white/[0.06] overflow-hidden relative">
                   <div

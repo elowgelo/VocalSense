@@ -182,12 +182,12 @@ const register1 = computed(() => {
   const startHz = midiToFreq(start).toFixed(1);
   const endHz = midiToFreq(end).toFixed(1);
   return {
-    name: `Register Dada • ${startNote} hingga ${endNote}`,
-    rangeText: `${startNote} — ${endNote}`,
+    name: `Register Dada (${startNote} - ${endNote})`,
+    rangeText: `${startNote} - ${endNote}`,
     playNote: startNote,
     semitones: semi,
     sub: 'Rentang Nada Rendah',
-    freqText: `${semi} Semitone • ${startHz} Hz hingga ${endHz} Hz`,
+    freqText: `${semi} semitone, ${startHz} - ${endHz} Hz`,
     freqDetail: `Frekuensi ${startHz} Hz hingga ${endHz} Hz`,
     accuracy: latestPitchAcc.value !== null ? `${latestPitchAcc.value}%` : 'Belum Ada Data',
   };
@@ -200,8 +200,8 @@ const register2 = computed(() => {
   const startNote = midiToNote(start);
   const endNote = midiToNote(end);
   return {
-    name: `Tessitura Nyaman • ${startNote} hingga ${endNote}`,
-    rangeText: `${startNote} — ${endNote}`,
+    name: `Tessitura Nyaman (${startNote} - ${endNote})`,
+    rangeText: `${startNote} - ${endNote}`,
     playNote: startNote,
     semitones: semi,
     sub: 'Tessitura Paling Nyaman',
@@ -219,8 +219,8 @@ const register3 = computed(() => {
   const endNote = midiToNote(end);
   const dev = latestAvgCents.value !== null ? (Number(latestAvgCents.value) + 4.4).toFixed(1) : null;
   return {
-    name: `Passaggio • ${startNote} hingga ${endNote}`,
-    rangeText: `${startNote} — ${endNote}`,
+    name: `Passaggio (${startNote} - ${endNote})`,
+    rangeText: `${startNote} - ${endNote}`,
     playNote: startNote,
     semitones: semi,
     sub: 'Area Rawan Ketegangan',
@@ -233,7 +233,7 @@ const register4 = computed(() => {
   const hz = maxFreqHz.value;
   const reportId = latestReport.value?.id;
   return {
-    name: `Head Voice Ekspansi • ${note}`,
+    name: `Head Voice Ekspansi (${note})`,
     rangeText: note,
     playNote: note,
     semitones: 4,
@@ -356,8 +356,8 @@ onMounted(() => {
             <span>Kembali ke Riwayat Sesi</span>
           </router-link>
 
-          <!-- sep: • -->
-          <span class="text-[12px] text-[#A1A1AA]">•</span>
+          <!-- sep -->
+          <span class="text-[12px] text-[#52525B]">/</span>
 
           <!-- crumb: Peta Register Vokal dan Analisis Rentang Nada -->
           <h1 class="text-[14px] xl:text-[15px] font-semibold text-white truncate">
@@ -390,14 +390,12 @@ onMounted(() => {
       <section class="w-full h-[124px] xl:h-[132px] bg-[#191917] border border-[#282824] rounded-[8px] p-4 xl:p-5 flex flex-col justify-between shrink-0 shadow-sm">
         <!-- sh: Header Row (hl + tag) -->
         <div class="h-[24px] flex items-center justify-between">
-          <!-- hl: Title + Dot + Sub -->
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
             <span class="text-[14px] xl:text-[15px] font-semibold text-white">
               Kontur Rentang Vokal Aktif: {{ lowestNote }} hingga {{ highestNote }}
             </span>
-            <span class="text-[12px] text-[#A1A1AA]">•</span>
             <span class="text-[11.5px] xl:text-[12px] text-[#A1A1AA]">
-              {{ totalSemitones }} Semitone Total • Span Frekuensi {{ minFreqHz }} Hz hingga {{ maxFreqHz }} Hz
+              <span class="font-mono tabular-nums">{{ totalSemitones }}</span> semitone total, span frekuensi <span class="font-mono tabular-nums">{{ minFreqHz }}</span> hingga <span class="font-mono tabular-nums">{{ maxFreqHz }}</span> Hz
             </span>
           </div>
 
@@ -450,7 +448,7 @@ onMounted(() => {
               </div>
             </div>
             <span class="text-[10px] text-white leading-tight truncate mt-0.5">
-              {{ register2.semitones }} Semitone • Intonasi Paling Rileks dan Akurasi {{ register2.accuracy }}
+              {{ register2.semitones }} semitone, intonasi paling rileks dengan akurasi {{ register2.accuracy }}
             </span>
           </div>
 
@@ -468,7 +466,7 @@ onMounted(() => {
               <span v-if="playingNote === register3.playNote" class="material-symbols-rounded text-[16px] text-[#D5FF40] animate-pulse shrink-0 ml-1">volume_up</span>
             </div>
             <span class="text-[10px] text-[#A1A1AA] leading-tight truncate mt-0.5">
-              {{ register3.semitones }} Semitone • Titik Transisi
+              {{ register3.semitones }} semitone, titik transisi
             </span>
           </div>
 
@@ -503,7 +501,7 @@ onMounted(() => {
           <!-- th: Header (Top) -->
           <div class="flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-semibold text-[#A1A1AA] tracking-wider">Fondasi Bawah</span>
+              <span class="text-[11px] font-semibold text-[#A1A1AA]">Fondasi Bawah</span>
               <span class="h-[22px] px-2.5 rounded-[4px] bg-[#131313] border border-[#282824] text-[10px] font-semibold text-[#C0C2B8] flex items-center">
                 {{ register1.semitones }} Semitone
               </span>
@@ -522,19 +520,19 @@ onMounted(() => {
             <!-- pts: 4 Bullet Points (gap: 6px tightly packed at bottom) -->
             <div class="flex flex-col gap-1.5 text-[11px] xl:text-[11.5px] text-[#C0C2B8]">
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">Akurasi intonasi {{ register1.accuracy }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">Resonansi dada penuh dan stabil</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">Stabilitas laring sangat rileks</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">{{ register1.freqDetail }}</span>
               </div>
             </div>
@@ -546,7 +544,7 @@ onMounted(() => {
           <!-- th: Header (Top) -->
           <div class="flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-semibold text-[#D5FF40] tracking-wider">Zona Intonasi Emas</span>
+              <span class="text-[11px] font-semibold text-[#D5FF40]">Zona Intonasi Emas</span>
               <span class="h-[22px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] text-[10px] font-semibold text-[#D5FF40] flex items-center">
                 Akurasi {{ register2.accuracy }}
               </span>
@@ -565,19 +563,19 @@ onMounted(() => {
             <!-- pts: 4 Bullet Points (gap: 6px tightly packed at bottom) -->
             <div class="flex flex-col gap-1.5 text-[11px] xl:text-[11.5px] text-white">
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">{{ register2.semitones }} semitone paling terkontrol</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">Deviasi pitch rata-rata {{ register2.cents }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">Dukungan diafragma {{ register2.breath }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">Zona repertori lagu utama</span>
               </div>
             </div>
@@ -589,7 +587,7 @@ onMounted(() => {
           <!-- th: Header (Top) -->
           <div class="flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-semibold text-[#A1A1AA] tracking-wider">Titik Transisi Laring</span>
+              <span class="text-[11px] font-semibold text-[#A1A1AA]">Titik Transisi Laring</span>
               <span class="h-[22px] px-2.5 rounded-[4px] bg-[#131313] border border-[#282824] text-[10px] font-semibold text-[#C0C2B8] flex items-center">
                 Passaggio Kritis
               </span>
@@ -608,19 +606,19 @@ onMounted(() => {
             <!-- pts: 4 Bullet Points (gap: 6px tightly packed at bottom) -->
             <div class="flex flex-col gap-1.5 text-[11px] xl:text-[11.5px] text-[#C0C2B8]">
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">Peralihan register dada ke kepala</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">{{ register3.devText }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">Butuh pelepasan tekanan rahang</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#A1A1AA] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#52525B] shrink-0"></span>
                 <span class="truncate">Fokus prioritas latihan Maestro AI</span>
               </div>
             </div>
@@ -632,7 +630,7 @@ onMounted(() => {
           <!-- th: Header (Top) -->
           <div class="flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-[10.5px] font-semibold text-[#D5FF40] tracking-wider">Capaian Rekor Baru</span>
+              <span class="text-[11px] font-semibold text-[#D5FF40]">Capaian Rekor Baru</span>
               <span class="h-[22px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] text-[10px] font-semibold text-[#D5FF40] flex items-center">
                 +4 Semitone Baru
               </span>
@@ -651,19 +649,19 @@ onMounted(() => {
             <!-- pts: 4 Bullet Points (gap: 6px tightly packed at bottom) -->
             <div class="flex flex-col gap-1.5 text-[11px] xl:text-[11.5px] text-white">
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">{{ register4.firstDetected }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">{{ register4.freqText }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">{{ register4.vibratoText }}</span>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[#D5FF40] text-[11px] leading-none">•</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
                 <span class="truncate">{{ register4.fachText }}</span>
               </div>
             </div>
@@ -704,9 +702,9 @@ onMounted(() => {
             >
               <div class="flex items-center gap-3 sm:gap-4">
                 <span :class="row.highlight ? 'text-white font-semibold' : 'text-[#C0C2B8]'">
-                  {{ row.date }} • {{ row.sessionLabel }}
+                  {{ row.date }} ({{ row.sessionLabel }})
                 </span>
-                <span class="text-[#A1A1AA]">•</span>
+                <span class="w-[1px] h-3 bg-[#282824]"></span>
                 <span :class="row.highlight ? 'text-[#D5FF40] font-bold text-[12.5px] xl:text-[13px]' : 'text-white font-bold text-[12.5px] xl:text-[13px]'">
                   {{ row.range }}
                 </span>
@@ -729,7 +727,7 @@ onMounted(() => {
         <div class="flex-1 bg-[#191917] border-2 border-[#D5FF40] rounded-[8px] p-5 xl:p-6 flex flex-col justify-between min-h-[290px] xl:min-h-[310px] h-full gap-3">
           <!-- ttop: Kick + Title + Description -->
           <div class="flex flex-col gap-1">
-            <span class="text-[11px] font-bold text-[#D5FF40] tracking-wider">
+            <span class="text-[11px] font-semibold text-[#D5FF40]">
               Target Klasifikasi Konservatori
             </span>
             <h3 class="text-[24px] xl:text-[26px] font-extrabold text-white tracking-tight leading-tight mt-0.5">

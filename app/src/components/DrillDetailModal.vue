@@ -46,8 +46,8 @@ const drillNotes = computed(() => {
 const rangeHeaderText = computed(() => {
   if (!props.drill) return '';
   if (props.drill.range_detail) return props.drill.range_detail;
-  const r = props.drill.range || 'C4 — C5';
-  return r.includes('Oktaf') ? r : `${r} • 1 Oktaf`;
+  const r = props.drill.range || 'C4 - C5';
+  return r.includes('Oktaf') ? r : `${r} (1 Oktaf)`;
 });
 
 function clearPreviewTimers() {
@@ -169,8 +169,9 @@ onUnmounted(() => {
       <div class="flex flex-col gap-[18px] min-h-0">
         <!-- M_Hdr (32px) -->
         <div class="h-[32px] flex items-center justify-between gap-3 shrink-0">
-          <div class="text-[#D5FF40] text-[11px] font-semibold tracking-wide truncate">
-            Tingkat: {{ drill.level || 'Pemula' }} • {{ drill.category || 'Arpeggio Pentatonik' }}
+          <div class="flex items-center gap-2 text-[#D5FF40] text-[11px] font-semibold truncate">
+            <span>Tingkat {{ drill.level || 'Pemula' }}</span>
+            <span class="text-[#8E8E93] font-normal">({{ drill.category || 'Arpeggio Pentatonik' }})</span>
           </div>
           <button
             type="button"
@@ -201,14 +202,9 @@ onUnmounted(() => {
         <!-- Specs_Row -->
         <div class="flex flex-wrap items-center gap-x-[20px] gap-y-1 text-[11.5px] font-medium text-[#D4D4D8]">
           <span>Jangkauan Vokal: {{ rangeHeaderText }}</span>
-          <span class="text-[#3F3F3E]">•</span>
-          <span>Tempo Acuan: {{ drill.tempo || 76 }} BPM • Birama {{ drill.time_signature || '4/4' }}</span>
-          <span class="text-[#3F3F3E]">•</span>
-          <span class="text-[#D5FF40]">Sensor Pitch: Real-time • Toleransi {{ pitchTolerance }}c</span>
-          <template v-if="drill.attempts_count > 0">
-            <span class="text-[#3F3F3E]">•</span>
-            <span class="text-[#A1A1AA]">{{ drill.attempts_count }}x Dilatih (Skor {{ Math.round(drill.best_score) }})</span>
-          </template>
+          <span>Tempo: <span class="font-mono tabular-nums">{{ drill.tempo || 76 }}</span> BPM, birama <span class="font-mono tabular-nums">{{ drill.time_signature || '4/4' }}</span></span>
+          <span class="text-[#D5FF40]">Sensor Pitch Real-time (toleransi <span class="font-mono tabular-nums">{{ pitchTolerance }}</span>c)</span>
+          <span v-if="drill.attempts_count > 0" class="text-[#A1A1AA]"><span class="font-mono tabular-nums">{{ drill.attempts_count }}</span>x dilatih (skor <span class="font-mono tabular-nums">{{ Math.round(drill.best_score) }}</span>)</span>
         </div>
 
         <!-- Divider -->
@@ -216,25 +212,26 @@ onUnmounted(() => {
 
         <!-- Instr_Sec (3-Phase Listen-Then-Sing) -->
         <div class="flex flex-col gap-[14px]">
-          <div class="text-[10.5px] font-bold text-[#A1A1AA] tracking-wider">
-            Instruksi 3 Tahap Latihan • Dengarkan dan Nyanyikan
+          <div class="text-[11px] font-semibold text-[#A1A1AA]">
+            Instruksi 3 Tahap Latihan: Dengarkan dan Nyanyikan
           </div>
 
           <!-- Phase 01 -->
           <div class="flex items-start gap-[14px]">
-            <span class="text-[13px] font-bold text-[#D5FF40] shrink-0 leading-[20px]">01.</span>
+            <span class="text-[13px] font-mono tabular-nums font-bold text-[#D5FF40] shrink-0 leading-[20px]">01.</span>
             <div class="flex flex-col gap-[2px] flex-1">
               <div class="flex items-center justify-between gap-2">
                 <strong class="text-[12.5px] font-semibold text-white leading-[19px]">
-                  Fase 1: Listen • Dengarkan Acuan Nada
+                  Fase 1 (Listen): Dengarkan Acuan Nada
                 </strong>
                 <button
                   type="button"
                   data-testid="drill-preview-btn"
                   @click="togglePreviewSequence"
-                  class="text-[11px] font-semibold text-[#D5FF40] hover:underline cursor-pointer bg-transparent border-0 p-0 shrink-0"
+                  class="text-[11px] font-semibold text-[#D5FF40] hover:underline cursor-pointer bg-transparent border-0 p-0 shrink-0 inline-flex items-center gap-1"
                 >
-                  {{ isPreviewPlaying ? '■ Hentikan Nada' : '▶ Dengarkan Contoh Nada' }}
+                  <span class="material-symbols-rounded text-[15px]">{{ isPreviewPlaying ? 'stop' : 'play_arrow' }}</span>
+                  <span>{{ isPreviewPlaying ? 'Hentikan Nada' : 'Dengarkan Contoh Nada' }}</span>
                 </button>
               </div>
               <p class="text-[11px] text-[#A1A1AA] leading-[17px]">
@@ -245,10 +242,10 @@ onUnmounted(() => {
 
           <!-- Phase 02 -->
           <div class="flex items-start gap-[14px]">
-            <span class="text-[13px] font-bold text-[#A1A1AA] shrink-0 leading-[20px]">02.</span>
+            <span class="text-[13px] font-mono tabular-nums font-bold text-[#A1A1AA] shrink-0 leading-[20px]">02.</span>
             <div class="flex flex-col gap-[2px]">
               <strong class="text-[12.5px] font-semibold text-[#D4D4D8] leading-[19px]">
-                Fase 2: Sing • Tirukan Vokal Solmisasi
+                Fase 2 (Sing): Tirukan Vokal Solmisasi
               </strong>
               <p class="text-[11px] text-[#A1A1AA] leading-[17px]">
                 Lantunkan vokal mengikuti nada target. Sensor pitch akan melacak intonasi secara real-time.
@@ -258,10 +255,10 @@ onUnmounted(() => {
 
           <!-- Phase 03 -->
           <div class="flex items-start gap-[14px]">
-            <span class="text-[13px] font-bold text-[#A1A1AA] shrink-0 leading-[20px]">03.</span>
+            <span class="text-[13px] font-mono tabular-nums font-bold text-[#A1A1AA] shrink-0 leading-[20px]">03.</span>
             <div class="flex flex-col gap-[2px]">
               <strong class="text-[12.5px] font-semibold text-[#D4D4D8] leading-[19px]">
-                Fase 3: Evaluate • Evaluasi dan Skor AI
+                Fase 3 (Evaluate): Evaluasi dan Skor AI
               </strong>
               <p class="text-[11px] text-[#A1A1AA] leading-[17px]">
                 AI menganalisis akurasi nada, kestabilan vibrato, dan transisi interval, lalu memberikan skor pedagogis instan beserta rekomendasi latihan.
@@ -279,7 +276,7 @@ onUnmounted(() => {
         <div class="flex items-center gap-[8px] text-[11px] text-[#A1A1AA] min-w-0">
           <span class="material-symbols-rounded text-[#A1A1AA] text-[16px] shrink-0">mic</span>
           <span data-testid="drill-mic-status" class="truncate">
-            Mikrofon: {{ detectedMicLabel }} • Audio Synth {{ sampleRateKhz }} kHz Siap
+            Mikrofon: {{ detectedMicLabel }}, audio synth <span class="font-mono tabular-nums">{{ sampleRateKhz }}</span> kHz siap
           </span>
         </div>
 
@@ -289,7 +286,8 @@ onUnmounted(() => {
           @click="handleStart"
           class="h-[42px] px-[24px] rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#0F0F0F] font-bold text-[12.5px] flex items-center justify-center gap-2 cursor-pointer transition-[background-color,border-color,color,transform] active:scale-[0.98] shadow-sm shrink-0 whitespace-nowrap"
         >
-          <span>Mulai Latihan Solfeggio →</span>
+          <span>Mulai Latihan Solfeggio</span>
+          <span class="material-symbols-rounded text-[16px]">arrow_forward</span>
         </button>
       </div>
     </div>

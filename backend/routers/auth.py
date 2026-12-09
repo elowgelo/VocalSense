@@ -366,7 +366,7 @@ def forgot_password(request: Request, body: ForgotPasswordIn, db: Session = Depe
     if config.SMTP_HOST:
         try:
             msg = EmailMessage()
-            msg["Subject"] = "Pemulihan Kata Sandi — VocalSense AI"
+            msg["Subject"] = "Pemulihan Kata Sandi - VocalSense AI"
             msg["From"] = config.SMTP_FROM
             msg["To"] = user.email
             msg.set_content(

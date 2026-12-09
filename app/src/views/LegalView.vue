@@ -6,7 +6,7 @@
         <router-link to="/" class="text-[13px] font-semibold text-white hover:text-[#D5FF40] transition-colors shrink-0">
           VocalSense AI
         </router-link>
-        <span class="text-[#71717A] text-xs">•</span>
+        <span class="text-[#52525B] text-xs">/</span>
         <span class="text-xs text-[#C0C2B8] truncate">Dokumen Legal &amp; Kepatuhan</span>
       </div>
 
@@ -51,7 +51,7 @@
       >
         <div class="border-b border-[#282824] pb-4">
           <h1 class="text-lg font-bold text-white">Syarat dan Ketentuan Layanan (Terms of Service)</h1>
-          <p class="text-[11px] text-[#8E8E93] mt-1">Pembaruan terakhir: 1 Desember 2026 • VocalSense AI Indonesia</p>
+          <p class="text-[11px] text-[#8E8E93] mt-1">Pembaruan terakhir: 1 Desember 2026, VocalSense AI Indonesia</p>
         </div>
 
         <section class="flex flex-col gap-1.5">
@@ -96,7 +96,7 @@
         <section class="flex flex-col gap-1.5">
           <h2 class="text-sm font-semibold text-white">1. Data yang Kami Kumpulkan</h2>
           <p>
-            Kami mengumpulkan data akun (nama, email, hash kata sandi), data transaksi langganan (nomor invoice, status pembayaran dari DOKU — kami tidak pernah menyimpan nomor kartu kredit atau PIN e-wallet Anda), serta berkas rekaman audio dan metrik akustik vokal yang Anda kirimkan secara sadar melalui Studio.
+            Kami mengumpulkan data akun (nama, email, hash kata sandi), data transaksi langganan (nomor invoice dan status pembayaran dari DOKU; kami tidak pernah menyimpan nomor kartu kredit atau PIN e-wallet Anda), serta berkas rekaman audio dan metrik akustik vokal yang Anda kirimkan secara sadar melalui Studio.
           </p>
         </section>
 
@@ -135,14 +135,14 @@
         <section class="flex flex-col gap-1.5">
           <h2 class="text-sm font-semibold text-white">2. Ketentuan Pengembalian Dana</h2>
           <p>
-            Pengembalian dana (refund) dapat diajukan dalam waktu <strong>7 hari kalender</strong> sejak transaksi berhasil apabila terjadi: (a) pembayaran ganda (*double charge*) untuk invoice yang sama, atau (b) gangguan teknis sistem VocalSense yang membuat fitur berbayar tidak dapat digunakan sama sekali dan tidak dapat diselesaikan dalam 3×24 jam.
+            Pengembalian dana (refund) dapat diajukan dalam waktu <strong>7 hari kalender</strong> sejak transaksi berhasil apabila terjadi: (a) pembayaran ganda (double charge) untuk invoice yang sama, atau (b) gangguan teknis sistem VocalSense yang membuat fitur berbayar tidak dapat digunakan sama sekali dan tidak dapat diselesaikan dalam 3×24 jam.
           </p>
         </section>
 
         <section class="flex flex-col gap-1.5">
           <h2 class="text-sm font-semibold text-white">3. Prosedur Pengajuan</h2>
           <p>
-            Kirimkan nomor referensi transaksi (<code class="font-mono text-[#D5FF40]">VS-TRX-...</code>), email akun, dan bukti transfer ke tim dukungan VocalSense. Proses verifikasi dan pengembalian dana memerlukan waktu 5–10 hari kerja sesuai kebijakan bank/channel DOKU terkait.
+            Kirimkan nomor referensi transaksi (<span class="font-medium text-[#D5FF40]">VS-TRX-...</span>), email akun, dan bukti transfer ke tim dukungan VocalSense. Proses verifikasi dan pengembalian dana memerlukan waktu 5–10 hari kerja sesuai kebijakan bank/channel DOKU terkait.
           </p>
         </section>
       </article>

@@ -47,7 +47,7 @@ export function buildDrillBlueprint(task, profile = null, transposeSemitones = 0
   let type = 'scale_precision';
   let typeLabel = 'Presisi Tangga Nada';
   let resonanceZone = 'mask';
-  let vowelGuide = 'MA – ME – MI';
+  let vowelGuide = 'Ma - Me - Mi';
   let defaultBpm = 76;
   let breathCycle = { inhale: 4, hold: 2, exhale: 6, rest: 2 };
   let pattern = [
@@ -71,7 +71,7 @@ export function buildDrillBlueprint(task, profile = null, transposeSemitones = 0
     type = 'breathing_sovt';
     typeLabel = 'SOVT & Kontrol Napas';
     resonanceZone = 'chest';
-    vowelGuide = 'BRRR / HMMM';
+    vowelGuide = 'Brrr / Hmmm';
     defaultBpm = 68;
     breathCycle = { inhale: 4, hold: 2, exhale: 8, rest: 2 };
     pattern = [
@@ -92,7 +92,7 @@ export function buildDrillBlueprint(task, profile = null, transposeSemitones = 0
     type = 'arpeggio_agility';
     typeLabel = 'Arpeggio & Transisi Register';
     resonanceZone = 'head';
-    vowelGuide = 'NEE – NAY – NAH';
+    vowelGuide = 'Nee - Nay - Nah';
     defaultBpm = 84;
     breathCycle = { inhale: 3, hold: 1, exhale: 6, rest: 2 };
     pattern = [
@@ -107,25 +107,25 @@ export function buildDrillBlueprint(task, profile = null, transposeSemitones = 0
     tips = [
       { label: 'Lompatan Interval', text: 'Bayangkan nada tinggi berada di depan (mask), bukan didorong ke atas tenggorokan.' },
       { label: 'Transisi Passaggio', text: 'Ringankan volume sedikit saat memasuki nada Do tinggi agar tidak pecah.' },
-      { label: 'Presisi Serangan', text: 'Bidik langsung pusat blok nada tanpa menyeret (*scooping*) dari bawah.' },
+      { label: 'Presisi Serangan', text: 'Bidik langsung pusat blok nada tanpa menyeret (scooping) dari bawah.' },
     ];
   } else if (text.includes('resonansi') || text.includes('formant') || text.includes('ah ke uh') || text.includes('pharyngeal') || text.includes('head voice')) {
     type = 'resonance_formant';
     typeLabel = 'Penempatan Resonansi & Formant';
     resonanceZone = 'mask';
-    vowelGuide = 'AH → OH → UH';
+    vowelGuide = 'Ah -> Oh -> Uh';
     defaultBpm = 64;
     breathCycle = { inhale: 4, hold: 2, exhale: 8, rest: 2 };
     pattern = [
-      { semi: 0, solfege: 'Do', beats: 4, vowel: 'AH' },
-      { semi: 0, solfege: 'Do', beats: 4, vowel: 'OH' },
-      { semi: 4, solfege: 'Mi', beats: 4, vowel: 'UH' },
-      { semi: 7, solfege: 'Sol', beats: 4, vowel: 'AH → UH' },
-      { semi: 4, solfege: 'Mi', beats: 3, vowel: 'OH' },
-      { semi: 0, solfege: 'Do', beats: 4, vowel: 'UH' },
+      { semi: 0, solfege: 'Do', beats: 4, vowel: 'Ah' },
+      { semi: 0, solfege: 'Do', beats: 4, vowel: 'Oh' },
+      { semi: 4, solfege: 'Mi', beats: 4, vowel: 'Uh' },
+      { semi: 7, solfege: 'Sol', beats: 4, vowel: 'Ah -> Uh' },
+      { semi: 4, solfege: 'Mi', beats: 3, vowel: 'Oh' },
+      { semi: 0, solfege: 'Do', beats: 4, vowel: 'Uh' },
     ];
     tips = [
-      { label: 'Transisi Vokal AH → UH', text: 'Pertahankan ruang belakang mulut terbuka lebar sambil membulatkan bibir perlahan.' },
+      { label: 'Transisi Vokal Ah ke Uh', text: 'Pertahankan ruang belakang mulut terbuka lebar sambil membulatkan bibir perlahan.' },
       { label: 'Getaran Mask (300–1000 Hz)', text: 'Rasakan getaran ringan di tulang pipi dan pangkal hidung (bukan di tenggorokan).' },
       { label: 'Sustain Stabil', text: 'Tahan nada 4 ketuk penuh tanpa perubahan pitch saat mengganti bentuk huruf vokal.' },
     ];
@@ -133,7 +133,7 @@ export function buildDrillBlueprint(task, profile = null, transposeSemitones = 0
     type = 'vibrato_control';
     typeLabel = 'Kontrol Vibrato 5.5 Hz';
     resonanceZone = 'head';
-    vowelGuide = 'AAH (Sustain)';
+    vowelGuide = 'Aah (Sustain)';
     defaultBpm = 60;
     breathCycle = { inhale: 4, hold: 2, exhale: 8, rest: 2 };
     pattern = [

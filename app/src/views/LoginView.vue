@@ -310,8 +310,8 @@ function closeRecovery() {
                 type="text"
                 inputmode="numeric"
                 autocomplete="one-time-code"
-                placeholder="123456 atau XXXX-XXXX"
-                class="w-full bg-transparent text-[14px] text-white placeholder:text-[#6E7179] outline-none font-mono tracking-widest"
+                placeholder="123456 atau kode cadangan"
+                class="w-full bg-transparent text-[14px] text-white placeholder:text-[#6E7179] outline-none font-mono tabular-nums tracking-wider"
               />
             </div>
           </div>

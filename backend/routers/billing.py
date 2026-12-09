@@ -34,7 +34,7 @@ PLANS = [
         "name": "Free Singer (Trial)",
         "price": 0,
         "billing_cycle": "forever",
-        "billing_period": "Gratis • 3x Rekam & Simpan",
+        "billing_period": "Gratis (3x Rekam & Simpan)",
         "duration_days": 0,
         "quota_seconds": 60,
         "daily_limit": 3,
@@ -54,7 +54,7 @@ PLANS = [
         "name": "Pro Studio",
         "price": 79000,
         "billing_cycle": "monthly",
-        "billing_period": "Per Bulan • Batal Kapan Saja",
+        "billing_period": "Per Bulan, Batal Kapan Saja",
         "duration_days": 30,
         "quota_seconds": 300,
         "daily_limit": 9999,
@@ -77,7 +77,7 @@ PLANS = [
         "price": 711000,
         "monthly_equivalent": 59250,
         "billing_cycle": "yearly",
-        "billing_period": "Per Tahun • Hemat 25%",
+        "billing_period": "Per Tahun (Hemat 25%)",
         "duration_days": 365,
         "quota_seconds": 300,
         "daily_limit": 9999,
@@ -99,7 +99,7 @@ PLANS = [
         "name": "Conservatory Master",
         "price": 149000,
         "billing_cycle": "monthly",
-        "billing_period": "Per Bulan • Institusi & Pelatih",
+        "billing_period": "Per Bulan (Institusi & Pelatih)",
         "duration_days": 30,
         "quota_seconds": 900,
         "daily_limit": 9999,
@@ -120,7 +120,7 @@ PLANS = [
         "price": 1341000,
         "monthly_equivalent": 111750,
         "billing_cycle": "yearly",
-        "billing_period": "Per Tahun • Hemat 25%",
+        "billing_period": "Per Tahun (Hemat 25%)",
         "duration_days": 365,
         "quota_seconds": 900,
         "daily_limit": 9999,
@@ -866,7 +866,7 @@ def _render_invoice_html(tx: FinancialTransaction, user: User) -> str:
 <html lang="id">
 <head>
 <meta charset="utf-8" />
-<title>Invoice {html.escape(tx.transaction_ref)} — VocalSense AI</title>
+<title>Invoice {html.escape(tx.transaction_ref)} - VocalSense AI</title>
 <style>
   body {{ font-family: 'Poppins', Arial, sans-serif; background: #0f0f0f; color: #f4f4f5; margin: 0; padding: 32px; }}
   .sheet {{ max-width: 720px; margin: 0 auto; background: #191917; border: 1px solid #282824; border-radius: 16px; padding: 32px; }}
@@ -877,8 +877,8 @@ def _render_invoice_html(tx: FinancialTransaction, user: User) -> str:
   .label {{ color: #71717a; font-size: 11px; margin-bottom: 4px; }}
   table {{ width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }}
   th, td {{ text-align: left; padding: 12px 10px; border-bottom: 1px solid #282824; }}
-  th {{ color: #a1a1aa; font-weight: 600; font-size: 11px; text-transform: uppercase; }}
-  .right {{ text-align: right; }}
+  th {{ color: #a1a1aa; font-weight: 600; font-size: 11px; }}
+  .right {{ text-align: right; font-variant-numeric: tabular-nums; }}
   .total-row td {{ font-weight: 700; color: #d5ff40; font-size: 15px; border-bottom: none; }}
   .footer {{ margin-top: 28px; font-size: 11px; color: #71717a; display: flex; justify-content: space-between; }}
   @media print {{ body {{ background: #fff; color: #111; padding: 0; }} .sheet {{ background: #fff; border: 1px solid #ddd; }} .total-row td {{ color: #111; }} }}
@@ -891,7 +891,7 @@ def _render_invoice_html(tx: FinancialTransaction, user: User) -> str:
         <div class="brand">VocalSense AI Indonesia</div>
         <div style="color:#a1a1aa;font-size:12px;margin-top:4px;">Bukti Pembayaran &amp; Invoice Langganan (DOKU)</div>
       </div>
-      <div class="badge">{html.escape(tx.status.upper())}</div>
+      <div class="badge">{html.escape((tx.status or "Pending").capitalize())}</div>
     </div>
     <div class="grid">
       <div>

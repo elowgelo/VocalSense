@@ -47,7 +47,7 @@
 
           <!-- Nav Items -->
           <div class="flex flex-col gap-1.5 pt-1">
-            <div class="text-[10px] font-bold text-[#A1A1AA] tracking-wider mb-0.5">Navigasi Aplikasi</div>
+            <div class="text-[10.5px] font-semibold text-[#A1A1AA] mb-0.5">Navigasi Aplikasi</div>
 
             <router-link
               v-for="item in navLinks"
@@ -86,7 +86,7 @@
             </button>
 
             <div v-if="isAdmin" class="flex flex-col gap-1.5 pt-2 mt-1 border-t border-[#282824]">
-              <div class="text-[10px] font-bold text-[#D5FF40] tracking-wider">
+              <div class="text-[10.5px] font-semibold text-[#D5FF40]">
                 Panel Administrator
               </div>
               <router-link
@@ -123,7 +123,7 @@
               <div class="min-w-0">
                 <div class="text-xs font-bold text-white truncate">{{ user.name || 'Vokalis VocalSense' }}</div>
                 <div class="text-[10px] text-[#A1A1AA] truncate">
-                  {{ user.email ? `${user.email} • ${tierLabel}` : tierLabel }}
+                  {{ user.email ? `${user.email} (${tierLabel})` : tierLabel }}
                 </div>
               </div>
             </div>

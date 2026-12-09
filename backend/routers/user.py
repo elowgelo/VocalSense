@@ -253,7 +253,7 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
             featured_recordings.append({
                 "id": r.id,
                 "song_title": r.song_title or f"Sesi Vokal #{r.id}",
-                "subtitle": f"Take #{r.id} • {sr_label} Studio",
+                "subtitle": f"Take #{r.id}, {sr_label} Studio",
                 "pitch_accuracy": round(r.pitch_accuracy or r.overall_score or 0.0, 1),
                 "overall_score": round(r.overall_score or 0.0, 1),
                 "duration_seconds": round(float(r.duration_seconds or 0.0), 1),
@@ -287,7 +287,7 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
         latest_date = _format_id_short_date(latest.created_at)
         latest_day_count = daily_counts.get(latest.created_at.date().isoformat(), 1) if latest.created_at else 1
         latest_acc = round(latest.pitch_accuracy or latest.overall_score or 0.0, 1)
-        last_session_summary = f"{latest_date} • {latest_day_count} Sesi • Akurasi {latest_acc}%"
+        last_session_summary = f"{latest_date}, {latest_day_count} Sesi (Akurasi {latest_acc}%)"
     else:
         last_session_summary = "Belum ada sesi latihan tercatat"
 
@@ -321,7 +321,7 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
         {
             "id": "streak_consistency",
             "title": f"Konsistensi Latihan {max(longest_streak, 1)} Hari" if total_sessions else "Konsistensi Latihan Harian",
-            "subtitle": f"Streak aktif {current_streak} hari • rekor {longest_streak} hari",
+            "subtitle": f"Streak aktif {current_streak} hari (rekor {longest_streak} hari)",
             "badge": "Aktif" if current_streak >= 1 else ("Tercatat" if total_sessions >= 1 else "0 Hari"),
             "unlocked": total_sessions >= 1 and longest_streak >= 1,
             "date_label": first_report_date if total_sessions >= 1 else "Belum Diraih",

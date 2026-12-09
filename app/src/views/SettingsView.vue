@@ -79,7 +79,7 @@
           <div class="min-w-0">
             <div class="text-xs font-semibold text-white truncate">{{ form.name || 'Vokalis' }}</div>
             <div class="text-[10.5px] text-[#8E8E93] truncate">
-              {{ form.voice_type }} • {{ form.institution || 'Studio Mandiri' }}
+              {{ form.voice_type }}, {{ form.institution || 'Studio Mandiri' }}
             </div>
           </div>
         </router-link>
@@ -148,7 +148,7 @@
               <span v-else class="text-base font-bold text-white">{{ initials }}</span>
             </div>
             <div class="flex flex-col gap-1.5">
-              <span class="text-[11px] text-[#A1A1AA]">Foto Profil • PNG, JPG, WebP maks 5 MB</span>
+              <span class="text-[11px] text-[#A1A1AA]">Foto Profil (PNG, JPG, WebP maks 5 MB)</span>
               <div class="flex items-center gap-2">
                 <input ref="avatarInputRef" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" @change="handleAvatarUpload" />
                 <button
@@ -179,7 +179,7 @@
             </div>
             <div class="flex flex-col gap-1.5">
               <label class="text-[11px] text-[#A1A1AA]">Username Publik (@handle)</label>
-              <input v-model="form.username" @input="markDirty" type="text" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white font-mono" />
+              <input v-model="form.username" @input="markDirty" type="text" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white" />
             </div>
             <div class="flex flex-col gap-1.5">
               <label class="text-[11px] text-[#A1A1AA]">Klasifikasi Fach Vokal</label>
@@ -194,11 +194,11 @@
             </div>
             <div class="flex flex-col gap-1.5">
               <label class="text-[11px] text-[#A1A1AA]">Email Konservatori / Akun</label>
-              <input :value="`${userMeta.email} • Terverifikasi`" disabled type="text" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] text-[#71717A] cursor-not-allowed" />
+              <input :value="`${userMeta.email} (Terverifikasi)`" disabled type="text" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] text-[#71717A] cursor-not-allowed" />
             </div>
             <div class="flex flex-col gap-1.5 md:col-span-2">
               <label class="text-[11px] text-[#A1A1AA]">Institusi / Studio Vokal</label>
-              <input v-model="form.institution" @input="markDirty" type="text" placeholder="Contoh: The Juilliard School • Vocal Arts" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white" />
+              <input v-model="form.institution" @input="markDirty" type="text" placeholder="Contoh: The Juilliard School, Vocal Arts" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white" />
             </div>
             <div class="flex flex-col gap-1.5 md:col-span-2">
               <label class="text-[11px] text-[#A1A1AA]">Bio Singkat Vokalis</label>
@@ -225,7 +225,7 @@
               <input v-model="pwdForm.current" type="password" placeholder="Masukkan sandi saat ini" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white" />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[11px] text-[#A1A1AA]">Sandi Baru • Minimal 8 Karakter</label>
+              <label class="text-[11px] text-[#A1A1AA]">Sandi Baru (Minimal 8 Karakter)</label>
               <input v-model="pwdForm.next" type="password" placeholder="Minimal 8 karakter" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white" />
             </div>
           </div>
@@ -246,7 +246,7 @@
           <div class="rounded-[10px] bg-[#131313] border border-[#282824] p-4 flex flex-col gap-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div class="text-xs font-semibold text-white">Autentikasi Dua Faktor 2FA • Authenticator</div>
+                <div class="text-xs font-semibold text-white">Autentikasi Dua Faktor (2FA Authenticator)</div>
                 <div class="text-[11px] text-[#8E8E93]">Verifikasi 6 digit TOTP saat masuk dari perangkat baru.</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
@@ -274,15 +274,15 @@
                 Masukkan secret key berikut ke aplikasi Authenticator (Google Authenticator / Authy / 1Password), lalu ketik kode 6 digit untuk aktivasi:
               </p>
               <div class="flex flex-wrap items-center gap-2">
-                <code class="px-3 py-1.5 rounded-[6px] bg-[#0F0F0F] border border-[#282824] text-[#D5FF40] font-mono text-xs select-all">
+                <span class="px-3 py-1.5 rounded-[6px] bg-[#0F0F0F] border border-[#282824] text-[#D5FF40] tabular-nums text-xs select-all">
                   {{ totpSetup.secret }}
-                </code>
+                </span>
                 <button type="button" @click="copyText(totpSetup.secret)" class="h-8 px-2.5 rounded-[6px] bg-[#191917] border border-[#282824] text-[11px] text-white cursor-pointer">
                   Salin Secret
                 </button>
               </div>
               <div class="flex items-center gap-2">
-                <input v-model="totpVerifyCode" type="text" inputmode="numeric" maxlength="6" placeholder="Kode 6 digit" class="h-9 w-40 px-3 rounded-[8px] bg-[#0F0F0F] border border-[#282824] focus:border-[#D5FF40] outline-none text-white font-mono tracking-widest" />
+                <input v-model="totpVerifyCode" type="text" inputmode="numeric" maxlength="6" placeholder="Kode 6 digit" class="h-9 w-40 px-3 rounded-[8px] bg-[#0F0F0F] border border-[#282824] focus:border-[#D5FF40] outline-none text-white font-mono tabular-nums tracking-wider" />
                 <button type="button" @click="confirmVerify2FA" class="h-9 px-3.5 rounded-[8px] bg-[#D5FF40] text-[#191917] text-xs font-semibold cursor-pointer">
                   Aktifkan 2FA
                 </button>
@@ -291,7 +291,7 @@
 
             <!-- Disable 2FA Drawer -->
             <div v-if="showDisable2FA && totpEnabled" class="pt-3 border-t border-[#282824] flex flex-wrap items-center gap-2 text-xs">
-              <input v-model="totpDisableCode" type="text" placeholder="Kode 6 digit atau kode cadangan" class="h-9 w-60 px-3 rounded-[8px] bg-[#0F0F0F] border border-[#282824] focus:border-[#EF4444] outline-none text-white font-mono" />
+              <input v-model="totpDisableCode" type="text" placeholder="Kode 6 digit atau kode cadangan" class="h-9 w-60 px-3 rounded-[8px] bg-[#0F0F0F] border border-[#282824] focus:border-[#EF4444] outline-none text-white tabular-nums" />
               <button type="button" @click="confirmDisable2FA" class="h-9 px-3.5 rounded-[8px] bg-[#EF4444] text-white text-xs font-semibold cursor-pointer">
                 Konfirmasi Nonaktifkan
               </button>
@@ -306,9 +306,9 @@
                 </button>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <code v-for="c in backupCodes" :key="c" class="px-2.5 py-1.5 rounded-[6px] bg-[#0F0F0F] border border-[#282824] text-center font-mono text-[11px] text-white">
+                <span v-for="c in backupCodes" :key="c" class="px-2.5 py-1.5 rounded-[6px] bg-[#0F0F0F] border border-[#282824] text-center tabular-nums text-[11px] text-white">
                   {{ c }}
-                </code>
+                </span>
               </div>
             </div>
           </div>
@@ -366,10 +366,10 @@
             <div class="flex flex-col gap-1.5">
               <label class="text-[11px] text-[#A1A1AA]">Buffer dan Latensi</label>
               <select v-model.number="form.preferred_buffer_size" @change="markDirty" class="h-10 px-3 rounded-[8px] bg-[#131313] border border-[#282824] focus:border-[#D5FF40] outline-none text-white cursor-pointer">
-                <option :value="64">64 Samples • ~1.3 ms</option>
-                <option :value="128">128 Samples • ~2.7 ms</option>
-                <option :value="256">256 Samples • ~5.3 ms</option>
-                <option :value="512">512 Samples • ~10.7 ms</option>
+                <option :value="64">64 Samples (~1.3 ms)</option>
+                <option :value="128">128 Samples (~2.7 ms)</option>
+                <option :value="256">256 Samples (~5.3 ms)</option>
+                <option :value="512">512 Samples (~10.7 ms)</option>
               </select>
             </div>
           </div>
@@ -465,7 +465,7 @@
           <!-- Storage Bar -->
           <div class="flex flex-col gap-2">
             <div class="flex items-center justify-between text-[11px]">
-              <span class="text-[#C0C2B8]">Kapasitas Penyimpanan Cloud • Rekaman Audio dan Foto</span>
+              <span class="text-[#C0C2B8]">Kapasitas Penyimpanan Cloud (Rekaman Audio dan Foto)</span>
               <span class="text-[#D5FF40] font-semibold">{{ formatBytes(storageStats.used) }} dari {{ formatBytes(storageStats.quota) }} ({{ storagePct }}%)</span>
             </div>
             <div class="h-2 w-full rounded-full bg-[#131313] overflow-hidden border border-[#282824]">
@@ -475,7 +475,7 @@
 
           <!-- Invoices List -->
           <div class="flex flex-col gap-2">
-            <span class="text-[11px] font-medium text-[#A1A1AA]">Riwayat Faktur Pajak • PPN 11%</span>
+            <span class="text-[11px] font-medium text-[#A1A1AA]">Riwayat Faktur Pajak (PPN 11%)</span>
 
             <div v-if="invoices.length === 0" class="rounded-[10px] bg-[#131313] border border-[#282824] px-4 py-4 text-xs text-[#8E8E93] flex items-center justify-between">
               <span>Belum ada riwayat transaksi langganan berbayar.</span>
@@ -489,7 +489,7 @@
             >
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="font-semibold text-white truncate">{{ inv.order_id }}</span>
-                <span class="text-[#71717A] hidden sm:inline">• {{ formatInvoiceDate(inv.created_at) }}</span>
+                <span class="text-[#71717A] hidden sm:inline">{{ formatInvoiceDate(inv.created_at) }}</span>
                 <span class="px-2 py-0.5 rounded-[5px] text-[10px] font-semibold" :class="inv.status === 'settled' ? 'bg-[#1F2605] text-[#D5FF40]' : 'bg-[#191917] text-[#A1A1AA]'">
                   {{ inv.status }}
                 </span>

@@ -220,7 +220,7 @@ onUnmounted(() => {
               Tingkat: {{ drill.level }}
             </span>
             <span class="text-[#A1A1AA]">
-              {{ drill.duration }} • {{ drill.phases }} Fase<template v-if="drill.attempts_count > 0"> • {{ drill.attempts_count }}x</template>
+              {{ drill.duration }}, {{ drill.phases }} fase<template v-if="drill.attempts_count > 0"> ({{ drill.attempts_count }}x)</template>
             </span>
           </div>
 
@@ -254,7 +254,8 @@ onUnmounted(() => {
                 ? 'bg-[#D5FF40] border border-[#D5FF40] text-[#0F0F0F] font-bold'
                 : 'bg-[#131313] border border-[#282824] text-white font-semibold'"
             >
-              <span>{{ hoveredId === drill.id ? 'Buka Latihan →' : 'Pilih Modul →' }}</span>
+              <span>{{ hoveredId === drill.id ? 'Buka Latihan' : 'Pilih Modul' }}</span>
+              <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
             </button>
           </div>
         </div>

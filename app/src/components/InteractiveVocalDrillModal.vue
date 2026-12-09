@@ -11,9 +11,9 @@
           <div class="flex flex-col gap-1 min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2.5 py-0.5 rounded-full bg-[#1F2605] border border-[#3E520A] text-[#D5FF40] text-[10px] font-bold">
-                Hari Ke-{{ task.day }} • {{ blueprint.typeLabel }}
+                Hari ke-{{ task.day }}: {{ blueprint.typeLabel }}
               </span>
-              <span class="px-2 py-0.5 rounded-[5px] bg-white/[0.04] border border-white/[0.08] text-[10px] text-[#C0C2B8] font-mono">
+              <span class="px-2 py-0.5 rounded-[5px] bg-white/[0.04] border border-white/[0.08] text-[10px] text-[#C0C2B8]">
                 {{ blueprint.vowelGuide }}
               </span>
               <span class="text-[10.5px] text-[#A1A1AA]">
@@ -46,7 +46,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <div
-                  class="px-2.5 py-1 rounded-[7px] border text-[11px] font-mono font-bold flex items-center gap-1.5"
+                  class="px-2.5 py-1 rounded-[7px] border text-[11px] font-semibold flex items-center gap-1.5"
                   :class="isMicActive ? 'bg-[#1F2605] border-[#3E520A] text-[#D5FF40]' : 'bg-[#131313] border-[#282824] text-[#A1A1AA]'"
                 >
                   <span
@@ -56,7 +56,7 @@
                   <span>{{ currentTargetNote ? `Target: ${currentTargetNote.note} (${currentTargetNote.solfege})` : `Nada Awal: ${blueprint.notes[0]?.note}` }}</span>
                 </div>
 
-                <div class="px-2.5 py-1 rounded-[7px] bg-[#131313] border border-[#282824] text-[11px] font-mono">
+                <div class="px-2.5 py-1 rounded-[7px] bg-[#131313] border border-[#282824] text-[11px]">
                   <span class="text-[#8E8E93]">Suara Anda: </span>
                   <span class="font-bold" :class="livePitchColorClass">
                     {{ liveNoteLabel }}
@@ -64,10 +64,10 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-2 text-[11px] font-mono">
+              <div class="flex items-center gap-2 text-[11px]">
                 <span class="text-[#8E8E93]">Akurasi Drill:</span>
                 <span
-                  class="px-2 py-0.5 rounded-[5px] font-bold"
+                  class="px-2 py-0.5 rounded-[5px] font-mono tabular-nums font-bold"
                   :class="drillAccuracy >= 75 ? 'bg-[#1F2605] text-[#D5FF40]' : (drillAccuracy > 0 ? 'bg-[#241A08] text-[#FBBF24]' : 'bg-[#131313] text-[#8E8E93]')"
                 >
                   {{ totalScoredFrames > 0 ? `${drillAccuracy}%` : '--%' }}
@@ -85,7 +85,7 @@
                 class="absolute top-2.5 right-3 px-3 py-1 rounded-full bg-[#141413]/90 border border-[#D5FF40]/60 text-[11px] font-bold text-[#D5FF40] shadow-md flex items-center gap-1.5"
               >
                 <span class="material-symbols-rounded text-[14px]">graphic_eq</span>
-                <span>{{ currentTargetNote.vowel }} • {{ currentTargetNote.note }}</span>
+                <span>{{ currentTargetNote.vowel }} ({{ currentTargetNote.note }})</span>
               </div>
 
               <!-- Mic Error Notice -->
@@ -99,12 +99,12 @@
 
             <!-- Live Cents Deviation Bar -->
             <div class="rounded-[10px] bg-[#131313] border border-[#282824] px-3.5 py-2.5 flex flex-col gap-1.5">
-              <div class="flex items-center justify-between text-[10.5px] font-mono">
-                <span class="text-[#8E8E93]">-50¢ (Flat)</span>
-                <span :class="livePitchColorClass" class="font-bold">
+              <div class="flex items-center justify-between text-[10.5px]">
+                <span class="text-[#8E8E93]"><span class="font-mono tabular-nums">-50¢</span> (Flat)</span>
+                <span :class="livePitchColorClass" class="font-semibold">
                   {{ liveCentsLabel }}
                 </span>
-                <span class="text-[#8E8E93]">+50¢ (Sharp)</span>
+                <span class="text-[#8E8E93]"><span class="font-mono tabular-nums">+50¢</span> (Sharp)</span>
               </div>
               <div class="relative h-2.5 rounded-full bg-[#1F1F1D] overflow-hidden">
                 <!-- Sweet Spot Center Zone (±20 cents) -->
@@ -151,7 +151,7 @@
               <!-- Tempo & Key Adjust -->
               <div class="flex items-center gap-3 flex-wrap">
                 <label class="flex items-center gap-1.5 text-[11px] text-[#A1A1AA]">
-                  <span class="font-mono">BPM {{ bpm }}</span>
+                  <span>BPM <span class="font-mono tabular-nums text-white">{{ bpm }}</span></span>
                   <input
                     v-model.number="bpm"
                     type="range"
@@ -169,7 +169,7 @@
                     class="w-5 h-5 rounded hover:bg-white/10 text-white font-bold cursor-pointer"
                     title="Turunkan 1 semitone"
                   >−</button>
-                  <span class="px-1 font-mono text-[#D5FF40] min-w-[46px] text-center">
+                  <span class="px-1 text-[#D5FF40] min-w-[46px] text-center tabular-nums">
                     {{ transpose === 0 ? 'Kunci 0' : (transpose > 0 ? `+${transpose} st` : `${transpose} st`) }}
                   </span>
                   <button
@@ -196,7 +196,7 @@
               <div class="rounded-[14px] bg-[#191917] border border-[#282824] p-3.5 flex flex-col items-center justify-between gap-2">
                 <div class="w-full flex items-center justify-between">
                   <span class="text-[10.5px] font-semibold text-white">Zona Resonansi</span>
-                  <span class="text-[9.5px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#1F2605] text-[#D5FF40]">
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#1F2605] text-[#D5FF40]">
                     {{ resonanceZoneLabel }}
                   </span>
                 </div>
@@ -220,7 +220,7 @@
                     :stroke="blueprint.resonanceZone === 'head' ? '#D5FF40' : '#3F3F3E'"
                     :stroke-width="blueprint.resonanceZone === 'head' ? 2 : 1"
                   />
-                  <text x="60" y="32" text-anchor="middle" font-size="7" font-weight="700" :fill="blueprint.resonanceZone === 'head' ? '#D5FF40' : '#71717A'">HEAD</text>
+                  <text x="60" y="32" text-anchor="middle" font-size="7" font-weight="600" :fill="blueprint.resonanceZone === 'head' ? '#D5FF40' : '#71717A'">Head</text>
 
                   <!-- Mask / Pharyngeal Zone (300-1000 Hz) -->
                   <ellipse
@@ -232,7 +232,7 @@
                     :stroke="blueprint.resonanceZone === 'mask' ? '#D5FF40' : '#3F3F3E'"
                     :stroke-width="blueprint.resonanceZone === 'mask' ? 2 : 1"
                   />
-                  <text x="60" y="55" text-anchor="middle" font-size="7" font-weight="700" :fill="blueprint.resonanceZone === 'mask' ? '#D5FF40' : '#71717A'">MASK</text>
+                  <text x="60" y="55" text-anchor="middle" font-size="7" font-weight="600" :fill="blueprint.resonanceZone === 'mask' ? '#D5FF40' : '#71717A'">Mask</text>
 
                   <!-- Chest / Diaphragm Zone (100-300 Hz) -->
                   <ellipse
@@ -244,7 +244,7 @@
                     :stroke="blueprint.resonanceZone === 'chest' ? '#D5FF40' : '#3F3F3E'"
                     :stroke-width="blueprint.resonanceZone === 'chest' ? 2 : 1"
                   />
-                  <text x="60" y="102" text-anchor="middle" font-size="7" font-weight="700" :fill="blueprint.resonanceZone === 'chest' ? '#D5FF40' : '#71717A'">CHEST</text>
+                  <text x="60" y="102" text-anchor="middle" font-size="7" font-weight="600" :fill="blueprint.resonanceZone === 'chest' ? '#D5FF40' : '#71717A'">Chest</text>
                 </svg>
 
                 <span class="text-[10px] text-[#A1A1AA] text-center">
@@ -277,8 +277,8 @@
                   </div>
                 </div>
 
-                <span class="text-[10px] text-[#A1A1AA] text-center font-mono">
-                  {{ blueprint.breathCycle.inhale }}s Tarik • {{ blueprint.breathCycle.hold }}s Tahan • {{ blueprint.breathCycle.exhale }}s Suara
+                <span class="text-[10px] text-[#A1A1AA] text-center">
+                  <span class="font-mono tabular-nums">{{ blueprint.breathCycle.inhale }}s</span> tarik, <span class="font-mono tabular-nums">{{ blueprint.breathCycle.hold }}s</span> tahan, <span class="font-mono tabular-nums">{{ blueprint.breathCycle.exhale }}s</span> suara
                 </span>
               </div>
             </div>
@@ -411,7 +411,7 @@ const liveCentsLabel = computed(() => {
     return isMicActive.value ? 'Bernyanyilah ke mikrofon...' : '0¢ (Siap)';
   }
   const c = Math.round(liveCentsDiff.value);
-  if (Math.abs(c) <= 15) return `${c >= 0 ? '+' : ''}${c}¢ • Tepat Nada!`;
+  if (Math.abs(c) <= 15) return `${c >= 0 ? '+' : ''}${c}¢ (Tepat Nada)`;
   return c > 0 ? `+${c}¢ (Terlalu Tinggi)` : `${c}¢ (Terlalu Rendah)`;
 });
 
@@ -672,7 +672,7 @@ function drawCanvas() {
   ctx.fillRect(0, 0, W, H);
 
   // Horizontal semitone grid + left piano rail labels
-  ctx.font = '10px "JetBrains Mono", monospace';
+  ctx.font = '10px "Poppins", sans-serif';
   ctx.textAlign = 'right';
   ctx.textBaseline = 'middle';
 
@@ -780,7 +780,7 @@ function drawCanvas() {
 
   // Bottom beat labels
   ctx.fillStyle = '#71717A';
-  ctx.font = '9.5px "JetBrains Mono", monospace';
+  ctx.font = '9.5px "Poppins", sans-serif';
   ctx.textAlign = 'center';
   for (const n of bp.notes) {
     const cx = beatToX(n.startBeat + n.beats / 2);

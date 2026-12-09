@@ -22,7 +22,8 @@
           <div class="flex items-center gap-2">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
             <span class="font-bold text-xs text-white">VocalSense Studio</span>
-            <span class="text-[11px] text-[#A1A1AA] font-medium">• {{ studioMode === 'daw' ? (activeDrill ? `Solfeggio: ${activeDrill.title}` : 'Sesi Vokal #01 • Vokal Lead') : 'Katalog Pelatihan Solfeggio' }}</span>
+            <span class="w-[1px] h-3 bg-[#282824]"></span>
+            <span class="text-[11px] text-[#A1A1AA] font-medium">{{ studioMode === 'daw' ? (activeDrill ? `Solfeggio: ${activeDrill.title}` : 'Sesi Vokal #01 - Vokal Lead') : 'Katalog Pelatihan Solfeggio' }}</span>
           </div>
         </div>
 
@@ -162,12 +163,12 @@
             class="flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#0A0A09] border transition-colors ml-1"
             :class="isNearFreeLimit ? 'border-[#F59E0B]' : 'border-[#282824]'"
           >
-            <span class="text-xs font-bold text-[#D5FF40] tracking-wider tabular-nums">
+            <span class="text-xs font-bold font-mono text-[#D5FF40] tabular-nums">
               {{ formattedTime }}
             </span>
             <span class="text-[#3E3E3E]">|</span>
             <span class="text-xs font-semibold text-[#E4E4E7] tabular-nums">
-              Bar {{ currentBar.toString().padStart(2, '0') }} . {{ currentBeat.toString().padStart(2, '0') }}
+              Bar <span class="font-mono">{{ currentBar.toString().padStart(2, '0') }}.{{ currentBeat.toString().padStart(2, '0') }}</span>
             </span>
             <span
               v-if="isNearFreeLimit"
@@ -181,12 +182,12 @@
         <!-- Transport Right Settings: 3 SEPARATE INSET PILLS (FigCraft Exact 1:1) -->
         <div class="flex items-center gap-2">
           <!-- 1. Music Props Display (172x32, bg #191917, border #282824) -->
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium">
-            <span class="text-white font-semibold">{{ activeDrill?.tempo || 80 }} BPM</span>
-            <span class="text-[#52525B]">•</span>
+          <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium">
+            <span class="text-white font-semibold"><span class="font-mono tabular-nums">{{ activeDrill?.tempo || 80 }}</span> BPM</span>
+            <span class="w-[1px] h-3 bg-[#282824]"></span>
             <span class="text-white font-semibold">C Mayor</span>
-            <span class="text-[#52525B]">•</span>
-            <span class="text-[#A1A1AA] font-medium">4/4</span>
+            <span class="w-[1px] h-3 bg-[#282824]"></span>
+            <span class="text-[#A1A1AA] font-mono tabular-nums">4/4</span>
           </div>
 
           <!-- 2. Metronome Control (120x32, FigCraft text is ALWAYS #D5FF40 Lime) -->
@@ -221,8 +222,9 @@
           <span>Mikrofon terputus atau izin akses mikrofon belum diaktifkan pada browser.</span>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" @click="showMicPermissionModal = true" class="text-[#D5FF40] hover:underline font-semibold text-[11px] cursor-pointer">
-            Panduan Buka Blokir →
+          <button type="button" @click="showMicPermissionModal = true" class="inline-flex items-center gap-1 text-[#D5FF40] hover:underline font-semibold text-[11px] cursor-pointer">
+            <span>Panduan Buka Blokir</span>
+            <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
           </button>
           <button type="button" @click="retryMicConnection" class="text-white hover:text-[#D5FF40] font-semibold text-[11px] cursor-pointer">
             Coba Ulang
@@ -236,8 +238,9 @@
           <span class="w-2 h-2 rounded-full bg-[#EF4444] shrink-0"></span>
           <span class="truncate">{{ quotaError || analysisErrorBanner }}</span>
         </div>
-        <button type="button" @click="quotaError = null; analysisErrorBanner = null" class="text-[#A1A1AA] hover:text-white text-[11px] font-semibold shrink-0 cursor-pointer">
-          Tutup ✕
+        <button type="button" @click="quotaError = null; analysisErrorBanner = null" class="inline-flex items-center gap-1 text-[#A1A1AA] hover:text-white text-[11px] font-semibold shrink-0 cursor-pointer">
+          <span>Tutup</span>
+          <span class="material-symbols-rounded text-[14px]">close</span>
         </button>
       </div>
 
@@ -246,11 +249,11 @@
         <div class="flex items-center gap-2.5 flex-wrap">
           <span class="w-2 h-2 rounded-full" :class="drillPhase === 'listen' ? 'bg-[#D5FF40]' : (drillPhase === 'sing' ? 'bg-[#EF4444]' : 'bg-[#10B981]')"></span>
           <span v-if="drillPhase === 'listen'">Fase 1: Dengarkan acuan nada (ikuti blok hijau menyala pada Piano Roll)</span>
-          <span v-else-if="drillPhase === 'sing'">Fase 2: Giliran Anda bernyanyi — Ikuti blok nada target saat garis merah melintas</span>
-          <span v-else-if="drillPhase === 'summary'">Latihan selesai • Skor {{ drillScore }}% ({{ drillScore >= 90 ? 'Grade A' : (drillScore >= 80 ? 'Grade B' : 'Grade C') }}). Rekomendasi: Lanjut ke modul berikutnya.</span>
+          <span v-else-if="drillPhase === 'sing'">Fase 2: Giliran Anda bernyanyi. Ikuti blok nada target saat garis merah melintas.</span>
+          <span v-else-if="drillPhase === 'summary'">Latihan selesai, skor {{ drillScore }}% ({{ drillScore >= 90 ? 'Grade A' : (drillScore >= 80 ? 'Grade B' : 'Grade C') }}). Rekomendasi: Lanjut ke modul berikutnya.</span>
           <span
             v-if="currentActiveGuideBlock && (drillPhase === 'listen' || drillPhase === 'sing')"
-            class="px-2.5 py-0.5 rounded-[4px] bg-[#0E0E0D] border border-[#D5FF40]/60 text-[#D5FF40] font-mono text-[11px]"
+            class="px-2.5 py-0.5 rounded-[4px] bg-[#0E0E0D] border border-[#D5FF40]/60 text-[#D5FF40] font-semibold text-[11px]"
           >
             Target: {{ currentActiveGuideBlock.name }} ({{ currentActiveGuideBlock.solfege }})
           </span>
@@ -280,7 +283,8 @@
               <span class="w-[3px] h-[18px] rounded-full bg-[#D5FF40]"></span>
               <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">mic</span>
               <span class="font-bold text-white text-xs">Trek Vokal Utama</span>
-              <span class="text-[#A1A1AA] text-[11px] truncate max-w-[320px]">• {{ cleanMicDeviceLabel }}</span>
+              <span class="w-[1px] h-3 bg-[#282824]"></span>
+              <span class="text-[#A1A1AA] text-[11px] truncate max-w-[320px]">{{ cleanMicDeviceLabel }}</span>
             </div>
 
             <!-- Track Controls: M, S, Arm, Vol, Pan (All Poppins) -->
@@ -411,7 +415,7 @@
                       width: `${Math.max(28, (guide.duration / 3.0) * barWidthPx)}px`
                     }"
                   >
-                    <span class="font-mono font-bold truncate">{{ guide.name }}</span>
+                    <span class="font-bold truncate">{{ guide.name }}</span>
                     <span class="text-[9px] ml-1 opacity-90 shrink-0">{{ guide.solfege }}</span>
                   </div>
 
@@ -451,7 +455,7 @@
           <!-- Waveform Dynamics Lane (Pinned h-[80px] in FigCraft) -->
           <div class="h-[80px] bg-[#191917] border-t border-[#282824] flex items-center shrink-0 overflow-hidden relative">
             <div class="w-16 h-full border-r border-[#282824] flex flex-col items-center justify-center text-[9px] font-semibold leading-tight shrink-0 bg-[#0E0E0D]">
-              <span class="text-[#A1A1AA]">AUDIO</span>
+              <span class="text-[#A1A1AA]">Audio</span>
               <span class="text-[#A1A1AA]">PCM dB</span>
             </div>
             <div class="flex-1 px-4 flex items-center justify-between gap-1">
@@ -512,7 +516,7 @@
               <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-[#D5FF40]"></span>
                 <span class="font-semibold text-white">Tampilan Performa Langsung</span>
-                <span class="text-[#A1A1AA] hidden sm:inline">• Fokus Pitch</span>
+                <span class="text-[#A1A1AA] hidden sm:inline">(Fokus Pitch)</span>
               </div>
               <button
                 type="button"
@@ -537,7 +541,11 @@
                   :class="currentFreq > 0 && Math.abs(currentCents) <= 10 ? 'text-[#D5FF40]' : 'text-[#A1A1AA]'"
                 >
                   <span class="w-1.5 h-1.5 rounded-full" :class="currentFreq > 0 ? 'bg-[#D5FF40]' : 'bg-[#A1A1AA]'"></span>
-                  {{ currentFreq > 0 ? `${currentCents >= 0 ? '+' : ''}${currentCents} sen • In-Tune` : 'Siaga' }}
+                  <template v-if="currentFreq > 0">
+                    <span class="font-mono tabular-nums">{{ currentCents >= 0 ? '+' : '' }}{{ currentCents }}</span>
+                    <span>sen (In-Tune)</span>
+                  </template>
+                  <span v-else>Siaga</span>
                 </span>
               </div>
 
@@ -573,10 +581,10 @@
                 </div>
               </div>
 
-              <!-- Register Suara • Formant AI -->
+              <!-- Register Suara (Formant AI) -->
               <div class="space-y-1 pt-0.5">
                 <div class="flex justify-between text-[11px] font-medium text-[#A1A1AA]">
-                  <span>Register Suara • Formant AI</span>
+                  <span>Register Suara (Formant AI)</span>
                   <span :class="activeVocalRegister !== 'Siaga' ? 'text-[#D5FF40] font-semibold' : 'text-[#A1A1AA]'">
                     {{ activeVocalRegister }}
                   </span>
@@ -619,8 +627,8 @@
 
               <div class="grid grid-cols-3 gap-1.5">
                 <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2 py-1.5 min-w-0">
-                  <div class="text-[11px] font-semibold tracking-wider text-[#A1A1AA]">Stabilitas Nada</div>
-                  <div class="text-xs font-bold tabular-nums mt-0.5 truncate" :class="stabilityScore !== null ? 'text-white' : 'text-[#A1A1AA]'">
+                  <div class="text-[11px] font-semibold text-[#A1A1AA]">Stabilitas Nada</div>
+                  <div class="text-xs font-bold font-mono tabular-nums mt-0.5 truncate" :class="stabilityScore !== null ? 'text-white' : 'text-[#A1A1AA]'">
                     {{ stabilityScore !== null ? `${stabilityScore}%` : '--' }}
                   </div>
                   <div class="text-[11px] text-[#A1A1AA] tabular-nums truncate">
@@ -629,8 +637,8 @@
                 </div>
 
                 <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2 py-1.5 min-w-0">
-                  <div class="text-[11px] font-semibold tracking-wider text-[#A1A1AA]">Laju Vibrato</div>
-                  <div class="text-xs font-bold tabular-nums mt-0.5 truncate" :class="vibratoRateHz !== null ? 'text-[#D5FF40]' : 'text-[#A1A1AA]'">
+                  <div class="text-[11px] font-semibold text-[#A1A1AA]">Laju Vibrato</div>
+                  <div class="text-xs font-bold tabular-nums mt-0.5 truncate" :class="vibratoRateHz !== null ? 'text-[#D5FF40] font-mono' : 'text-[#A1A1AA]'">
                     {{ vibratoRateHz !== null ? `${vibratoRateHz.toFixed(1)} Hz` : (activePitchSamples > 12 ? 'Lurus' : '-- Hz') }}
                   </div>
                   <div class="text-[11px] text-[#A1A1AA] truncate">
@@ -639,8 +647,8 @@
                 </div>
 
                 <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2 py-1.5 min-w-0">
-                  <div class="text-[11px] font-semibold tracking-wider text-[#A1A1AA]">Ayunan Nada</div>
-                  <div class="text-xs font-bold tabular-nums mt-0.5 truncate" :class="vibratoExtentCents !== null ? 'text-white' : 'text-[#A1A1AA]'">
+                  <div class="text-[11px] font-semibold text-[#A1A1AA]">Ayunan Nada</div>
+                  <div class="text-xs font-bold font-mono tabular-nums mt-0.5 truncate" :class="vibratoExtentCents !== null ? 'text-white' : 'text-[#A1A1AA]'">
                     {{ vibratoExtentCents !== null ? `±${Math.round(vibratoExtentCents)}c` : '--' }}
                   </div>
                   <div class="text-[11px] text-[#A1A1AA] truncate">Lebar Ayunan</div>
@@ -674,7 +682,10 @@
             >
               <div class="flex items-center justify-between text-[11px] font-medium">
                 <span class="text-[#A1A1AA]">Input Level Sinyal</span>
-                <span class="text-[#A1A1AA] tabular-nums">{{ signalDbfs }} dBFS • {{ signalPercent > 20 ? 'Optimal' : 'Hening' }}</span>
+                <span class="text-[#A1A1AA] flex items-center gap-1.5">
+                  <span class="font-mono tabular-nums">{{ signalDbfs }} dBFS</span>
+                  <span class="text-[#D4D4D8]">({{ signalPercent > 20 ? 'Optimal' : 'Hening' }})</span>
+                </span>
               </div>
               <div class="h-1.5 bg-[#0A0A09] rounded-full border border-[#282824] overflow-hidden">
                 <div
@@ -745,7 +756,7 @@
               <div class="space-y-1.5 text-[11px]">
                 <div class="flex justify-between text-[#A1A1AA]">
                   <span>Sensitivitas Noise Gate</span>
-                  <span class="text-[#D5FF40] font-semibold font-mono">{{ micNoiseGateDbfs }} dBFS</span>
+                  <span class="text-[#D5FF40] font-semibold font-mono tabular-nums">{{ micNoiseGateDbfs }} dBFS</span>
                 </div>
                 <input
                   type="range"
@@ -764,13 +775,13 @@
               <div class="space-y-1 text-[11px]">
                 <div class="text-[#A1A1AA]">Status Pemrosesan Audio</div>
                 <div class="p-2 bg-[#0A0A09] border border-[#282824] rounded-[4px] text-[#A1A1AA] text-[10px]">
-                  Audio Real-time • Latensi Rendah
+                  Audio Real-time, Latensi Rendah
                 </div>
               </div>
 
               <!-- Real-Time Clipping Guardrail Status -->
               <div class="pt-2 border-t border-[#282824] space-y-1.5">
-                <div class="text-[#A1A1AA] text-[10px] font-bold tracking-wider">Protokol Keselamatan dan Pemrosesan Nada</div>
+                <div class="text-[#A1A1AA] text-[10px] font-bold">Protokol Keselamatan dan Pemrosesan Nada</div>
                 <div class="p-2 bg-[#0A0A09] border border-[#282824] rounded-[4px] flex items-center justify-between text-[10px]">
                   <span class="text-[#A1A1AA]">Clipping Guardrail (0.0 dBFS)</span>
                   <span :class="clippingTrimApplied ? 'text-[#D5FF40] font-semibold' : 'text-[#10B981] font-semibold'">
@@ -786,8 +797,9 @@
             <div class="bg-[#191917] border border-[#282824] rounded-[8px] p-3.5 space-y-2.5 text-xs">
               <div class="flex items-center justify-between">
                 <span class="font-bold text-white text-xs">Riwayat Sesi Tersimpan</span>
-                <router-link to="/analytics" class="text-[10px] text-[#38BDF8] hover:underline">
-                  Semua Rapor →
+                <router-link to="/analytics" class="inline-flex items-center gap-0.5 text-[10px] text-[#38BDF8] hover:underline">
+                  <span>Semua Rapor</span>
+                  <span class="material-symbols-rounded text-[13px]">arrow_forward</span>
                 </router-link>
               </div>
               <div v-if="savedReportsList.length === 0" class="text-[11px] text-[#A1A1AA] py-4 text-center">
@@ -801,12 +813,16 @@
                 >
                   <div>
                     <div class="font-semibold text-white">{{ rep.song_title || 'Sesi Vokal' }}</div>
-                    <div class="text-[9px] text-[#A1A1AA]">{{ rep.notes_detected || 'C4-G4' }} • {{ rep.duration_seconds }}s</div>
+                    <div class="text-[9px] text-[#A1A1AA] flex items-center gap-2">
+                      <span>{{ rep.notes_detected || 'C4-G4' }}</span>
+                      <span class="font-mono tabular-nums">{{ rep.duration_seconds }}s</span>
+                    </div>
                   </div>
                   <div class="text-right">
-                    <div class="text-[#D5FF40] font-bold text-xs">{{ rep.overall_score }}%</div>
-                    <router-link :to="`/report?id=${rep.id}`" class="text-[9px] text-[#38BDF8] hover:underline">
-                      Rapor →
+                    <div class="text-[#D5FF40] font-bold font-mono tabular-nums text-xs">{{ rep.overall_score }}%</div>
+                    <router-link :to="`/report?id=${rep.id}`" class="inline-flex items-center gap-0.5 text-[9px] text-[#38BDF8] hover:underline">
+                      <span>Rapor</span>
+                      <span class="material-symbols-rounded text-[12px]">arrow_forward</span>
                     </router-link>
                   </div>
                 </div>
@@ -826,40 +842,37 @@
             <h2 class="text-base sm:text-[18px] font-bold text-white tracking-tight">Katalog Latihan Solfeggio</h2>
             <p class="text-xs text-[#8E8E93] mt-0.5">Pilih modul latihan intonasi dan pendengaran auditori metode Listen-then-Sing.</p>
           </div>
-          <!-- Filter_Pills (FigCraft Inline Dots) -->
-          <div class="flex items-center gap-2 text-xs font-semibold self-start sm:self-auto">
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-1.5 text-xs font-semibold self-start sm:self-auto">
             <button
               type="button"
               @click="selectedFilter = 'Semua'"
-              class="cursor-pointer transition-colors"
-              :class="selectedFilter === 'Semua' ? 'text-[#D5FF40]' : 'text-[#A1A1AA] hover:text-white'"
+              class="px-2.5 py-1 rounded-[5px] border cursor-pointer transition-colors"
+              :class="selectedFilter === 'Semua' ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]' : 'bg-transparent border-transparent text-[#A1A1AA] hover:text-white'"
             >
-              Semua Modul • 6
+              Semua Modul (6)
             </button>
-            <span class="text-[#3F3F3E]">•</span>
             <button
               type="button"
               @click="selectedFilter = 'Pemula'"
-              class="cursor-pointer transition-colors"
-              :class="selectedFilter === 'Pemula' ? 'text-[#D5FF40]' : 'text-[#A1A1AA] hover:text-white'"
+              class="px-2.5 py-1 rounded-[5px] border cursor-pointer transition-colors"
+              :class="selectedFilter === 'Pemula' ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]' : 'bg-transparent border-transparent text-[#A1A1AA] hover:text-white'"
             >
               Pemula
             </button>
-            <span class="text-[#3F3F3E]">•</span>
             <button
               type="button"
               @click="selectedFilter = 'Menengah'"
-              class="cursor-pointer transition-colors"
-              :class="selectedFilter === 'Menengah' ? 'text-[#D5FF40]' : 'text-[#A1A1AA] hover:text-white'"
+              class="px-2.5 py-1 rounded-[5px] border cursor-pointer transition-colors"
+              :class="selectedFilter === 'Menengah' ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]' : 'bg-transparent border-transparent text-[#A1A1AA] hover:text-white'"
             >
               Menengah
             </button>
-            <span class="text-[#3F3F3E]">•</span>
             <button
               type="button"
               @click="selectedFilter = 'Mahir'"
-              class="cursor-pointer transition-colors"
-              :class="selectedFilter === 'Mahir' ? 'text-[#D5FF40]' : 'text-[#A1A1AA] hover:text-white'"
+              class="px-2.5 py-1 rounded-[5px] border cursor-pointer transition-colors"
+              :class="selectedFilter === 'Mahir' ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]' : 'bg-transparent border-transparent text-[#A1A1AA] hover:text-white'"
             >
               Mahir
             </button>
@@ -874,7 +887,7 @@
           <div
             v-for="drill in filteredDrills"
             :key="drill.id"
-            class="h-full min-h-[220px] rounded-[8px] bg-[#191917] border border-[#282824] p-4 sm:p-5 flex flex-col justify-between transition-[width,left,transform,background-color,border-color] duration-200 cursor-pointer group shadow-sm hover:border-[#D5FF40] hover:"
+            class="h-full min-h-[220px] rounded-[8px] bg-[#191917] border border-[#282824] p-4 sm:p-5 flex flex-col justify-between transition-[width,left,transform,background-color,border-color] duration-200 cursor-pointer group shadow-sm hover:border-[#D5FF40]"
             @click="selectedDrill = drill"
           >
             <!-- Top Meta -->
@@ -883,7 +896,7 @@
                 <span class="font-semibold text-[11px] text-[#8E8E93] group-hover:text-[#D5FF40] transition-colors">
                   Tingkat: {{ drill.level }}
                 </span>
-                <span class="text-[#A1A1AA] text-[10px]">{{ drill.duration }} • 3 Fase</span>
+                <span class="text-[#A1A1AA] text-[10px]">{{ drill.duration }}, 3 Fase</span>
               </div>
               <h3 class="text-[15px] sm:text-base font-semibold text-white group-hover:text-[#D5FF40] transition-colors leading-snug">
                 {{ drill.title }}
@@ -900,7 +913,7 @@
               <span class="text-[10px] sm:text-[11px] text-[#A1A1AA]">{{ drill.spec }}</span>
               <span class="font-semibold text-[11px] sm:text-xs text-[#A1A1AA] group-hover:text-[#D5FF40] flex items-center gap-1 group-hover:translate-x-0.5 transition-[width,left,transform,background-color,border-color]">
                 <span>Buka Latihan</span>
-                <span>→</span>
+                <span class="material-symbols-rounded text-[15px]">arrow_forward</span>
               </span>
             </div>
           </div>
@@ -915,7 +928,7 @@
       <footer class="h-5 flex items-center justify-between px-1 text-[10px] font-medium text-[#A1A1AA] shrink-0 mt-auto">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full" :class="savedReportId ? 'bg-[#10B981]' : (pendingTakePayload ? 'bg-[#F59E0B]' : 'bg-[#D5FF40]')"></span>
-          <span>{{ savedReportId ? `Sesi Tersimpan di Cloud (ID: #${savedReportId})` : (isLoggedIn ? 'Tersimpan di Cloud' : 'Mode Tamu • Belum Tersimpan') }}</span>
+          <span>{{ savedReportId ? `Sesi Tersimpan di Cloud (ID: #${savedReportId})` : (isLoggedIn ? 'Tersimpan di Cloud' : 'Mode Tamu (Belum Tersimpan)') }}</span>
           <router-link
             v-if="savedReportId"
             :to="`/report?session_id=${savedReportId}`"
@@ -932,8 +945,12 @@
             [Masuk untuk Simpan]
           </button>
         </div>
-        <div class="hidden sm:block text-[#52525B]">
-          Audio Real-time • {{ activeSampleRateKhz }} kHz • Latensi Rendah
+        <div class="hidden sm:flex items-center gap-2 text-[#52525B]">
+          <span>Audio Real-time</span>
+          <span class="w-[1px] h-2.5 bg-[#282824]"></span>
+          <span class="font-mono tabular-nums">{{ activeSampleRateKhz }} kHz</span>
+          <span class="w-[1px] h-2.5 bg-[#282824]"></span>
+          <span>Latensi Rendah</span>
         </div>
       </footer>
     </div>
@@ -943,7 +960,7 @@
     <!-- ======================================================== -->
     <StudioBurgerDrawer
       :open="isNavOpen"
-      :page-title="activeDrill?.title || 'Sesi Vokal #01 • Vokal Lead'"
+      :page-title="activeDrill?.title || 'Sesi Vokal #01 - Vokal Lead'"
       page-subtitle="Audio dan data pitch tersimpan otomatis di cloud."
       :status-badge="isRecording ? 'Merekam Live' : 'Auto-Save Aktif'"
       :has-local-catalog="true"
@@ -977,7 +994,9 @@
             <span class="material-symbols-rounded text-[#EF4444] text-[20px]">error</span>
             <h3 class="text-sm font-bold text-white">Peringatan Sistem: Akses Mikrofon Ditolak Oleh Peramban / OS</h3>
           </div>
-          <button type="button" @click="showMicPermissionModal = false" class="text-[#A1A1AA] hover:text-white cursor-pointer">✕</button>
+          <button type="button" @click="showMicPermissionModal = false" class="text-[#A1A1AA] hover:text-white cursor-pointer flex items-center justify-center" aria-label="Tutup">
+            <span class="material-symbols-rounded text-[18px]">close</span>
+          </button>
         </div>
 
         <p class="text-xs text-[#8E8E93] leading-relaxed">
@@ -985,7 +1004,7 @@
         </p>
 
         <div class="p-3 bg-[#0F0F0F] border border-[#282824] rounded-[6px] space-y-1">
-          <div class="text-[10px] font-bold text-[#EF4444] tracking-wider">
+          <div class="text-[10px] font-bold text-[#EF4444]">
             Tidak Ada Sinyal Audio
           </div>
           <p class="text-[11px] text-[#A1A1AA]">
@@ -995,7 +1014,7 @@
 
         <!-- 3 Steps Unblock Guide -->
         <div class="space-y-2">
-          <div class="text-[11px] font-bold text-white tracking-wider">
+          <div class="text-[11px] font-bold text-white">
             Panduan Mengaktifkan Mikrofon:
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
@@ -1050,7 +1069,9 @@
             <span class="material-symbols-rounded text-[#EF4444] text-[20px]">warning</span>
             <h3 class="text-sm font-bold text-white">Peringatan Audio: Sinyal Terlalu Keras dan Buffer Jitter Detected</h3>
           </div>
-          <button type="button" @click="showClippingModal = false" class="text-[#A1A1AA] hover:text-white cursor-pointer">✕</button>
+          <button type="button" @click="showClippingModal = false" class="text-[#A1A1AA] hover:text-white cursor-pointer flex items-center justify-center" aria-label="Tutup">
+            <span class="material-symbols-rounded text-[18px]">close</span>
+          </button>
         </div>
 
         <p class="text-xs text-[#8E8E93] leading-relaxed">
@@ -1062,7 +1083,7 @@
           <div class="p-4 bg-[#191917] border border-[#EF4444]/40 rounded-[8px] space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold text-[#EF4444]">Sinyal Terlalu Keras (+1.8 dBFS)</span>
-              <span class="text-[9px] text-[#A1A1AA] font-mono">Batas: 0.0 dBFS</span>
+              <span class="text-[9px] text-[#A1A1AA]">Batas: <span class="font-mono tabular-nums">0.0 dBFS</span></span>
             </div>
             <div class="text-[11px] text-white">
               Kondisi: <strong>Terjadi Pemotongan Sinyal</strong>
@@ -1073,9 +1094,10 @@
             <button
               type="button"
               @click="clippingTrimApplied = true"
-              class="w-full h-8 rounded-[4px] bg-[#221212] border border-[#EF4444] text-[#EF4444] font-bold text-[10px] hover:bg-[#EF4444] hover:text-white transition-colors cursor-pointer"
+              class="w-full h-8 rounded-[4px] bg-[#221212] border border-[#EF4444] text-[#EF4444] font-bold text-[10px] hover:bg-[#EF4444] hover:text-white transition-colors cursor-pointer inline-flex items-center justify-center gap-1"
             >
-              {{ clippingTrimApplied ? '✓ Reduksi -6.0 dB Diterapkan' : 'Terapkan Reduksi -6.0 dB dan Atur Ulang' }}
+              <span v-if="clippingTrimApplied" class="material-symbols-rounded text-[14px]">check</span>
+              <span>{{ clippingTrimApplied ? 'Reduksi -6.0 dB Diterapkan' : 'Terapkan Reduksi -6.0 dB dan Atur Ulang' }}</span>
             </button>
           </div>
 
@@ -1083,7 +1105,7 @@
           <div class="p-4 bg-[#191917] border border-[#F59E0B]/40 rounded-[8px] space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-bold text-[#F59E0B]">Buffer Terlambat (26.4 ms)</span>
-              <span class="text-[9px] text-[#A1A1AA] font-mono">TARGET: 10.0 ms</span>
+              <span class="text-[9px] text-[#A1A1AA]">Target: <span class="font-mono tabular-nums">10.0 ms</span></span>
             </div>
             <div class="text-[11px] text-white">
               Jitter Terdeteksi: <strong>4 Frames Audio Terputus</strong>
@@ -1136,18 +1158,20 @@
       <div class="w-full max-w-[680px] bg-[#141413] border border-[#EF4444]/50 rounded-[12px] p-6 shadow-2xl flex flex-col gap-4 text-xs font-sans max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between pb-3 border-b border-[#282824]">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#221212] border border-[#EF4444]/40 text-[#EF4444] text-[10px] font-bold tracking-wider mb-1">
-              Perlindungan Suara • Deteksi Kelelahan Vokal
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[4px] bg-[#221212] border border-[#EF4444]/40 text-[#EF4444] text-[10px] font-bold mb-1">
+              Perlindungan Suara: Deteksi Kelelahan Vokal
             </div>
             <h3 class="text-base font-bold text-white">Istirahat Pita Suara: Sesi Latihan Jeda Sementara</h3>
           </div>
-          <button type="button" @click="showFatigueModal = false" class="text-[#A1A1AA] hover:text-white cursor-pointer">✕</button>
+          <button type="button" @click="showFatigueModal = false" class="text-[#A1A1AA] hover:text-white cursor-pointer flex items-center justify-center" aria-label="Tutup">
+            <span class="material-symbols-rounded text-[18px]">close</span>
+          </button>
         </div>
 
         <!-- Vocal Rest Countdown -->
         <div class="p-4 rounded-[8px] bg-[#221212] border border-[#EF4444]/40 flex flex-col items-center text-center">
-          <span class="text-[10px] font-bold text-red-300 tracking-wider">Waktu Istirahat Suara yang Disarankan:</span>
-          <div class="text-4xl font-black text-white font-mono tracking-widest my-1 text-[#EF4444]">
+          <span class="text-[10px] font-bold text-red-300">Waktu Istirahat Suara yang Disarankan:</span>
+          <div class="text-4xl font-black font-mono tabular-nums tracking-wider my-1 text-[#EF4444]">
             {{ fatigueCountdown }}
           </div>
           <p class="text-[11px] text-red-200">
@@ -1157,21 +1181,21 @@
 
         <!-- Clinical Audit Indicators -->
         <div class="space-y-1.5">
-          <span class="text-[10px] font-bold text-[#A1A1AA] tracking-wider">Indikator Kelelahan yang Terdeteksi:</span>
+          <span class="text-[10px] font-bold text-[#A1A1AA]">Indikator Kelelahan yang Terdeteksi:</span>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
             <div class="p-2.5 bg-[#191917] border border-[#282824] rounded-[6px]">
               <span class="text-[10px] text-[#A1A1AA] block">Kestabilan Nada</span>
-              <strong class="text-sm font-bold text-[#EF4444]">1.42%</strong>
+              <strong class="text-sm font-bold font-mono tabular-nums text-[#EF4444]">1.42%</strong>
               <span class="text-[9px] text-[#A1A1AA] block">Batas Aman &lt; 1.0%</span>
             </div>
             <div class="p-2.5 bg-[#191917] border border-[#282824] rounded-[6px]">
               <span class="text-[10px] text-[#A1A1AA] block">Konsistensi Volume</span>
-              <strong class="text-sm font-bold text-[#EF4444]">3.85%</strong>
+              <strong class="text-sm font-bold font-mono tabular-nums text-[#EF4444]">3.85%</strong>
               <span class="text-[9px] text-[#A1A1AA] block">Batas Aman &lt; 3.0%</span>
             </div>
             <div class="p-2.5 bg-[#191917] border border-[#282824] rounded-[6px]">
               <span class="text-[10px] text-[#A1A1AA] block">Durasi Bernyanyi</span>
-              <strong class="text-sm font-bold text-[#F59E0B]">48 Menit</strong>
+              <strong class="text-sm font-bold text-[#F59E0B]"><span class="font-mono tabular-nums">48</span> Menit</strong>
               <span class="text-[9px] text-[#A1A1AA] block">Batas Sesi: 45 Menit</span>
             </div>
           </div>
@@ -1179,7 +1203,7 @@
 
         <!-- Laryngeal First-aid -->
         <div class="p-3 bg-[#191917] border border-[#282824] rounded-[6px] space-y-1.5">
-          <span class="text-[10px] font-bold text-[#D5FF40] tracking-wider block">Panduan Pemulihan Pita Suara:</span>
+          <span class="text-[10px] font-bold text-[#D5FF40] block">Panduan Pemulihan Pita Suara:</span>
           <ul class="text-[11px] text-[#C4C7BA] space-y-1 list-disc list-inside">
             <li><strong>Hidrasi Glotis Intensif:</strong> Minum 250ml air hangat bersuhu ruangan. Hindari es, kafein, dan minyak.</li>
             <li><strong>Istirahat Suara Total (Silence):</strong> Jangan berbisik (berbisik memberi gesekan lebih berat daripada bernyanyi).</li>
@@ -1241,15 +1265,15 @@
         <div class="p-3 rounded-[6px] bg-[#0E0E0D] border border-[#282824] grid grid-cols-3 gap-2 text-xs">
           <div>
             <span class="text-[#A1A1AA] text-[10px] block">Durasi Total</span>
-            <span class="font-mono text-white font-semibold">{{ trimDurationSec.toFixed(1) }}s</span>
+            <span class="font-mono tabular-nums text-white font-semibold">{{ trimDurationSec.toFixed(1) }}s</span>
           </div>
           <div>
             <span class="text-[#A1A1AA] text-[10px] block">Rentang Terpilih</span>
-            <span class="font-mono text-[#D5FF40] font-semibold">{{ trimmedLengthSec.toFixed(1) }}s</span>
+            <span class="font-mono tabular-nums text-[#D5FF40] font-semibold">{{ trimmedLengthSec.toFixed(1) }}s</span>
           </div>
           <div>
             <span class="text-[#A1A1AA] text-[10px] block">Balok Nada Live</span>
-            <span class="font-bold text-white">{{ detectedNotesList.length }} nada</span>
+            <span class="font-bold text-white"><span class="font-mono tabular-nums">{{ detectedNotesList.length }}</span> nada</span>
           </div>
         </div>
 
@@ -1260,9 +1284,10 @@
             <button
               type="button"
               @click="toggleTrimPreview"
-              class="h-6 px-2.5 rounded-[4px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40] text-[10px] font-semibold text-[#D5FF40] cursor-pointer"
+              class="h-6 px-2.5 rounded-[4px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40] text-[10px] font-semibold text-[#D5FF40] cursor-pointer inline-flex items-center gap-1"
             >
-              {{ isTrimPreviewPlaying ? '⏹ Hentikan Pratinjau' : '▶ Pratinjau Potongan' }}
+              <span class="material-symbols-rounded text-[13px]">{{ isTrimPreviewPlaying ? 'stop' : 'play_arrow' }}</span>
+              <span>{{ isTrimPreviewPlaying ? 'Hentikan Pratinjau' : 'Pratinjau Potongan' }}</span>
             </button>
           </div>
 
@@ -1283,7 +1308,7 @@
             <div class="space-y-1">
               <div class="flex justify-between text-[#A1A1AA]">
                 <span>Awal Potong (Start)</span>
-                <span class="font-mono text-[#D5FF40]">{{ trimStartSec.toFixed(1) }}s</span>
+                <span class="font-mono tabular-nums text-[#D5FF40]">{{ trimStartSec.toFixed(1) }}s</span>
               </div>
               <input
                 type="range"
@@ -1298,7 +1323,7 @@
             <div class="space-y-1">
               <div class="flex justify-between text-[#A1A1AA]">
                 <span>Akhir Potong (End)</span>
-                <span class="font-mono text-[#D5FF40]">{{ trimEndSec.toFixed(1) }}s</span>
+                <span class="font-mono tabular-nums text-[#D5FF40]">{{ trimEndSec.toFixed(1) }}s</span>
               </div>
               <input
                 type="range"
@@ -1319,7 +1344,7 @@
 
         <!-- Pipeline Notice -->
         <p class="text-[11px] text-[#A1A1AA] leading-relaxed">
-          Audio akan didekode di server dan dianalisis oleh Mesin DSP YIN CMNDF + FFT 3-Pita Resonansi untuk menghasilkan 5 Pilar Skor serta *Pitch Anomaly*.
+          Audio akan didekode di server dan dianalisis oleh Mesin DSP YIN CMNDF + FFT 3-Pita Resonansi untuk menghasilkan 5 Pilar Skor serta Pitch Anomaly.
         </p>
 
         <!-- Actions -->
@@ -1385,30 +1410,30 @@
           <!-- Step 1 -->
           <div class="flex items-center justify-between text-[11px]">
             <span :class="processingStep >= 1 ? 'text-[#D4D4D8]' : 'text-[#A1A1AA]'">Membaca data audio dan mengonversi sinyal nada</span>
-            <span v-if="processingStep > 1" class="text-[#10B981] font-semibold text-[10.5px]">• Selesai</span>
-            <span v-else-if="processingStep === 1" class="text-[#D5FF40] font-semibold text-[10.5px] flex items-center gap-1">• Sedang Berjalan</span>
-            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">• Menunggu</span>
+            <span v-if="processingStep > 1" class="text-[#10B981] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>Selesai</span>
+            <span v-else-if="processingStep === 1" class="text-[#D5FF40] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] animate-pulse"></span>Sedang Berjalan</span>
+            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">Menunggu</span>
           </div>
           <!-- Step 2 -->
           <div class="flex items-center justify-between text-[11px]">
             <span :class="processingStep >= 2 ? 'text-[#D4D4D8]' : 'text-[#A1A1AA]'">Pelacakan Kontur F0 dengan Algoritma YIN DSP</span>
-            <span v-if="processingStep > 2" class="text-[#10B981] font-semibold text-[10.5px]">• Selesai</span>
-            <span v-else-if="processingStep === 2" class="text-[#D5FF40] font-semibold text-[10.5px] flex items-center gap-1">• Sedang Berjalan</span>
-            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">• Menunggu</span>
+            <span v-if="processingStep > 2" class="text-[#10B981] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>Selesai</span>
+            <span v-else-if="processingStep === 2" class="text-[#D5FF40] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] animate-pulse"></span>Sedang Berjalan</span>
+            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">Menunggu</span>
           </div>
           <!-- Step 3 -->
           <div class="flex items-center justify-between text-[11px]">
             <span :class="processingStep >= 3 ? 'text-[#D4D4D8]' : 'text-[#A1A1AA]'">Menganalisis ketepatan nada dan kestabilan vibrato</span>
-            <span v-if="processingStep > 3" class="text-[#10B981] font-semibold text-[10.5px]">• Selesai</span>
-            <span v-else-if="processingStep === 3" class="text-[#D5FF40] font-semibold text-[10.5px] flex items-center gap-1">• Sedang Berjalan</span>
-            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">• Menunggu</span>
+            <span v-if="processingStep > 3" class="text-[#10B981] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>Selesai</span>
+            <span v-else-if="processingStep === 3" class="text-[#D5FF40] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] animate-pulse"></span>Sedang Berjalan</span>
+            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">Menunggu</span>
           </div>
           <!-- Step 4 -->
           <div class="flex items-center justify-between text-[11px]">
             <span :class="processingStep >= 4 ? 'text-[#D4D4D8]' : 'text-[#A1A1AA]'">Menyusun grafik 5 pilar dan predikat evaluasi</span>
-            <span v-if="processingStep > 4 || processingPercent >= 100" class="text-[#10B981] font-semibold text-[10.5px]">• Selesai</span>
-            <span v-else-if="processingStep === 4" class="text-[#D5FF40] font-semibold text-[10.5px] flex items-center gap-1">• Sedang Berjalan</span>
-            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">• Menunggu</span>
+            <span v-if="processingStep > 4 || processingPercent >= 100" class="text-[#10B981] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>Selesai</span>
+            <span v-else-if="processingStep === 4" class="text-[#D5FF40] font-semibold text-[10.5px] inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] animate-pulse"></span>Sedang Berjalan</span>
+            <span v-else class="text-[#52525B] font-semibold text-[10.5px]">Menunggu</span>
           </div>
         </div>
       </div>
@@ -1433,10 +1458,11 @@
           </div>
           <button
             type="button"
-            class="text-[#A1A1AA] hover:text-white cursor-pointer"
+            class="text-[#A1A1AA] hover:text-white cursor-pointer flex items-center justify-center"
+            aria-label="Tutup"
             @click="showLoginToSaveModal = false"
           >
-            ✕
+            <span class="material-symbols-rounded text-[18px]">close</span>
           </button>
         </div>
 
@@ -1448,7 +1474,7 @@
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="text-[#A1A1AA]">Durasi Take:</span>
-            <span class="font-mono text-white">{{ formatSessionTime(sessionSeconds) }}</span>
+            <span class="font-mono tabular-nums text-white">{{ formatSessionTime(sessionSeconds) }}</span>
           </div>
           <div class="flex items-center justify-between text-xs">
             <span class="text-[#A1A1AA]">Stabilitas Nada:</span>
@@ -1517,10 +1543,10 @@ const DRILL_MODULES = [
     level: 'Pemula',
     category: 'Arpeggio Pentatonik',
     duration: '~2 Menit',
-    formula: "DO C4 — MI E4 — SOL G4 — DO' C5",
+    formula: "Do C4 - Mi E4 - Sol G4 - Do' C5",
     desc: 'Melatih kestabilan interval arpeggio dan kelenturan transisi nada dasar Middle C menuju oktaf tinggi secara presisi.',
-    spec: 'Jangkauan: C4 — C5 • 76 BPM',
-    range: 'C4 — C5',
+    spec: 'Jangkauan: C4-C5, 76 BPM',
+    range: 'C4-C5',
     tempo: 76,
     notes: [
       { name: 'C4', freq: 261.63, duration: 1.0 },
@@ -1535,10 +1561,10 @@ const DRILL_MODULES = [
     level: 'Pemula',
     category: 'Skala Diatonik',
     duration: '~3 Menit',
-    formula: "DO — RE — MI — FA — SOL — LA — SI — DO'",
+    formula: "Do - Re - Mi - Fa - Sol - La - Si - Do'",
     desc: 'Latihan artikulasi kelincahan 8 nada berurutan untuk memperkokoh penempatan vokal dan konsistensi intonasi.',
-    spec: 'Jangkauan: C4 — C5 • 72 BPM',
-    range: 'C4 — C5',
+    spec: 'Jangkauan: C4-C5, 72 BPM',
+    range: 'C4-C5',
     tempo: 72,
     notes: [
       { name: 'C4', freq: 261.63, duration: 0.8 },
@@ -1557,10 +1583,10 @@ const DRILL_MODULES = [
     level: 'Mahir',
     category: 'Lompatan Interval',
     duration: '~2.5 Menit',
-    formula: "DO C4 — DO' C5 • Oktaf Leap",
+    formula: "Do C4 - Do' C5 (Lompatan Oktaf)",
     desc: 'Melatih pelepasan ketegangan laring pada lompatan interval 8 nada tanpa menimbulkan ketegangan pada pita suara.',
-    spec: 'Jangkauan: Oktaf Leap • 70 BPM',
-    range: 'C4 — C5',
+    spec: 'Jangkauan: Lompatan Oktaf, 70 BPM',
+    range: 'C4-C5',
     tempo: 70,
     notes: [
       { name: 'C4', freq: 261.63, duration: 1.2 },
@@ -1573,10 +1599,10 @@ const DRILL_MODULES = [
     level: 'Menengah',
     category: 'Triad Minor',
     duration: '~2.5 Menit',
-    formula: "LA A3 — DO C4 — MI E4 — LA' A4",
+    formula: "La A3 - Do C4 - Mi E4 - La' A4",
     desc: 'Melatih penguasaan emosional tangga nada minor natural dan kestabilan resonansi dada menuju head voice.',
-    spec: 'Jangkauan: A3 — A4 • 74 BPM',
-    range: 'A3 — A4',
+    spec: 'Jangkauan: A3-A4, 74 BPM',
+    range: 'A3-A4',
     tempo: 74,
     notes: [
       { name: 'A3', freq: 220.00, duration: 1.0 },
@@ -1591,10 +1617,10 @@ const DRILL_MODULES = [
     level: 'Menengah',
     category: 'Blues dan Mikrotonal',
     duration: '~3 Menit',
-    formula: "DO — MIb — FA — FA# — SOL — SIb",
+    formula: "Do - Mib - Fa - Fa# - Sol - Sib",
     desc: 'Melatih fleksibilitas modulasi blue notes mikrotonal serta transisi vokal halus tanpa putus.',
-    spec: 'Jangkauan: C4 — Bb4 • 68 BPM',
-    range: 'C4 — A#4',
+    spec: 'Jangkauan: C4-Bb4, 68 BPM',
+    range: 'C4-A#4',
     tempo: 68,
     notes: [
       { name: 'C4', freq: 261.63, duration: 0.9 },
@@ -1611,10 +1637,10 @@ const DRILL_MODULES = [
     level: 'Mahir',
     category: 'Staccato dan Kelincahan',
     duration: '~2 Menit',
-    formula: 'Staccato Arpeggio C-Mayor • C4–C5',
+    formula: 'Staccato Arpeggio C-Mayor (C4-C5)',
     desc: 'Melatih kontrol penutupan pita suara cepat dan pelepasan nafas ritmis tanpa ketegangan leher.',
-    spec: 'Jangkauan: C4 — C5 • 88 BPM',
-    range: 'C4 — C5',
+    spec: 'Jangkauan: C4-C5, 88 BPM',
+    range: 'C4-C5',
     tempo: 88,
     notes: [
       { name: 'C4', freq: 261.63, duration: 0.4 },
@@ -1747,7 +1773,7 @@ async function evaluateActiveDrill(drill) {
 
   drillScore.value = computedScore;
   const grade = computedScore >= 90 ? 'Grade A' : (computedScore >= 80 ? 'Grade B' : 'Grade C');
-  sessionScoreDisplay.value = `${computedScore.toFixed(1)}% • ${grade}`;
+  sessionScoreDisplay.value = `${computedScore.toFixed(1)}% (${grade})`;
 }
 
 async function startDrill(drill) {
@@ -1915,11 +1941,11 @@ const jitterCents = ref(null);
 const vibratoRateHz = ref(null);
 const vibratoExtentCents = ref(null);
 const activePitchSamples = ref(0);
-const sessionScoreDisplay = ref('-- • --');
+const sessionScoreDisplay = ref('--');
 
 const stabilityStatusLabel = computed(() => {
   if (stabilityScore.value === null) {
-    return isRecording.value ? 'Menunggu F0...' : 'Siaga • ±20c Ref';
+    return isRecording.value ? 'Menunggu F0...' : 'Siaga (±20c Ref)';
   }
   if (stabilityScore.value >= 85) return 'Sangat Stabil';
   if (stabilityScore.value >= 70) return 'Cukup Stabil';
@@ -2121,11 +2147,11 @@ async function handleLogout() {
 // Vocal Fach & Octave Range Presets
 // -------------------------------------------------------------
 const RANGE_OPTIONS = [
-  { id: 'tenor', name: 'A2 — C5 (Pria / Tenor / Bariton)', topMidi: 72, bottomMidi: 45, label: 'A2 — C5' },
+  { id: 'tenor', name: 'A2-C5 (Pria / Tenor / Bariton)', topMidi: 72, bottomMidi: 45, label: 'A2-C5' },
   { id: 'auto', name: 'Adaptif Otomatis (Ikuti Vokal)', topMidi: 72, bottomMidi: 45, label: 'Adaptif' },
-  { id: 'universal', name: 'A3 — C5 (Standar Vokal • 16 Nada)', topMidi: 72, bottomMidi: 57, label: 'A3 — C5' },
-  { id: 'soprano', name: 'F3 — A5 (Wanita / Alto / Sopran)', topMidi: 81, bottomMidi: 53, label: 'F3 — A5' },
-  { id: 'bass', name: 'C2 — E4 (Bass Rendah)', topMidi: 64, bottomMidi: 36, label: 'C2 — E4' },
+  { id: 'universal', name: 'A3-C5 (Standar Vokal, 16 Nada)', topMidi: 72, bottomMidi: 57, label: 'A3-C5' },
+  { id: 'soprano', name: 'F3-A5 (Wanita / Alto / Sopran)', topMidi: 81, bottomMidi: 53, label: 'F3-A5' },
+  { id: 'bass', name: 'C2-E4 (Bass Rendah)', topMidi: 64, bottomMidi: 36, label: 'C2-E4' },
 ];
 
 const savedStudioRange = localStorage.getItem('vs_studio_range');
@@ -2358,7 +2384,7 @@ function handleReRecord() {
   pendingTakePayload.value = null;
   quotaError.value = null;
   analysisErrorBanner.value = null;
-  sessionScoreDisplay.value = '-- • --';
+  sessionScoreDisplay.value = '--';
   rewindSession();
 }
 
@@ -2586,7 +2612,7 @@ async function toggleRecord() {
     activeNoteBlock = null;
     savedReportId.value = null;
     quotaError.value = null;
-    sessionScoreDisplay.value = '-- • --';
+    sessionScoreDisplay.value = '--';
     pitchTraceBuffer = [];
     consecutiveSilenceFrames = 0;
     stabilityScore.value = null;
@@ -2779,7 +2805,7 @@ async function finalizeRecordingSubmission(audioBlob, filename = 'studio_session
         ? Math.round((detectedNotesList.value.reduce((s, n) => s + Math.abs(n.cents || 0), 0) / totalBlocks) * 10) / 10
         : 0.0;
 
-      sessionScoreDisplay.value = `${acc.toFixed(1)}% • ${acc >= 90 ? 'A' : (acc >= 80 ? 'B' : 'C')}`;
+      sessionScoreDisplay.value = `${acc.toFixed(1)}% (${acc >= 90 ? 'A' : (acc >= 80 ? 'B' : 'C')})`;
       pendingTakePayload.value = {
         song_title: activeDrill.value?.title || selectedDrill.value?.title || 'Sesi Vokal Studio',
         overall_score: Math.round((acc * 0.6 + stab * 0.4) * 10) / 10,
@@ -2843,7 +2869,7 @@ async function finalizeRecordingSubmission(audioBlob, filename = 'studio_session
     const stabilityVal = Number(metrics.stability ?? 0);
     const grade = overall >= 90 ? 'A' : (overall >= 80 ? 'B' : (overall >= 70 ? 'C' : 'D'));
 
-    sessionScoreDisplay.value = `${overall.toFixed(1)}% • ${grade}`;
+    sessionScoreDisplay.value = `${overall.toFixed(1)}% (${grade})`;
     stabilityScore.value = Math.round(stabilityVal);
 
     if (analysis.voiced_detected === false) {

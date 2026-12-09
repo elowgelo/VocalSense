@@ -109,7 +109,7 @@
         <div class="space-y-1">
           <h1 class="text-base font-bold text-white">Akses Administrator Dibatasi (403)</h1>
           <p class="text-xs text-[#A1A1AA]">
-            Halaman ini khusus untuk akun berhak akses <span class="text-white font-semibold">SUPERADMIN</span>. Akun Anda saat ini tidak memiliki otorisasi manajemen sistem.
+            Halaman ini khusus untuk akun berhak akses <span class="text-white font-semibold">Superadmin</span>. Akun Anda saat ini tidak memiliki otorisasi manajemen sistem.
           </p>
         </div>
         <div class="flex items-center justify-center gap-2.5 pt-2">
@@ -156,7 +156,7 @@
           <!-- Zone 1 -->
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">Total Penyanyi Terdaftar</span>
+              <span class="text-[11px] font-medium text-[#A1A1AA]">Total Penyanyi Terdaftar</span>
               <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] text-[#D5FF40] text-[10px] font-semibold">
                 {{ executiveSummary?.growth_label || '+0 Baru' }}
               </span>
@@ -165,16 +165,16 @@
               {{ formatNum(executiveSummary?.total_users || 0) }}
             </div>
             <div class="text-[11px] text-[#A1A1AA]">
-              {{ formatNum(executiveSummary?.active_30d_users || 0) }} aktif 30 hari • {{ formatNum(executiveSummary?.total_archived_sessions || 0) }} sesi vokal terarsip
+              <span class="font-mono tabular-nums">{{ formatNum(executiveSummary?.active_30d_users || 0) }}</span> aktif 30 hari, <span class="font-mono tabular-nums">{{ formatNum(executiveSummary?.total_archived_sessions || 0) }}</span> sesi vokal terarsip
             </div>
           </div>
 
           <!-- Zone 2 -->
           <div class="lg:pl-5 space-y-2 flex flex-col justify-center">
             <div class="flex items-center justify-between gap-2 text-[10.5px]">
-              <span class="font-semibold tracking-wider text-[#A1A1AA]">Distribusi Paket dan Kuota Aktif</span>
+              <span class="font-medium text-[#A1A1AA]">Distribusi Paket dan Kuota Aktif</span>
               <span class="text-[#8E8E93] tabular-nums">
-                Free ({{ executiveSummary?.percentages?.free ?? 0 }}%) • Pro ({{ executiveSummary?.percentages?.pro ?? 0 }}%) • Premium ({{ executiveSummary?.percentages?.premium ?? 0 }}%)
+                Free {{ executiveSummary?.percentages?.free ?? 0 }}%, Pro {{ executiveSummary?.percentages?.pro ?? 0 }}%, Premium {{ executiveSummary?.percentages?.premium ?? 0 }}%
               </span>
             </div>
             <div class="w-full h-2 rounded-full bg-[#0D0D0C] overflow-hidden flex">
@@ -192,7 +192,7 @@
           <!-- Zone 3 -->
           <div class="lg:pl-5 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">Keamanan dan Integritas Sistem</span>
+              <span class="text-[11px] font-medium text-[#A1A1AA]">Keamanan dan Integritas Sistem</span>
               <span
                 class="px-2 py-0.5 rounded-[4px] text-[10px] font-semibold"
                 :class="(executiveSummary?.security?.suspended_count || 0) > 0 ? 'bg-[#240A0A] text-[#EF4444]' : 'bg-[#1A2204] text-[#D5FF40]'"
@@ -222,7 +222,7 @@
                 @input="onSearchInput"
                 class="w-full h-8 rounded-[7px] bg-[#0D0D0C] border border-[#282824] pl-3 pr-14 text-xs text-white placeholder-[#6E7179] focus:outline-none focus:border-[#D5FF40]"
               />
-              <span class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[9.5px] font-mono text-[#8E8E93] pointer-events-none">
+              <span class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[9.5px] font-medium text-[#8E8E93] pointer-events-none">
                 Ctrl+K
               </span>
             </div>
@@ -268,14 +268,14 @@
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs border-collapse">
               <thead>
-                <tr class="border-b border-[#242420] bg-[#0D0D0C] text-[10.5px] font-semibold text-[#A1A1AA] tracking-wider">
+                <tr class="border-b border-[#242420] bg-[#0D0D0C] text-[11px] font-medium text-[#A1A1AA]">
                   <th class="py-2.5 px-4">ID</th>
                   <th class="py-2.5 px-4">Penyanyi dan Email</th>
                   <th class="py-2.5 px-4">Karakter dan Register</th>
-                  <th class="py-2.5 px-4">TIER</th>
-                  <th class="py-2.5 px-4">STATUS</th>
+                  <th class="py-2.5 px-4">Tier</th>
+                  <th class="py-2.5 px-4">Status</th>
                   <th class="py-2.5 px-4">Stabilitas Nada</th>
-                  <th class="py-2.5 px-4">SESI</th>
+                  <th class="py-2.5 px-4">Sesi</th>
                   <th class="py-2.5 px-4">Terdaftar</th>
                   <th class="py-2.5 px-4 text-right">Aksi</th>
                 </tr>
@@ -287,7 +287,7 @@
                   class="transition-colors"
                   :class="u.is_suspended ? 'bg-[#240A0A]/45 hover:bg-[#240A0A]/70' : 'hover:bg-[#161614]'"
                 >
-                  <td class="py-3 px-4 font-mono text-[11.5px] tabular-nums" :class="u.is_suspended ? 'text-[#EF4444]' : 'text-[#D5FF40]'">
+                  <td class="py-3 px-4 text-[11.5px] tabular-nums" :class="u.is_suspended ? 'text-[#EF4444]' : 'text-[#D5FF40]'">
                     {{ u.id }}
                   </td>
                   <td class="py-3 px-4">
@@ -348,8 +348,8 @@
               <div class="rounded-[10px] bg-[#141413] border border-[#242420] p-3.5 space-y-1.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-semibold text-white">Tier Free (Standar)</span>
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] font-mono text-[#A1A1AA]">
-                    {{ executiveSummary?.counts?.free ?? 0 }} Akun
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] text-[#A1A1AA]">
+                    <span class="font-mono tabular-nums">{{ executiveSummary?.counts?.free ?? 0 }}</span> akun
                   </span>
                 </div>
                 <div class="text-[11px] text-[#8E8E93]">
@@ -360,8 +360,8 @@
               <div class="rounded-[10px] bg-[#141413] border border-[#1D4E89]/50 p-3.5 space-y-1.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-semibold text-[#38BDF8]">Tier Pro Vokal</span>
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#0F2438] border border-[#1D4E89] text-[10px] font-mono text-[#38BDF8]">
-                    {{ executiveSummary?.counts?.pro ?? 0 }} Akun
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#0F2438] border border-[#1D4E89] text-[10px] text-[#38BDF8]">
+                    <span class="font-mono tabular-nums">{{ executiveSummary?.counts?.pro ?? 0 }}</span> akun
                   </span>
                 </div>
                 <div class="text-[11px] text-[#8E8E93]">
@@ -372,8 +372,8 @@
               <div class="rounded-[10px] bg-[#141413] border border-[#3E520A]/70 p-3.5 space-y-1.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-semibold text-[#D5FF40]">Tier Premium Konservatori</span>
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] border border-[#3E520A] text-[10px] font-mono text-[#D5FF40]">
-                    {{ executiveSummary?.counts?.premium ?? 0 }} Akun
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] border border-[#3E520A] text-[10px] text-[#D5FF40]">
+                    <span class="font-mono tabular-nums">{{ executiveSummary?.counts?.premium ?? 0 }}</span> akun
                   </span>
                 </div>
                 <div class="text-[11px] text-[#8E8E93]">
@@ -384,7 +384,7 @@
 
             <div class="px-4 py-3 border-t border-[#242420] bg-[#0D0D0C] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#A1A1AA]">
               <span>
-                Menampilkan {{ paginationStart }} - {{ paginationEnd }} dari {{ totalFilteredUsers }} akun vokal • Sinkronisasi {{ executiveSummary?.db_engine || 'SQLite' }} aktif
+                Menampilkan {{ paginationStart }} - {{ paginationEnd }} dari {{ totalFilteredUsers }} akun vokal (sinkronisasi {{ executiveSummary?.db_engine || 'SQLite' }} aktif)
               </span>
               <div class="flex items-center gap-1">
                 <button
@@ -463,40 +463,40 @@
         <div class="shrink-0 rounded-[12px] bg-[#111110] border border-[#262622] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:divide-x lg:divide-[#242420]">
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">OMSET KOTOR ({{ (analyticsData?.summary?.range_label || '30 Hari').toUpperCase() }})</span>
+              <span class="text-[11px] font-medium text-[#A1A1AA]">Omset kotor ({{ analyticsData?.summary?.range_label || '30 Hari' }})</span>
               <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] text-[#D5FF40] text-[10px] font-semibold">
                 {{ analyticsData?.summary?.delta_label || 'Rp 0' }}
               </span>
             </div>
-            <div class="text-xl font-bold text-white tabular-nums">{{ analyticsData?.summary?.total_revenue || 'Rp 0' }}</div>
+            <div class="text-xl font-bold text-white font-mono tabular-nums">{{ analyticsData?.summary?.total_revenue || 'Rp 0' }}</div>
             <div class="text-[11px] text-[#A1A1AA]">{{ analyticsData?.summary?.growth_pct_label || '-' }}</div>
           </div>
 
           <div class="lg:pl-4 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">Rata-rata Harian</span>
+              <span class="text-[11px] font-medium text-[#A1A1AA]">Rata-rata Harian</span>
               <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] text-[#C4C7BA] text-[10px] font-semibold">
                 {{ analyticsData?.summary?.settled_count ?? 0 }} Settled
               </span>
             </div>
-            <div class="text-xl font-bold text-white tabular-nums">{{ analyticsData?.summary?.daily_average || 'Rp 0' }}</div>
+            <div class="text-xl font-bold text-white font-mono tabular-nums">{{ analyticsData?.summary?.daily_average || 'Rp 0' }}</div>
             <div class="text-[11px] text-[#A1A1AA] truncate">{{ analyticsData?.summary?.peak_day_label || '-' }}</div>
           </div>
 
           <div class="lg:pl-4 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">Throughput Audio AI</span>
+              <span class="text-[11px] font-medium text-[#A1A1AA]">Throughput Audio AI</span>
               <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] text-[#D5FF40] text-[10px] font-semibold">
                 {{ analyticsData?.summary?.avg_pitch_accuracy ?? 0 }}% Akurasi
               </span>
             </div>
-            <div class="text-xl font-bold text-white tabular-nums">{{ analyticsData?.summary?.throughput_sessions ?? 0 }} Sesi</div>
+            <div class="text-xl font-bold text-white tabular-nums"><span class="font-mono">{{ analyticsData?.summary?.throughput_sessions ?? 0 }}</span> Sesi</div>
             <div class="text-[11px] text-[#A1A1AA]">Rata-rata {{ analyticsData?.summary?.throughput_daily_avg ?? 0 }} sesi/hari</div>
           </div>
 
           <div class="lg:pl-4 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">Latensi Analisis Nada</span>
+              <span class="text-[11px] font-medium text-[#A1A1AA]">Latensi Analisis Nada</span>
               <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] text-[#D5FF40] text-[10px] font-semibold">Terukur Live</span>
             </div>
             <div class="text-xl font-bold text-white tabular-nums">{{ liveTelemetry?.dsp_latency_ms ?? analyticsData?.summary?.dsp_latency_ms ?? 0 }} ms</div>
@@ -514,7 +514,7 @@
                 <div>
                   <h2 class="text-[14px] font-bold text-white">Kurva Tren Omset Platform ({{ analyticsData?.summary?.range_label || '30 Hari' }})</h2>
                   <p class="text-[11px] text-[#A1A1AA]">
-                    Agregasi transaksi DOKU Checkout API • Rata-rata {{ analyticsData?.summary?.daily_average || 'Rp 0' }} / hari
+                    Agregasi transaksi DOKU Checkout API, rata-rata {{ analyticsData?.summary?.daily_average || 'Rp 0' }} / hari
                   </p>
                 </div>
                 <span class="px-2.5 py-0.5 rounded-[5px] bg-[#1A2204] border border-[#3E520A] text-[10px] font-semibold text-[#D5FF40] shrink-0">
@@ -526,7 +526,7 @@
               <div class="rounded-[10px] bg-[#0D0D0C] border border-[#242420] p-4 flex flex-col gap-2">
                 <div class="flex items-center justify-between text-[10.5px] text-[#8E8E93]">
                   <span>Puncak Periode: <strong class="text-white">{{ analyticsData?.peak_callout || '-' }}</strong></span>
-                  <span class="font-mono text-[#D5FF40]">Maks {{ chartMaxFormatted }}</span>
+                  <span class="text-[#D5FF40]">Maks <span class="font-mono tabular-nums">{{ chartMaxFormatted }}</span></span>
                 </div>
 
                 <div class="flex gap-3 items-stretch min-h-[240px]">
@@ -584,7 +584,7 @@
             <!-- Payment Method Gateway Distribution (4 Structured Channel Cards) -->
             <div class="rounded-[12px] bg-[#111110] border border-[#262622] p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-semibold tracking-wider text-[#A1A1AA]">
+                <span class="text-[11px] font-semibold text-[#A1A1AA]">
                   Distribusi Metode Bayar Gateway (DOKU Checkout)
                 </span>
                 <span class="text-[11px] text-[#8E8E93]">
@@ -608,7 +608,7 @@
                     <div class="h-full rounded-full transition-[width,left,transform,background-color,border-color] duration-300" :style="{ width: `${ch.percentage}%`, backgroundColor: ch.color }"></div>
                   </div>
                   <div class="text-[10.5px] text-[#8E8E93] tabular-nums">
-                    {{ ch.amountFormatted }} • {{ ch.count }} trx
+                    {{ ch.amountFormatted }} ({{ ch.count }} trx)
                   </div>
                 </div>
               </div>
@@ -618,7 +618,7 @@
             <div class="flex-1 min-h-[210px] rounded-[12px] bg-[#111110] border border-[#262622] p-5 flex flex-col justify-between gap-3">
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-semibold tracking-wider text-[#A1A1AA]">
+                  <span class="text-[11px] font-semibold text-[#A1A1AA]">
                     Transaksi Langganan Terbaru (DOKU Feed)
                   </span>
                   <span class="text-[11px] text-[#8E8E93]">Jurnal finansial tersinkronisasi</span>
@@ -631,12 +631,12 @@
                     class="rounded-[8px] bg-[#0D0D0C] border border-[#242420] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11.5px]"
                   >
                     <div class="flex items-center gap-2.5 min-w-0">
-                      <span class="font-mono text-[#D5FF40] shrink-0">{{ s.order_id }}</span>
-                      <span class="text-white font-medium truncate">{{ s.singer }} • {{ s.plan_label }}</span>
+                      <span class="tabular-nums text-[#D5FF40] shrink-0">{{ s.order_id }}</span>
+                      <span class="text-white font-medium truncate">{{ s.singer }} ({{ s.plan_label }})</span>
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
-                      <span class="font-semibold text-white tabular-nums">{{ s.amount }}</span>
-                      <span class="text-[10.5px] text-[#8E8E93]">{{ s.method }} • {{ s.relative_time }}</span>
+                      <span class="font-semibold text-white font-mono tabular-nums">{{ s.amount }}</span>
+                      <span class="text-[10.5px] text-[#8E8E93]">{{ s.method }}, {{ s.relative_time }}</span>
                       <span
                         class="px-2 py-0.5 rounded-[4px] text-[10px] font-semibold border"
                         :class="s.raw_status === 'settled'
@@ -675,15 +675,16 @@
                   </div>
                   <span
                     data-testid="live-telemetry-badge"
-                    class="px-2.5 py-0.5 rounded-[5px] bg-[#1A2204] border border-[#3E520A] text-[10px] font-semibold text-[#D5FF40] shrink-0 font-mono"
+                    class="px-2.5 py-0.5 rounded-[5px] bg-[#1A2204] border border-[#3E520A] text-[10px] font-semibold text-[#D5FF40] shrink-0 inline-flex items-center gap-1.5"
                   >
-                    Live • {{ liveTelemetry?.sampled_at || '--:--:--' }}
+                    <span>Live</span>
+                    <span class="font-mono tabular-nums">{{ liveTelemetry?.sampled_at || '--:--:--' }}</span>
                   </span>
                 </div>
 
                 <!-- 4 Real Subsystem Nodes -->
                 <div class="space-y-2">
-                  <div class="text-[10.5px] font-semibold tracking-wider text-[#A1A1AA]">
+                  <div class="text-[11px] font-medium text-[#A1A1AA]">
                     Status Komputasi dan Database Sistem
                   </div>
                   <div
@@ -705,10 +706,10 @@
                 <!-- Real 24-Band Vocal Spectrum Profile (h-36, Studio Proportions) -->
                 <div class="space-y-2">
                   <div class="flex items-center justify-between text-[10.5px]">
-                    <span class="font-semibold tracking-wider text-[#A1A1AA]">
+                    <span class="font-medium text-[#A1A1AA]">
                       Profil Spektrum Formant Rapor Vokal
                     </span>
-                    <span class="text-[#D5FF40] font-mono">48.000 Hz PCM</span>
+                    <span class="text-[#D5FF40]"><span class="font-mono tabular-nums">48.000</span> Hz PCM</span>
                   </div>
                   <div class="relative h-36 rounded-[8px] bg-[#0D0D0C] border border-[#242420] p-3 flex items-end justify-between gap-1">
                     <!-- Subtle dB reference lines -->
@@ -759,7 +760,7 @@
             <!-- Global Config Banner (Anchored flush at bottom right) -->
             <div class="shrink-0 rounded-[12px] bg-[#1A2204] border border-[#3E520A] p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10.5px] font-semibold tracking-wider text-[#D5FF40]">
+                <span class="text-[11px] font-semibold text-[#D5FF40]">
                   Parameter Sistem Global
                 </span>
                 <span class="px-2 py-0.5 rounded-[4px] bg-[#0D0D0C]/70 text-[10px] font-semibold text-white">
@@ -827,7 +828,7 @@
               </thead>
               <tbody class="divide-y divide-[#1E1E1B]">
                 <tr v-for="l in auditLogs" :key="l.id" class="hover:bg-[#161614]">
-                  <td class="py-3 px-4 font-mono text-[11px] text-[#8E8E93] whitespace-nowrap">{{ l.created_at_formatted || l.created_at }}</td>
+                  <td class="py-3 px-4 tabular-nums text-[11px] text-[#8E8E93] whitespace-nowrap">{{ l.created_at_formatted || l.created_at }}</td>
                   <td class="py-3 px-4">
                     <div class="font-medium text-white">{{ l.actor_name || `Admin #${l.actor_id}` }}</div>
                     <div class="text-[10.5px] text-[#A1A1AA]">{{ l.actor_email || '-' }}</div>
@@ -839,7 +840,7 @@
                     </span>
                   </td>
                   <td class="py-3 px-4 text-white max-w-xs">{{ l.reason }}</td>
-                  <td class="py-3 px-4 text-[11px] text-[#C4C7BA] font-mono">
+                  <td class="py-3 px-4 text-[11px] text-[#C4C7BA]">
                     {{ summarizeAuditDetails(l.details) }}
                   </td>
                 </tr>
@@ -1060,7 +1061,8 @@ function formatNum(val) {
 function summarizeAuditDetails(details) {
   if (!details) return '-';
   if (details.old_tier && details.new_tier) {
-    return `${details.old_tier.toUpperCase()} -> ${details.new_tier.toUpperCase()} (${details.duration_mode || '30d'})`;
+    const cap = (v) => String(v).charAt(0).toUpperCase() + String(v).slice(1).toLowerCase();
+    return `${cap(details.old_tier)} -> ${cap(details.new_tier)} (${details.duration_mode || '30d'})`;
   }
   if (details.new_suspended !== undefined) {
     return details.new_suspended ? 'Akun ditangguhkan' : 'Akun diaktifkan kembali';
