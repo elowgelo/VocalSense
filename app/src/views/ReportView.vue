@@ -902,25 +902,18 @@
         </div>
 
         <div class="space-y-3">
-          <div class="p-3.5 rounded-[6px] bg-[#191917] border border-[#282824] space-y-1">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#D4FF40]">Latihan 1: Koreksi Pitch Melorot {{ selectedDrillNote || 'F#4' }}</span>
-              <span class="text-[#A1A1AA]">Durasi: 04:30 Menit</span>
+          <div
+            v-for="(drill, idx) in targetedDrills"
+            :key="drill.id"
+            class="p-3.5 rounded-[6px] bg-[#191917] border border-[#282824] space-y-1"
+          >
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-[#D4FF40]">Latihan {{ idx + 1 }}: {{ drill.heading }}</span>
+              <span class="text-[#A1A1AA] shrink-0">{{ drill.meta }}</span>
             </div>
-            <div class="text-xs font-semibold text-white">Solfeggio Interval Pentatonik</div>
+            <div class="text-xs font-semibold text-white">{{ drill.moduleTitle }}</div>
             <p class="text-[11px] text-[#A1A1AA]">
-              Perbaiki stabilitas F0 pada transisi nada tengah dengan latihan tangga nada bertahap.
-            </p>
-          </div>
-
-          <div class="p-3.5 rounded-[6px] bg-[#191917] border border-[#282824] space-y-1">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#D4FF40]">Latihan 2: Kontrol Resonansi Head Voice</span>
-              <span class="text-[#A1A1AA]">Durasi: 05:00 Menit</span>
-            </div>
-            <div class="text-xs font-semibold text-white">Lip Trill dan Resonansi Faring</div>
-            <p class="text-[11px] text-[#A1A1AA]">
-              Cegah pitch melambung tajam pada nada tinggi dengan mengontrol tekanan subglotal nafas.
+              {{ drill.description }}
             </p>
           </div>
         </div>
@@ -932,7 +925,7 @@
           <button
             type="button"
             class="h-9 px-4 rounded-[6px] bg-[#D4FF40] text-[#0F0F0F] text-xs font-bold flex items-center gap-2 hover:bg-[#c6f030] transition-colors cursor-pointer"
-            @click="$router.push('/studio')"
+            @click="$router.push(targetedDrills[0]?.studioRoute || '/studio?catalog=1')"
           >
             <span>Mulai Modul Latihan Sekarang</span>
             <span class="material-symbols-rounded text-[16px]">arrow_forward</span>
@@ -1154,7 +1147,8 @@ const showRadarHUD = ref(false);
 const showA4CertModal = ref(false);
 const showExportModal = ref(false);
 const showTargetedDrillModal = ref(false);
-const selectedDrillNote = ref('F#4');
+const selectedDrillNote = ref('');
+const selectedDrillAnomaly = ref(null);
 
 const activeFilter = ref('all'); // 'all' | 'flat' | 'sharp'
 
@@ -1311,7 +1305,7 @@ const tessituraRangeLabel = computed(() => {
       return `${minNote} - ${maxNote} (${semitones} Semiton)`;
     }
   }
-  return 'A3 - C5 (15 Semiton)';
+  return 'Belum terdeteksi';
 });
 
 const vocalFachDisplay = computed(() => {
@@ -1321,8 +1315,9 @@ const vocalFachDisplay = computed(() => {
   // Infer from detected range if possible
   const range = tessituraRangeLabel.value.toUpperCase();
   if (range.includes('D2') || range.includes('C2') || range.includes('E2')) return 'Bass / Bariton';
-  if (range.includes('G4') || range.includes('C5')) return 'Tenor Dramatis';
-  return 'Tenor Dramatis';
+  if (range.includes('G4') || range.includes('C5')) return 'Tenor';
+  if (range.includes('A5') || range.includes('C6')) return 'Sopran';
+  return 'Belum terkalibrasi';
 });
 
 const calmPredicateText = computed(() => {
@@ -1337,10 +1332,12 @@ const sessionDateFormatted = computed(() => {
   if (reportData.value.created_at) {
     try {
       const dt = new Date(reportData.value.created_at);
-      return dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      if (!Number.isNaN(dt.getTime())) {
+        return dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
     } catch {}
   }
-  return '28 Nov 2026';
+  return '—';
 });
 
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -1847,8 +1844,79 @@ function formatTimePrecise(sec) {
   return `${String(m).padStart(2, '0')}:${String(secPart).padStart(2, '0')}.${msPart || '000'}`;
 }
 
+// Targeted drills dynamically derived from actual report recommendations, anomalies, and weakest pillar
+const targetedDrills = computed(() => {
+  const list = [];
+
+  // 1. Primary drill from the clicked/detected pitch anomaly
+  const primaryAnomaly = selectedDrillAnomaly.value || dynamicAnomalies.value[0] || null;
+  if (primaryAnomaly) {
+    const note = primaryAnomaly.note || selectedDrillNote.value || 'nada target';
+    const cents = Number(primaryAnomaly.cents || 0);
+    const direction = cents < 0 ? 'Melorot (Flat)' : 'Terlalu Tinggi (Sharp)';
+    const devLabel = cents !== 0 ? `${cents > 0 ? '+' : ''}${cents} sen` : 'Deviasi terdeteksi';
+    list.push({
+      id: `anomaly-${note}`,
+      heading: `Koreksi Pitch ${direction} pada ${note}`,
+      meta: `${devLabel} (${primaryAnomaly.timeDisplay || 'Sesi ini'})`,
+      moduleTitle: cents < 0 ? 'Arpeggio Pentatonik C-Mayor' : 'Tangga Nada Diatonik Mayor',
+      description: primaryAnomaly.suggestion || `Fokus menstabilkan frekuensi F0 pada nada ${note} dengan metode Listen-then-Sing bertahap.`,
+      studioRoute: cents < 0 ? '/studio?drill=c-maj-arpeggio' : '/studio?drill=diatonic-major-scale',
+    });
+  }
+
+  // 2. Backend DSP/AI recommendations if present
+  let rawRecs = reportData.value.recommendations;
+  if (typeof rawRecs === 'string') {
+    try {
+      rawRecs = JSON.parse(rawRecs);
+    } catch {
+      rawRecs = [];
+    }
+  }
+  if (Array.isArray(rawRecs)) {
+    for (const rec of rawRecs) {
+      if (list.length >= 2) break;
+      if (rec && typeof rec === 'object' && rec.title && !(rec.description || '').includes('G4 ke C5')) {
+        list.push({
+          id: `rec-${list.length}`,
+          heading: rec.title,
+          meta: rec.duration || 'Rekomendasi DSP',
+          moduleTitle: rec.drill || rec.category || 'Modul Studio Terarah',
+          description: rec.description || rec.desc || 'Ikuti latihan terarah berdasarkan hasil analisis akustik sesi ini.',
+          studioRoute: '/studio?catalog=1',
+        });
+      }
+    }
+  }
+
+  // 3. Fill remaining slot with the actual lowest-scoring pillar from this session
+  if (list.length < 2) {
+    const pillars = [
+      { key: 'pitch', label: 'Akurasi Nada', score: pitchAccuracy.value, module: 'Arpeggio Pentatonik C-Mayor', desc: 'Latih ketepatan target interval dengan panduan piano roll real-time.', route: '/studio?drill=c-maj-arpeggio' },
+      { key: 'stability', label: 'Stabilitas Nada', score: pitchStability.value, module: 'Tangga Nada Diatonik Mayor', desc: 'Kurangi fluktuasi jitter pada nada panjang dengan tahanan nada merata.', route: '/studio?drill=diatonic-major-scale' },
+      { key: 'vibrato', label: 'Kontrol Vibrato', score: vibratoQuality.value, module: 'Skala Pentatonik Blues dan Slur', desc: 'Seimbangkan modulasi vibrato di rentang alami 5-7 Hz tanpa tegangan rahang.', route: '/studio?drill=blues-pentatonic' },
+      { key: 'breath', label: 'Dukungan Napas', score: breathSupport.value, module: 'Kelincahan Staccato 1 Oktaf', desc: 'Stabilkan aliran udara diafragma agar volume dan intonasi tidak drop di akhir frasa.', route: '/studio?drill=staccato-agility' },
+      { key: 'resonance', label: 'Resonansi Vokal', score: resonance.value, module: 'Interval Lompatan Oktaf', desc: 'Haluskan transisi resonansi chest menuju head voice tanpa lonjakan tekanan laring.', route: '/studio?drill=octave-leap' },
+    ].sort((a, b) => a.score - b.score);
+
+    const weakest = pillars[0];
+    list.push({
+      id: `pillar-${weakest.key}`,
+      heading: `Penguatan ${weakest.label}`,
+      meta: `Skor sesi: ${weakest.score}%`,
+      moduleTitle: weakest.module,
+      description: weakest.desc,
+      studioRoute: weakest.route,
+    });
+  }
+
+  return list;
+});
+
 function openTargetedDrill(item) {
-  selectedDrillNote.value = item.note || 'F#4';
+  selectedDrillAnomaly.value = item || null;
+  selectedDrillNote.value = item?.note || '';
   showTargetedDrillModal.value = true;
 }
 

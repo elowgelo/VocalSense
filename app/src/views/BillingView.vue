@@ -119,15 +119,23 @@
             <span class="material-symbols-rounded text-[22px]">error</span>
           </div>
           <div>
-            <h1 class="text-[16px] font-bold text-white">Transaksi Kedaluwarsa atau Gagal</h1>
-            <p class="text-[11.5px] text-[#8E8E93]">Batas waktu pembayaran 15 menit berakhir atau terdapat penolakan bank</p>
+            <h1 class="text-[16px] font-bold text-white">
+              {{ latestFailedTx?.status === 'expired' ? 'Transaksi Kedaluwarsa' : 'Transaksi Gagal Diproses' }}
+            </h1>
+            <p class="text-[11.5px] text-[#8E8E93]">
+              {{ latestFailedTx?.status === 'expired'
+                ? 'Batas waktu pembayaran berakhir sebelum konfirmasi diterima'
+                : 'Pembayaran dibatalkan atau ditolak oleh penerbit / payment gateway' }}
+            </p>
           </div>
         </div>
 
         <div class="h-[1px] w-full bg-[#282824]"></div>
 
         <p class="text-[11.5px] leading-[18px] text-[#C0C2B8]">
-          Sistem payment gateway DOKU tidak mendeteksi transfer dana sebelum batas waktu berakhir ({{ latestFailedTx?.order_id }}). Saldo rekening Anda tidak terpotong pada sesi ini.
+          {{ latestFailedTx?.status === 'expired'
+            ? `Sistem payment gateway DOKU tidak mendeteksi transfer dana sebelum batas waktu berakhir (${latestFailedTx?.order_id || 'tanpa ID'}). Saldo rekening Anda tidak terpotong pada sesi ini.`
+            : `Transaksi ${latestFailedTx?.order_id || ''} melalui ${latestFailedTx?.payment_method || 'DOKU Checkout'} berstatus gagal atau dibatalkan. Saldo rekening Anda tidak terpotong pada sesi ini.` }}
         </p>
 
         <ul class="flex flex-col gap-2 text-[11.5px] text-[#C0C2B8]">
@@ -254,7 +262,7 @@
       </div>
       <div class="flex items-center gap-3 flex-wrap">
         <span>
-          {{ viewMode === 'error' ? 'Kode Diagnostik: DOKU_TRX_EXPIRED, Respon Gateway: 408 Timeout' : 'SSL 256-bit, PCI-DSS, HMAC-SHA256' }}
+          {{ viewMode === 'error' ? failedTxDiagnostic : 'SSL 256-bit, PCI-DSS, HMAC-SHA256' }}
         </span>
         <span class="text-[#3F3F3E]">|</span>
         <router-link to="/terms" class="hover:text-[#D5FF40] transition-colors">Syarat &amp; Ketentuan</router-link>
@@ -322,6 +330,15 @@ const latestFailedTx = computed(() => {
   const top = invoices.value[0];
   if (top && (top.status === 'expired' || top.status === 'failed')) return top;
   return null;
+});
+
+const failedTxDiagnostic = computed(() => {
+  const tx = latestFailedTx.value;
+  if (!tx) return 'Status Gateway: Siap menerima transaksi baru';
+  const statusLabel = tx.status === 'expired' ? 'Kedaluwarsa' : 'Gagal / Dibatalkan';
+  const ref = tx.order_id ? `Ref: ${tx.order_id}` : 'Ref tidak tersedia';
+  const method = tx.payment_method ? `Metode: ${tx.payment_method}` : 'DOKU Checkout';
+  return `${ref}, ${method}, Status: ${statusLabel}`;
 });
 
 const viewMode = computed(() => {

@@ -7,10 +7,9 @@ export const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A',
 
 /**
  * Detect pitch from a Float32Array audio buffer using Normalized Square Difference Function (NSDF / McLeod Pitch Method).
- * Significantly more robust against octave hopping (prevents double octave error / halving) and accurate in real-world mic noise.
- * Returns frequency in Hz, or -1 if no clear pitch found.
+ * Returns { freq, clarity, rms } where freq is in Hz (-1 if unvoiced) and clarity is the real NSDF peak correlation (0..1).
  */
-export function detectPitch(buffer, sampleRate, minClarity = 0.65) {
+export function detectPitchWithMetrics(buffer, sampleRate, minClarity = 0.65) {
   const SIZE = buffer.length;
   // Rentang frekuensi vokal manusia: ~75 Hz (D#2 / deep bass) sampai ~1150 Hz (D6)
   // Membatasi batas bawah ke 75 Hz menyaring dengung listrik AC 50/60 Hz dan getaran meja
@@ -21,7 +20,7 @@ export function detectPitch(buffer, sampleRate, minClarity = 0.65) {
   let rms = 0;
   for (let i = 0; i < SIZE; i++) rms += buffer[i] * buffer[i];
   rms = Math.sqrt(rms / SIZE);
-  if (rms < 0.006) return -1; // Abaikan noise latar di bawah -44 dBFS
+  if (rms < 0.006) return { freq: -1, clarity: 0, rms }; // Abaikan noise latar di bawah -44 dBFS
 
   // Pre-emphasis filter (boost harmonics, suppress rumble)
   const preemph = new Float32Array(SIZE);
@@ -56,7 +55,7 @@ export function detectPitch(buffer, sampleRate, minClarity = 0.65) {
     }
   }
 
-  if (peaks.length === 0) return -1;
+  if (peaks.length === 0) return { freq: -1, clarity: 0, rms };
 
   // Temukan nilai puncak tertinggi
   let maxScore = 0;
@@ -76,7 +75,7 @@ export function detectPitch(buffer, sampleRate, minClarity = 0.65) {
 
   // Ambang batas kejelasan harmonik (Voicing threshold)
   // Nilai 0.65 memastikan hanya fonasi vokal musikal bernada yang lolos, menolak gesekan nafas, plosif, dan desis
-  if (!chosenPeak || chosenPeak.score < minClarity) return -1;
+  if (!chosenPeak || chosenPeak.score < minClarity) return { freq: -1, clarity: chosenPeak ? chosenPeak.score : 0, rms };
 
   // Parabolic interpolation di sekitar chosenPeak.tau
   const t = chosenPeak.tau;
@@ -87,8 +86,49 @@ export function detectPitch(buffer, sampleRate, minClarity = 0.65) {
   const refinedPeriod = t + delta;
 
   const freq = sampleRate / refinedPeriod;
-  if (freq < 75 || freq > 1150) return -1;
-  return freq;
+  if (freq < 75 || freq > 1150) return { freq: -1, clarity: 0, rms };
+  return { freq, clarity: Math.max(0, Math.min(1, chosenPeak.score)), rms };
+}
+
+/**
+ * Detect pitch from a Float32Array audio buffer using Normalized Square Difference Function (NSDF / McLeod Pitch Method).
+ * Significantly more robust against octave hopping (prevents double octave error / halving) and accurate in real-world mic noise.
+ * Returns frequency in Hz, or -1 if no clear pitch found.
+ */
+export function detectPitch(buffer, sampleRate, minClarity = 0.65) {
+  return detectPitchWithMetrics(buffer, sampleRate, minClarity).freq;
+}
+
+/**
+ * Compute real harmonic-to-total spectral energy purity (%) around F0..6*F0 from Web Audio float FFT data (dB).
+ */
+export function computeHarmonicPurity(fftDbData, sampleRate, fftSize, fundamentalHz) {
+  if (!fftDbData || !fftDbData.length || !fundamentalHz || fundamentalHz <= 0) return 0;
+  const binHz = sampleRate / fftSize;
+  const minBin = Math.max(1, Math.floor(75 / binHz));
+  const maxBin = Math.min(fftDbData.length - 1, Math.ceil(5000 / binHz));
+
+  const harmonicBins = new Uint8Array(fftDbData.length);
+  for (let h = 1; h <= 6; h++) {
+    const centerBin = Math.round((fundamentalHz * h) / binHz);
+    if (centerBin > maxBin) break;
+    for (let offset = -1; offset <= 1; offset++) {
+      const idx = centerBin + offset;
+      if (idx >= minBin && idx <= maxBin) harmonicBins[idx] = 1;
+    }
+  }
+
+  let harmonicEnergy = 0;
+  let totalEnergy = 0;
+  for (let i = minBin; i <= maxBin; i++) {
+    const db = fftDbData[i];
+    if (!Number.isFinite(db) || db <= -110) continue;
+    const power = Math.pow(10, db / 10);
+    totalEnergy += power;
+    if (harmonicBins[i]) harmonicEnergy += power;
+  }
+  if (totalEnergy <= 0) return 0;
+  return Number(Math.max(0, Math.min(100, (harmonicEnergy / totalEnergy) * 100)).toFixed(1));
 }
 
 /**
@@ -314,6 +354,8 @@ export function computeBreathSupport(rmsDbHistory) {
 
 export default {
   detectPitch,
+  detectPitchWithMetrics,
+  computeHarmonicPurity,
   freqToMidi,
   midiToFreq,
   playReferenceTone,

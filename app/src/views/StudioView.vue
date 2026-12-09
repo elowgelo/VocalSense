@@ -1082,11 +1082,13 @@
           <!-- Card 1: Clipping -->
           <div class="p-4 bg-[#191917] border border-[#EF4444]/40 rounded-[8px] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-[#EF4444]">Sinyal Terlalu Keras (+1.8 dBFS)</span>
+              <span class="text-[11px] font-bold text-[#EF4444]">
+                Sinyal Terlalu Keras (<span class="font-mono tabular-nums">{{ clipPeakDbfs >= 0 ? `+${clipPeakDbfs.toFixed(1)}` : clipPeakDbfs.toFixed(1) }} dBFS</span>)
+              </span>
               <span class="text-[9px] text-[#A1A1AA]">Batas: <span class="font-mono tabular-nums">0.0 dBFS</span></span>
             </div>
             <div class="text-[11px] text-white">
-              Kondisi: <strong>Terjadi Pemotongan Sinyal</strong>
+              Kondisi: <strong>Terjadi Pemotongan Sinyal (<span class="font-mono tabular-nums">{{ clippingEventsCount }}</span> puncak)</strong>
             </div>
             <p class="text-[10px] text-[#A1A1AA] leading-relaxed">
               Suara vokal terlalu dekat atau terlalu kencang. Mundurkan mikrofon sedikit atau aktifkan peredaman di bawah.
@@ -1104,21 +1106,23 @@
           <!-- Card 2: Latency & Buffer Underrun -->
           <div class="p-4 bg-[#191917] border border-[#F59E0B]/40 rounded-[8px] space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-[#F59E0B]">Buffer Terlambat (26.4 ms)</span>
+              <span class="text-[11px] font-bold text-[#F59E0B]">
+                Latensi Buffer (<span class="font-mono tabular-nums">{{ activeLatencyMs.toFixed(1) }} ms</span>)
+              </span>
               <span class="text-[9px] text-[#A1A1AA]">Target: <span class="font-mono tabular-nums">10.0 ms</span></span>
             </div>
             <div class="text-[11px] text-white">
-              Jitter Terdeteksi: <strong>4 Frames Audio Terputus</strong>
+              Jitter Terdeteksi: <strong><span class="font-mono tabular-nums">{{ droppedAudioFrames }}</span> Frame Audio Terhambat</strong>
             </div>
             <p class="text-[10px] text-[#A1A1AA] leading-relaxed">
-              Thread Web Audio Worker mengalami lag CPU. Naikkan ukuran buffer untuk stabilitas DSP neural tanpa dropout.
+              Pilih ukuran jendela analisis FFT di bawah untuk menyeimbangkan latensi dan kestabilan pemrosesan DSP.
             </p>
             <div class="flex gap-1.5 pt-1">
               <button
-                v-for="b in ['64 spl', '128 spl', '256 spl']"
+                v-for="b in ['1024 spl', '2048 spl', '4096 spl']"
                 :key="b"
                 type="button"
-                @click="selectedBufferSize = b"
+                @click="applyStudioBufferSize(b)"
                 class="flex-1 h-7 rounded-[4px] border text-[9px] font-bold cursor-pointer transition-colors"
                 :class="selectedBufferSize === b ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]' : 'bg-[#0F0F0F] border-[#282824] text-[#A1A1AA]'"
               >
@@ -1131,7 +1135,7 @@
         <div class="pt-3 border-t border-[#282824] flex items-center justify-between gap-3">
           <button
             type="button"
-            @click="showClippingModal = false"
+            @click="applyClippingAdjustmentAndRetry"
             class="h-10 px-5 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] font-bold text-xs cursor-pointer"
           >
             Terapkan Penyesuaian dan Ulangi Rekaman
@@ -1184,18 +1188,24 @@
           <span class="text-[10px] font-bold text-[#A1A1AA]">Indikator Kelelahan yang Terdeteksi:</span>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
             <div class="p-2.5 bg-[#191917] border border-[#282824] rounded-[6px]">
-              <span class="text-[10px] text-[#A1A1AA] block">Kestabilan Nada</span>
-              <strong class="text-sm font-bold font-mono tabular-nums text-[#EF4444]">1.42%</strong>
+              <span class="text-[10px] text-[#A1A1AA] block">Jitter Nada</span>
+              <strong class="text-sm font-bold font-mono tabular-nums" :class="fatigueJitterPct > 1.0 ? 'text-[#EF4444]' : 'text-[#D5FF40]'">
+                {{ fatigueJitterPct.toFixed(2) }}%
+              </strong>
               <span class="text-[9px] text-[#A1A1AA] block">Batas Aman &lt; 1.0%</span>
             </div>
             <div class="p-2.5 bg-[#191917] border border-[#282824] rounded-[6px]">
-              <span class="text-[10px] text-[#A1A1AA] block">Konsistensi Volume</span>
-              <strong class="text-sm font-bold font-mono tabular-nums text-[#EF4444]">3.85%</strong>
+              <span class="text-[10px] text-[#A1A1AA] block">Shimmer Volume</span>
+              <strong class="text-sm font-bold font-mono tabular-nums" :class="fatigueShimmerPct > 3.0 ? 'text-[#EF4444]' : 'text-[#D5FF40]'">
+                {{ fatigueShimmerPct.toFixed(2) }}%
+              </strong>
               <span class="text-[9px] text-[#A1A1AA] block">Batas Aman &lt; 3.0%</span>
             </div>
             <div class="p-2.5 bg-[#191917] border border-[#282824] rounded-[6px]">
               <span class="text-[10px] text-[#A1A1AA] block">Durasi Bernyanyi</span>
-              <strong class="text-sm font-bold text-[#F59E0B]"><span class="font-mono tabular-nums">48</span> Menit</strong>
+              <strong class="text-sm font-bold font-mono tabular-nums text-[#F59E0B]">
+                {{ formatSessionTime(totalCumulativeSingingSec) }}
+              </strong>
               <span class="text-[9px] text-[#A1A1AA] block">Batas Sesi: 45 Menit</span>
             </div>
           </div>
@@ -1512,7 +1522,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import { api, getStoredUser, setStoredUser, getToken, clearAuth, isAdminUser } from '../api/client';
-import { detectPitch, freqToNote, freqToMidi, playReferenceTone, NOTE_NAMES } from '../utils/pitch';
+import { detectPitch, freqToNote, freqToMidi, playReferenceTone, computeJitter, NOTE_NAMES } from '../utils/pitch';
 import { saveAudioTake } from '@/lib/audioStorage';
 import { decodeBlobToAudioBuffer, extractWaveformPeaks, sliceAudioBufferToWavBlob } from '../utils/audioWav';
 import DrillDetailModal from '../components/DrillDetailModal.vue';
@@ -1529,9 +1539,65 @@ const showClippingModal = ref(false);
 const showFatigueModal = ref(false);
 const showLoginToSaveModal = ref(false);
 const pendingTakePayload = ref(null);
-const fatigueCountdown = ref('28 : 45');
+const fatigueRestRemainingSec = ref(15 * 60);
+let fatigueRestTimer = null;
+const fatigueCountdown = computed(() => {
+  const m = Math.floor(fatigueRestRemainingSec.value / 60).toString().padStart(2, '0');
+  const s = (fatigueRestRemainingSec.value % 60).toString().padStart(2, '0');
+  return `${m} : ${s}`;
+});
+const clipPeakDbfs = ref(0.0);
+const clippingEventsCount = ref(0);
+const droppedAudioFrames = ref(0);
+const fatigueJitterPct = ref(0.0);
+const fatigueShimmerPct = ref(0.0);
+const totalCumulativeSingingSec = ref(0);
+let livePitchHzWindow = [];
+let liveRmsAmpWindow = [];
+let lastPitchFrameTs = 0;
+
 const clippingTrimApplied = ref(false);
-const selectedBufferSize = ref('256 spl');
+const selectedBufferSize = ref('2048 spl');
+
+function applyStudioBufferSize(label) {
+  selectedBufferSize.value = label;
+  const parsed = parseInt(label, 10);
+  if (parsed && [1024, 2048, 4096].includes(parsed)) {
+    activeBufferSize.value = parsed;
+    if (analyserNode) {
+      analyserNode.fftSize = parsed;
+      const sr = audioContext?.sampleRate || 48000;
+      const baseLat = (audioContext?.baseLatency || 0.005) * 1000;
+      activeLatencyMs.value = Number((baseLat + (parsed / sr) * 1000).toFixed(1));
+    }
+  }
+}
+
+function applyClippingAdjustmentAndRetry() {
+  clippingTrimApplied.value = true;
+  showClippingModal.value = false;
+  clippingEventsCount.value = 0;
+  droppedAudioFrames.value = 0;
+  handleReRecord();
+}
+
+watch(showFatigueModal, (open) => {
+  if (fatigueRestTimer) {
+    clearInterval(fatigueRestTimer);
+    fatigueRestTimer = null;
+  }
+  if (open) {
+    fatigueRestRemainingSec.value = 15 * 60;
+    fatigueRestTimer = setInterval(() => {
+      if (fatigueRestRemainingSec.value > 0) {
+        fatigueRestRemainingSec.value--;
+      } else {
+        clearInterval(fatigueRestTimer);
+        fatigueRestTimer = null;
+      }
+    }, 1000);
+  }
+});
 
 // -------------------------------------------------------------
 // Solfeggio Catalog & Guided Drills Data
@@ -2614,6 +2680,11 @@ async function toggleRecord() {
     quotaError.value = null;
     sessionScoreDisplay.value = '--';
     pitchTraceBuffer = [];
+    livePitchHzWindow = [];
+    liveRmsAmpWindow = [];
+    lastPitchFrameTs = 0;
+    droppedAudioFrames.value = 0;
+    clippingEventsCount.value = 0;
     consecutiveSilenceFrames = 0;
     stabilityScore.value = null;
     jitterCents.value = null;
@@ -2981,9 +3052,18 @@ function processPitchFrame() {
   const visualLevel = Math.max(0.03, Math.min(1.0, rms * 4.5));
   pcmLevels.value = [...pcmLevels.value.slice(1), visualLevel];
 
-  // Real digital clipping detection (>= 0.995 full scale across >= 8 frames)
+    // Real digital clipping & frame-jank detection (>= 0.995 full scale across >= 8 frames)
+  const frameNow = performance.now();
+  if (lastPitchFrameTs > 0 && frameNow - lastPitchFrameTs > 50) {
+    droppedAudioFrames.value += Math.max(1, Math.floor((frameNow - lastPitchFrameTs) / 16.7) - 1);
+  }
+  lastPitchFrameTs = frameNow;
+
   if (peakAmp >= 0.995) {
     consecutiveClipFrames++;
+    clippingEventsCount.value++;
+    const peakDb = 20 * Math.log10(peakAmp);
+    clipPeakDbfs.value = Number(peakDb.toFixed(1));
     if (consecutiveClipFrames >= 8 && !showClippingModal.value) {
       showClippingModal.value = true;
       consecutiveClipFrames = 0;
@@ -2995,7 +3075,7 @@ function processPitchFrame() {
   // Noise Gate check: Hanya proses jika sinyal vokal berada di atas ambang batas (default -40 dBFS)
   const isAboveGate = dbfs >= micNoiseGateDbfs.value && rms >= 0.007;
 
-  const now = performance.now();
+  const now = frameNow;
 
   if (isAboveGate) {
     // Ambil pitch dengan ambang kejelasan harmonik 0.65
@@ -3004,6 +3084,28 @@ function processPitchFrame() {
       silenceFrameCount = 0;
       consecutiveSilenceFrames = 0;
       currentFreq.value = pitch;
+
+      // Update live clinical jitter & shimmer windows for vocal safety monitor
+      livePitchHzWindow.push(pitch);
+      if (livePitchHzWindow.length > 90) livePitchHzWindow.shift();
+      liveRmsAmpWindow.push(rms);
+      if (liveRmsAmpWindow.length > 90) liveRmsAmpWindow.shift();
+      if (livePitchHzWindow.length >= 10) {
+        fatigueJitterPct.value = computeJitter(livePitchHzWindow);
+      }
+      if (liveRmsAmpWindow.length >= 10) {
+        let diffSum = 0;
+        let ampSum = 0;
+        for (let i = 0; i < liveRmsAmpWindow.length; i++) {
+          ampSum += liveRmsAmpWindow[i];
+          if (i > 0) diffSum += Math.abs(liveRmsAmpWindow[i] - liveRmsAmpWindow[i - 1]);
+        }
+        const meanAmp = ampSum / liveRmsAmpWindow.length;
+        if (meanAmp > 0) {
+          fatigueShimmerPct.value = Number((((diffSum / (liveRmsAmpWindow.length - 1)) / meanAmp) * 100).toFixed(2));
+        }
+      }
+      totalCumulativeSingingSec.value = Math.max(totalCumulativeSingingSec.value, sessionSeconds.value);
 
       // Gunakan hysteresis intonasi (±0.60 semitone) untuk meredam jitter vibrato alami
       const noteInfo = freqToNote(pitch, 440, lastMidiTracked);
@@ -3453,6 +3555,10 @@ onUnmounted(() => {
   if (vibratoResizeObserver) {
     vibratoResizeObserver.disconnect();
     vibratoResizeObserver = null;
+  }
+  if (fatigueRestTimer) {
+    clearInterval(fatigueRestTimer);
+    fatigueRestTimer = null;
   }
   stopTransportClock();
   if (micStream) {

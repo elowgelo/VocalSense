@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { api, getStoredUser, clearAuth, isAdminUser } from '../api/client';
-import { detectPitch, freqToNote, playReferenceTone, midiToFreq, estimateVibrato } from '../utils/pitch';
+import { detectPitchWithMetrics, computeHarmonicPurity, freqToNote, playReferenceTone, midiToFreq, estimateVibrato } from '../utils/pitch';
 import StudioBurgerDrawer from '../components/StudioBurgerDrawer.vue';
 
 // -------------------------------------------------------------
@@ -56,6 +56,8 @@ const noiseThreshold = ref(-54); // dBFS threshold
 const refFreq = ref(440); // 440 Hz default
 const activeDrone = ref(null);
 const vibratoRate = ref('—');
+const pitchConfidencePct = ref(0);
+const harmonicPurityPct = ref(0);
 const pitchHistory = [];
 const activeMicLabel = ref(getStoredUser()?.calibratedHardware || 'Mikrofon Sistem');
 
@@ -216,11 +218,19 @@ function processAudio() {
     currentFreq.value = 0;
     noteData.value = null;
     rawCents.value = 0;
+    pitchConfidencePct.value = 0;
+    harmonicPurityPct.value = 0;
   } else {
-    // 3. YIN / McLeod Pitch Method Detection
-    const detected = detectPitch(buffer, audioCtx.sampleRate);
+    // 3. MPM / NSDF Pitch Detection with live clarity & FFT harmonic purity
+    const { freq: detected, clarity } = detectPitchWithMetrics(buffer, audioCtx.sampleRate);
     if (detected > 40 && detected < 1200) {
       currentFreq.value = detected;
+      pitchConfidencePct.value = Number((clarity * 100).toFixed(1));
+
+      const freqBins = new Float32Array(analyser.frequencyBinCount);
+      analyser.getFloatFrequencyData(freqBins);
+      harmonicPurityPct.value = computeHarmonicPurity(freqBins, audioCtx.sampleRate, analyser.fftSize, detected);
+
       const res = freqToNote(detected, refFreq.value, currentMidi.value);
       if (res) {
         noteData.value = res;
@@ -242,6 +252,8 @@ function processAudio() {
       currentFreq.value = 0;
       noteData.value = null;
       rawCents.value = 0;
+      pitchConfidencePct.value = 0;
+      harmonicPurityPct.value = 0;
       if (pitchHistory.length > 0) pitchHistory.length = 0;
       vibratoRate.value = '—';
     }
@@ -260,6 +272,8 @@ function stopTuner() {
   currentFreq.value = 0;
   noteData.value = null;
   rawCents.value = 0;
+  pitchConfidencePct.value = 0;
+  harmonicPurityPct.value = 0;
   pitchHistory.length = 0;
   vibratoRate.value = '—';
   currentMidi.value = null;
@@ -527,7 +541,7 @@ onUnmounted(() => {
             <div v-if="currentFreq > 0 && isRunning" class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
               <div class="p-2 rounded-[6px] bg-[#141413] border border-white/[0.06] flex flex-col">
                 <span class="text-[10px] text-[#A1A1AA] font-medium">Deteksi Frekuensi</span>
-                <span class="text-[11px] font-semibold text-white">YIN ACF (<span class="font-mono tabular-nums">99.2%</span> kunci)</span>
+                <span class="text-[11px] font-semibold text-white">MPM NSDF (<span class="font-mono tabular-nums">{{ pitchConfidencePct.toFixed(1) }}%</span> kunci)</span>
               </div>
               <div class="p-2 rounded-[6px] bg-[#141413] border border-white/[0.06] flex flex-col">
                 <span class="text-[10px] text-[#A1A1AA] font-medium">Kecepatan Vibrato</span>
@@ -535,7 +549,7 @@ onUnmounted(() => {
               </div>
               <div class="p-2 rounded-[6px] bg-[#141413] border border-white/[0.06] flex flex-col">
                 <span class="text-[10px] text-[#A1A1AA] font-medium">Kemurnian Nada</span>
-                <span class="text-[11px] font-semibold text-white"><span class="font-mono tabular-nums">98.4%</span> kemurnian resonansi</span>
+                <span class="text-[11px] font-semibold text-white"><span class="font-mono tabular-nums">{{ harmonicPurityPct.toFixed(1) }}%</span> kemurnian harmonik</span>
               </div>
             </div>
 
