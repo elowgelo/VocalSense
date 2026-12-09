@@ -1,0 +1,125 @@
+services:
+  # ----------------------------------------------------------------------------
+  # 1. PostgreSQL Database Service
+  # ----------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    container_name: vocalsense-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vocalsense_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vocalsense_prod_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-vocalsense_db}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vocalsense_user} -d ${POSTGRES_DB:-vocalsense_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - vocalsense_internal
+
+  # ----------------------------------------------------------------------------
+  # 2. Redis Cache & Token Bucket Rate Limiting
+  # ----------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: vocalsense-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - vocalsense_internal
+
+  # ----------------------------------------------------------------------------
+  # 3. FastAPI Core Audio Analysis & DSP Engine
+  # ----------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vocalsense-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - ENVIRONMENT=production
+      - DEBUG=false
+      - SECRET_KEY=${SECRET_KEY:-9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-vocalsense_user}:${POSTGRES_PASSWORD:-vocalsense_prod_secret}@db:5432/${POSTGRES_DB:-vocalsense_db}
+      - REDIS_URL=redis://redis:6379/0
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost,http://localhost:80,http://127.0.0.1}
+      - MAX_AUDIO_SIZE_MB=${MAX_AUDIO_SIZE_MB:-25}
+      - DOKU_CLIENT_ID=${DOKU_CLIENT_ID:-}
+      - DOKU_SECRET_KEY=${DOKU_SECRET_KEY:-}
+      - DOKU_IS_PRODUCTION=${DOKU_IS_PRODUCTION:-false}
+      - APP_PUBLIC_URL=${APP_PUBLIC_URL:-http://localhost}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - uploads_data:/app/uploads
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - vocalsense_internal
+
+  # ----------------------------------------------------------------------------
+  # 4. Vue 3 SPA + Production Nginx Reverse Proxy
+  # ----------------------------------------------------------------------------
+  frontend:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: vocalsense-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - vocalsense_internal
+
+# ------------------------------------------------------------------------------
+# Persistent Storage Volumes & Networks
+# ------------------------------------------------------------------------------
+volumes:
+  postgres_data:
+    name: vocalsense_postgres_data
+  redis_data:
+    name: vocalsense_redis_data
+  uploads_data:
+    name: vocalsense_uploads_data
+
+networks:
+  vocalsense_internal:
+    name: vocalsense_network
+    driver: bridge

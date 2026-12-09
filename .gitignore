@@ -13,5 +13,9 @@ build/
 
 # Logs & temp
 *.log
+*.db
+*.sqlite3
+.pytest_cache/
 .DS_Store
 Thumbs.db
+backend/uploads/

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="alternate icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Social Previews / Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kebijakan Privasi — VocalSense AI" />
+  <meta property="og:description" content="Kebijakan privasi pemrosesan data audio, rekaman vokal, dan informasi akun pengguna di platform VocalSense AI." />
+  <meta property="og:image" content="../og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kebijakan Privasi — VocalSense AI" />
+  <meta name="twitter:description" content="Kebijakan privasi pemrosesan data audio, rekaman vokal, dan informasi akun pengguna di platform VocalSense AI." />
+  <meta name="twitter:image" content="../og-image.png" />
+
+  <title>Kebijakan Privasi — VocalSense AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@400..700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .legal-content { max-width: 820px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    .legal-header { margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+    .legal-badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 4px; background: rgba(37, 99, 235, 0.08); color: #1d4ed8; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .draft-notice { background: var(--bg3); border: 1px solid var(--border); padding: 1rem 1.25rem; border-radius: var(--radius-sm); margin-bottom: 2rem; font-size: 0.875rem; color: var(--text2); }
+    .legal-section { margin-bottom: 2.25rem; }
+    .legal-section h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 0.85rem; color: var(--text); }
+    .legal-section p { font-size: 0.95rem; line-height: 1.7; color: var(--text2); margin-bottom: 0.85rem; }
+    .legal-section ul { padding-left: 1.5rem; margin-bottom: 1rem; color: var(--text2); }
+    .legal-section li { margin-bottom: 0.5rem; line-height: 1.6; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="../index.html" class="navbar-brand">
+    <div class="logo-icon">VS</div>
+    <span>VocalSense AI</span>
+  </a>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn btn-outline btn-sm">Masuk</a>
+    <a href="register.html" class="btn btn-primary btn-sm">Daftar</a>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="legal-content">
+    <div class="legal-header">
+      <div class="legal-badge">DOKUMEN LEGAL</div>
+      <h1 style="font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem;">Kebijakan Privasi</h1>
+      <p style="color: var(--text2); font-size: 0.9rem;">Terakhir diperbarui: 29 November 2026</p>
+    </div>
+
+    <div class="draft-notice">
+      <strong>Catatan Draf Peninjauan:</strong> Dokumen ini merupakan draf spesifikasi penanganan data pengguna untuk platform VocalSense AI dan disiapkan untuk peninjauan internal, bukan sebagai pengganti nasihat hukum formal.
+    </div>
+
+    <div class="legal-section">
+      <h2>1. Pendahuluan dan Komitmen Privasi</h2>
+      <p>VocalSense AI menghargai privasi dan keamanan data suara Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, memproses, dan melindungi data pribadi serta sampel audio Anda saat menggunakan platform analitik dan latihan vokal VocalSense AI.</p>
+    </div>
+
+    <div class="legal-section">
+      <h2>2. Data Audio dan Rekaman Suara</h2>
+      <p>Layanan kami beroperasi dengan menganalisis sinyal akustik suara manusia:</p>
+      <ul>
+        <li><strong>Analisis Real-Time (Tuner dan Range Finder):</strong> Sinyal mikrofon diproses secara instan di memori browser pengguna melalui Web Audio API dan algoritma DSP YIN. Audio stream untuk tuner tidak disimpan permanen di server kecuali jika pengguna secara eksplisit menyimpan sesi latihan.</li>
+        <li><strong>Sesi Bernyanyi dan Evaluasi (Singing Studio):</strong> File rekaman vokal (*takes*) yang disimpan pengguna dienkripsi dan dihubungkan secara eksklusif ke ID akun pengguna untuk riwayat progres dan penilaian stabilitas nada.</li>
+        <li><strong>Kerahasiaan Rekaman:</strong> Kami tidak pernah menjual atau membagikan rekaman vokal Anda kepada pihak ketiga untuk kepentingan periklanan.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h2>3. Informasi Akun dan Otentikasi</h2>
+      <p>Saat mendaftar akun di VocalSense AI, kami mengumpulkan:</p>
+      <ul>
+        <li>Nama lengkap dan alamat email.</li>
+        <li>Kredensial keamanan (kata sandi yang disimpan menggunakan hashing aman standar industri).</li>
+        <li>Data profil otentikasi jika Anda memilih masuk melalui Google OAuth (Google Identity Services).</li>
+        <li>Riwayat rentang vokal, klasifikasi suara (Soprano, Tenor, Baritone, dsb.), dan statistik latihan.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h2>4. Hak dan Kendali Pengguna</h2>
+      <p>Sebagai pemilik data suara, Anda memiliki hak penuh untuk:</p>
+      <ul>
+        <li>Mengunduh riwayat rekaman audio dan laporan analitik vokal Anda.</li>
+        <li>Menghapus rekaman latihan tertentu atau seluruh riwayat vokal dari basis data.</li>
+        <li>Mengajukan penghapusan akun permanen beserta seluruh rekaman dan data profil terkait.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h2>5. Kontak Layanan</h2>
+      <p>Jika Anda memiliki pertanyaan mengenai penanganan data suara atau kebijakan privasi ini, silakan hubungi tim kami melalui <a href="mailto:privacy@vocalsense.ai" style="color: var(--blue); text-decoration: underline;">privacy@vocalsense.ai</a>.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+    <div>&copy; 2026 VocalSense AI. Hak cipta dilindungi undang-undang.</div>
+    <div style="display: flex; gap: 1.5rem;">
+      <a href="privacy.html" style="color: var(--text2); text-decoration: underline;">Kebijakan Privasi</a>
+      <a href="terms.html" style="color: var(--text2); text-decoration: underline;">Ketentuan Layanan</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
