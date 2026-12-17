@@ -14,10 +14,10 @@
           </span>
         </router-link>
 
-        <span class="hidden md:block w-px h-4 bg-white/[0.1]" aria-hidden="true"></span>
+        <span class="hidden lg:block w-px h-4 bg-white/[0.1]" aria-hidden="true"></span>
 
         <!-- Primary Navigation Destinations -->
-        <div class="hidden md:flex items-center gap-1.5 text-[13px]">
+        <div class="hidden lg:flex items-center gap-1.5 text-[13px]">
           <router-link
             v-for="item in navLinks"
             :key="item.to"
@@ -49,7 +49,7 @@
         <template v-if="user">
           <router-link
             to="/billing"
-            class="hidden md:inline-flex items-center h-9 px-3 rounded-[8px] bg-[#141413] border border-white/[0.08] hover:border-white/[0.16] text-xs font-medium text-[#C4C7BA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+            class="hidden lg:inline-flex items-center h-9 px-3 rounded-[8px] bg-[#141413] border border-white/[0.08] hover:border-white/[0.16] text-xs font-medium text-[#C4C7BA] hover:text-white transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
           >
             {{ tierLabel }}
           </router-link>
@@ -65,7 +65,7 @@
 
           <button
             type="button"
-            class="hidden md:inline-flex items-center h-9 px-3 rounded-[8px] text-xs font-medium text-[#A1A1AA] hover:text-white hover:bg-[#191917] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+            class="hidden lg:inline-flex items-center h-9 px-3 rounded-[8px] text-xs font-medium text-[#A1A1AA] hover:text-white hover:bg-[#191917] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
             @click="handleLogout"
           >
             Keluar
@@ -87,10 +87,10 @@
           </router-link>
         </template>
 
-        <!-- Mobile Menu Toggle -->
+        <!-- Mobile / Tablet Menu Toggle -->
         <button
           type="button"
-          class="md:hidden w-11 h-11 rounded-[8px] text-[#D4D6CC] hover:text-white hover:bg-[#191917] border border-[#282824] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+          class="lg:hidden w-11 h-11 rounded-[8px] text-[#D4D6CC] hover:text-white hover:bg-[#191917] border border-[#282824] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
           @click="mobileOpen = !mobileOpen"
           :aria-expanded="mobileOpen"
           aria-label="Buka menu navigasi"
@@ -100,11 +100,11 @@
       </div>
     </nav>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile / Tablet Navigation Drawer -->
     <Transition name="nav-accordion">
       <div
         v-if="mobileOpen"
-        class="md:hidden border-t border-[#242421] bg-[#141413] px-4 py-4 space-y-1.5 font-['Poppins'] text-sm"
+        class="lg:hidden border-t border-[#242421] bg-[#141413] px-4 py-4 space-y-1.5 font-['Poppins'] text-sm"
       >
         <router-link
           v-for="item in navLinks"

@@ -1,8 +1,8 @@
 <template>
   <div class="billing-view min-h-screen lg:h-screen lg:min-h-[860px] bg-[#0F0F0F] text-white font-['Poppins'] px-4 sm:px-8 py-6 flex flex-col justify-between gap-6 selection:bg-[#D5FF40] selection:text-[#0F0F0F]">
     <!-- Top Nav_Bar (48px, #191917, border #282824) -->
-    <header class="h-12 shrink-0 rounded-[10px] bg-[#191917] border border-[#282824] px-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
+    <header class="h-12 shrink-0 rounded-[10px] bg-[#191917] border border-[#282824] px-2.5 sm:px-4 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           type="button"
           @click="isNavOpen = true"
@@ -17,26 +17,26 @@
             class="w-2 h-2 rounded-full shrink-0"
             :class="viewMode === 'error' ? 'bg-[#EF4444]' : 'bg-[#D5FF40]'"
           ></span>
-          <router-link to="/" class="text-[13px] font-semibold text-white hover:text-[#D5FF40] transition-colors shrink-0">
+          <router-link to="/" class="text-[13px] font-semibold text-white hover:text-[#D5FF40] transition-colors whitespace-nowrap shrink-0">
             VocalSense AI
           </router-link>
-          <span class="text-[#52525B] text-xs">/</span>
-          <span class="text-xs text-[#C0C2B8] truncate">Profil dan Tagihan Langganan</span>
+          <span class="hidden md:inline text-[#52525B] text-xs shrink-0">/</span>
+          <span class="hidden md:inline text-xs text-[#C0C2B8] truncate">Profil dan Tagihan Langganan</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Status / Tier Tag -->
         <span
           v-if="viewMode === 'error'"
-          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#2A0E0E] border border-[#EF4444] text-[#FCA5A5] text-[10.5px] font-semibold"
+          class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#2A0E0E] border border-[#EF4444] text-[#FCA5A5] text-[10.5px] font-semibold whitespace-nowrap"
         >
           <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444]"></span>
           Status Transaksi: Gagal
         </span>
         <span
           v-else
-          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#1F2605] border border-[#3A4D0F] text-[#D5FF40] text-[10.5px] font-semibold"
+          class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] bg-[#1F2605] border border-[#3A4D0F] text-[#D5FF40] text-[10.5px] font-semibold whitespace-nowrap"
         >
           <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
           Paket Aktif: {{ tierLabel }}
@@ -46,9 +46,10 @@
         <button
           type="button"
           @click="openPricingModal"
-          class="h-[34px] px-4 rounded-[8px] bg-[#D5FF40] hover:bg-[#c8f230] text-[#191917] text-[11px] font-semibold flex items-center transition-colors cursor-pointer"
+          class="h-[34px] px-3 sm:px-4 rounded-[8px] bg-[#D5FF40] hover:bg-[#c8f230] text-[#191917] text-[11px] font-semibold flex items-center whitespace-nowrap shrink-0 transition-colors cursor-pointer"
         >
-          {{ viewMode === 'error' ? 'Coba Bayar Ulang' : 'Tingkatkan ke Pro Studio' }}
+          <span class="sm:hidden">{{ viewMode === 'error' ? 'Bayar Ulang' : 'Upgrade Pro' }}</span>
+          <span class="hidden sm:inline">{{ viewMode === 'error' ? 'Coba Bayar Ulang' : 'Tingkatkan ke Pro Studio' }}</span>
         </button>
 
         <!-- Avatar Link -->

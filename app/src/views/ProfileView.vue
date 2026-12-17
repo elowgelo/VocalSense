@@ -13,26 +13,27 @@
           <span class="material-symbols-rounded text-[18px]">menu</span>
         </button>
 
-        <router-link to="/" class="text-[13.5px] font-semibold text-white hover:text-[#D5FF40] transition-colors shrink-0">
+        <router-link to="/" class="text-[13.5px] font-semibold text-white hover:text-[#D5FF40] transition-colors whitespace-nowrap shrink-0">
           VocalSense AI
         </router-link>
-        <span class="text-[#52525B] text-xs">/</span>
-        <span class="text-xs text-[#A1A1AA] truncate">Profil Vokalis</span>
+        <span class="hidden sm:inline text-[#52525B] text-xs shrink-0">/</span>
+        <span class="hidden sm:inline text-xs text-[#A1A1AA] truncate">Profil Vokalis</span>
       </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <router-link
           v-if="!isOwnProfile"
           to="/"
-          class="h-[34px] px-3.5 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11.5px] font-medium text-white flex items-center transition-colors"
+          class="h-[34px] px-3 sm:px-3.5 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11.5px] font-medium text-white flex items-center whitespace-nowrap transition-colors"
         >
           Beranda
         </router-link>
         <router-link
           to="/studio"
-          class="h-[34px] px-4 rounded-[8px] bg-[#D5FF40] hover:bg-[#c8f230] text-[#191917] text-[11.5px] font-semibold flex items-center transition-colors"
+          class="h-[34px] px-3 sm:px-4 rounded-[8px] bg-[#D5FF40] hover:bg-[#c8f230] text-[#191917] text-[11.5px] font-semibold flex items-center whitespace-nowrap transition-colors"
         >
-          {{ isOwnProfile ? 'Kembali ke Studio' : 'Buka Studio Vokal' }}
+          <span class="sm:hidden">Studio</span>
+          <span class="hidden sm:inline">{{ isOwnProfile ? 'Kembali ke Studio' : 'Buka Studio Vokal' }}</span>
         </router-link>
       </div>
     </header>
