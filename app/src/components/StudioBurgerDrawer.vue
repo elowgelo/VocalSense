@@ -14,9 +14,7 @@
         <div class="flex flex-col gap-2.5 min-h-0 overflow-y-auto pr-0.5">
           <div class="flex items-center justify-between pb-2.5 border-b border-[#282824] shrink-0">
             <div class="flex items-center gap-2.5">
-              <div class="w-7 h-7 rounded-[6px] bg-[#1A2204] border border-[#3E520A] flex items-center justify-center font-bold text-[#D5FF40]">
-                VS
-              </div>
+              <img src="/favicon.svg" alt="VocalSense AI" class="w-7 h-7 object-contain shrink-0" />
               <div>
                 <div class="font-bold text-white text-xs">Menu Studio</div>
                 <div class="text-[10px] text-[#A1A1AA]">Navigasi dan Pintasan</div>

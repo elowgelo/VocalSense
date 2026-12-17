@@ -82,85 +82,87 @@
       <!-- ======================================================== -->
       <!-- 2. JAKOB DAW TRANSPORT BAR (FigCraft Exact 1:1)          -->
       <!-- ======================================================== -->
-      <div v-if="studioMode === 'daw'" class="min-h-[48px] py-1.5 xl:py-0 xl:h-[48px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex flex-wrap xl:flex-nowrap items-center justify-between shrink-0 gap-2 sm:gap-3 shadow-sm mt-2.5">
-        <!-- Transport Left Dock: Controls + LCD Counter (Poppins Tabular) -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
-          <!-- Rewind Button (32x32) -->
-          <button
-            type="button"
-            class="w-8 h-8 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer"
-            @click="rewindSession"
-            title="Kembali ke 00:00 [0 / Enter]"
-            aria-label="Kembali ke 00:00 (Shortcut: 0 atau Enter)"
-          >
-            <span class="material-symbols-rounded text-[18px]">fast_rewind</span>
-          </button>
+      <div v-if="studioMode === 'daw'" class="min-h-[48px] py-2 xl:py-0 xl:h-[48px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex flex-col xl:flex-row xl:items-center xl:justify-between shrink-0 gap-2 xl:gap-3 shadow-sm mt-2.5">
+        <!-- Transport Controls Row (on desktop sits inline on the left) -->
+        <div class="flex flex-wrap xl:flex-nowrap items-center justify-between xl:justify-start gap-2 min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Rewind Button (32x32) -->
+            <button
+              type="button"
+              class="w-8 h-8 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer"
+              @click="rewindSession"
+              title="Kembali ke 00:00 [0 / Enter]"
+              aria-label="Kembali ke 00:00 (Shortcut: 0 atau Enter)"
+            >
+              <span class="material-symbols-rounded text-[18px]">fast_rewind</span>
+            </button>
 
-          <!-- Play Button (32x32) -->
-          <button
-            type="button"
-            class="w-8 h-8 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer"
-            @click="togglePlay"
-            :title="isPlaying ? 'Jeda [Space]' : 'Putar [Space]'"
-            :aria-label="isPlaying ? 'Jeda (Shortcut: Space)' : 'Putar (Shortcut: Space)'"
-          >
-            <span v-if="!isPlaying" class="material-symbols-rounded text-[18px]">play_arrow</span>
-            <span v-else class="material-symbols-rounded text-[18px]">pause</span>
-          </button>
+            <!-- Play Button (32x32) -->
+            <button
+              type="button"
+              class="w-8 h-8 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer"
+              @click="togglePlay"
+              :title="isPlaying ? 'Jeda [Space]' : 'Putar [Space]'"
+              :aria-label="isPlaying ? 'Jeda (Shortcut: Space)' : 'Putar (Shortcut: Space)'"
+            >
+              <span v-if="!isPlaying" class="material-symbols-rounded text-[18px]">play_arrow</span>
+              <span v-else class="material-symbols-rounded text-[18px]">pause</span>
+            </button>
 
-          <!-- Record Button (78x32, Red Border, Red Dot, Zero Pill) -->
-          <button
-            type="button"
-            class="h-8 px-3 rounded-[6px] flex items-center gap-2 text-xs font-semibold cursor-pointer transition-[background-color,border-color,color,transform] active:scale-95 focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none"
-            :class="isRecording
-              ?'bg-[#EF4444] text-white border border-[#EF4444]'
-              : 'bg-[#191917] text-[#EF4444] border border-[#EF4444] hover:bg-[#240A0A]'"
-            @click="toggleRecord"
-            :title="isRecording ? 'Berhenti Rekam [R]' : 'Mulai Rekam [R]'"
-            :aria-label="isRecording ? 'Berhenti Rekam (Shortcut: R)' : 'Mulai Rekam (Shortcut: R)'"
-          >
-            <span
-              class="w-2 h-2 rounded-full"
-              :class="isRecording ?'bg-white rounded-[2px]':'bg-[#EF4444]'"
-            ></span>
-            <span>{{ isRecording ? 'Berhenti' : 'Rekam' }}</span>
-          </button>
+            <!-- Record Button (78x32, Red Border, Red Dot, Zero Pill) -->
+            <button
+              type="button"
+              class="h-8 px-3 rounded-[6px] flex items-center gap-2 text-xs font-semibold cursor-pointer transition-[background-color,border-color,color,transform] active:scale-95 focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none whitespace-nowrap"
+              :class="isRecording
+                ?'bg-[#EF4444] text-white border border-[#EF4444]'
+                : 'bg-[#191917] text-[#EF4444] border border-[#EF4444] hover:bg-[#240A0A]'"
+              @click="toggleRecord"
+              :title="isRecording ? 'Berhenti Rekam [R]' : 'Mulai Rekam [R]'"
+              :aria-label="isRecording ? 'Berhenti Rekam (Shortcut: R)' : 'Mulai Rekam (Shortcut: R)'"
+            >
+              <span
+                class="w-2 h-2 rounded-full"
+                :class="isRecording ?'bg-white rounded-[2px]':'bg-[#EF4444]'"
+              ></span>
+              <span>{{ isRecording ? 'Berhenti' : 'Rekam' }}</span>
+            </button>
 
-          <!-- Upload Audio Button (FR-009) -->
-          <input
-            ref="audioUploadInputRef"
-            type="file"
-            accept=".wav,.mp3,.m4a,.webm,.ogg,audio/*"
-            class="hidden"
-            @change="handleAudioFileUpload"
-          />
-          <button
-            type="button"
-            class="h-8 px-3 rounded-[6px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40] text-[#D4D4D8] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
-            @click="triggerAudioUpload"
-            :disabled="isRecording || isAnalyzing"
-            title="Unggah Berkas Audio (.wav, .mp3, .m4a, max 25MB)"
-          >
-            <span class="material-symbols-rounded text-[16px]">upload_file</span>
-            <span class="hidden sm:inline">Unggah Audio</span>
-          </button>
+            <!-- Upload Audio Button (FR-009) -->
+            <input
+              ref="audioUploadInputRef"
+              type="file"
+              accept=".wav,.mp3,.m4a,.webm,.ogg,audio/*"
+              class="hidden"
+              @change="handleAudioFileUpload"
+            />
+            <button
+              type="button"
+              class="h-8 px-2.5 sm:px-3 rounded-[6px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40] text-[#D4D4D8] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              @click="triggerAudioUpload"
+              :disabled="isRecording || isAnalyzing"
+              title="Unggah Berkas Audio (.wav, .mp3, .m4a, max 25MB)"
+            >
+              <span class="material-symbols-rounded text-[16px]">upload_file</span>
+              <span class="hidden sm:inline">Unggah Audio</span>
+            </button>
 
-          <!-- Loop Button (32x32) -->
-          <button
-            type="button"
-            class="w-8 h-8 rounded-[6px] border flex items-center justify-center transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none"
-            :class="isLoopActive
-              ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]'
-              : 'bg-[#0A0A09] border-[#282824] text-[#A1A1AA] hover:text-white'"
-            @click="isLoopActive = !isLoopActive"
-            title="Loop"
-          >
-            <span class="material-symbols-rounded text-[18px]">repeat</span>
-          </button>
+            <!-- Loop Button (32x32) -->
+            <button
+              type="button"
+              class="w-8 h-8 rounded-[6px] border flex items-center justify-center transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none"
+              :class="isLoopActive
+                ? 'bg-[#1A2204] border-[#3E520A] text-[#D5FF40]'
+                : 'bg-[#0A0A09] border-[#282824] text-[#A1A1AA] hover:text-white'"
+              @click="isLoopActive = !isLoopActive"
+              title="Loop"
+            >
+              <span class="material-symbols-rounded text-[18px]">repeat</span>
+            </button>
+          </div>
 
-          <!-- LCD Time Counter (Poppins Font, Tabular Nums) -->
+          <!-- LCD Time Counter (Desktop inline here; on mobile shown in Row 2 alongside Metronome) -->
           <div
-            class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-[6px] bg-[#0A0A09] border transition-colors whitespace-nowrap shrink-0"
+            class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-[#0A0A09] border transition-colors whitespace-nowrap shrink-0"
             :class="isNearFreeLimit ? 'border-[#F59E0B]' : 'border-[#282824]'"
           >
             <span class="text-xs font-bold font-mono text-[#D5FF40] tabular-nums">
@@ -179,38 +181,60 @@
           </div>
         </div>
 
-        <!-- Transport Right Settings: 3 SEPARATE INSET PILLS (FigCraft Exact 1:1) -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- 1. Music Props Display (172x32, bg #191917, border #282824) -->
-          <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium whitespace-nowrap">
-            <span class="text-white font-semibold"><span class="font-mono tabular-nums">{{ activeDrill?.tempo || 80 }}</span> BPM</span>
-            <span class="w-[1px] h-3 bg-[#282824]"></span>
-            <span class="text-white font-semibold">C Mayor</span>
-            <span class="w-[1px] h-3 bg-[#282824]"></span>
-            <span class="text-[#A1A1AA] font-mono tabular-nums">4/4</span>
+        <!-- Transport Row 2 (Mobile/Tablet: LCD Left + Metronome Right; Desktop: Right Settings Dock) -->
+        <div class="flex flex-wrap items-center justify-between xl:justify-end gap-2 shrink-0">
+          <!-- Mobile/Tablet LCD Time Counter -->
+          <div
+            class="flex xl:hidden items-center gap-2 px-2.5 py-1.5 rounded-[6px] bg-[#0A0A09] border transition-colors whitespace-nowrap shrink-0"
+            :class="isNearFreeLimit ? 'border-[#F59E0B]' : 'border-[#282824]'"
+          >
+            <span class="text-xs font-bold font-mono text-[#D5FF40] tabular-nums">
+              {{ formattedTime }}
+            </span>
+            <span class="text-[#3E3E3E]">|</span>
+            <span class="text-xs font-semibold text-[#E4E4E7] tabular-nums">
+              Bar <span class="font-mono">{{ currentBar.toString().padStart(2, '0') }}.{{ currentBeat.toString().padStart(2, '0') }}</span>
+            </span>
+            <span
+              v-if="isNearFreeLimit"
+              class="ml-1 px-1.5 py-0.5 rounded-[4px] bg-[#24180A] border border-[#F59E0B] text-[#F59E0B] text-[10px] font-bold"
+            >
+              Sisa {{ freeRemainingSecs }}s
+            </span>
           </div>
 
-          <!-- 2. Metronome Control (120x32, FigCraft text is ALWAYS #D5FF40 Lime) -->
-          <button
-            type="button"
-            class="h-8 px-3 rounded-[6px] bg-[#191917] border border-[#282824] flex items-center gap-2 text-xs font-semibold text-[#D5FF40] whitespace-nowrap shrink-0 cursor-pointer hover:border-[#3E520A] transition-colors"
-            @click="toggleMetronome"
-            title="Metronom"
-          >
-            <span>Metronom</span>
-            <div class="flex items-center gap-1">
-              <span
-                v-for="b in 4"
-                :key="b"
-                class="w-1.5 h-1.5 rounded-full transition-colors"
-                :class="isMetronomeActive && currentBeat === b ? 'bg-[#D5FF40] scale-125' : 'bg-[#3F3F3E]'"
-              ></span>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- 1. Music Props Display (172x32, bg #191917, border #282824) -->
+            <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium whitespace-nowrap">
+              <span class="text-white font-semibold"><span class="font-mono tabular-nums">{{ activeDrill?.tempo || 80 }}</span> BPM</span>
+              <span class="w-[1px] h-3 bg-[#282824]"></span>
+              <span class="text-white font-semibold">C Mayor</span>
+              <span class="w-[1px] h-3 bg-[#282824]"></span>
+              <span class="text-[#A1A1AA] font-mono tabular-nums">4/4</span>
             </div>
-          </button>
 
-          <!-- 3. Monitor Control (102x32, bg #191917, border #282824, Poppins) -->
-          <div class="hidden lg:flex items-center px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium text-[#A1A1AA]">
-            Monitor: 0.0 dB
+            <!-- 2. Metronome Control (120x32, FigCraft text is ALWAYS #D5FF40 Lime) -->
+            <button
+              type="button"
+              class="h-8 px-2.5 sm:px-3 rounded-[6px] bg-[#191917] border border-[#282824] flex items-center gap-2 text-xs font-semibold text-[#D5FF40] whitespace-nowrap shrink-0 cursor-pointer hover:border-[#3E520A] transition-colors"
+              @click="toggleMetronome"
+              title="Metronom"
+            >
+              <span>Metronom</span>
+              <div class="flex items-center gap-1">
+                <span
+                  v-for="b in 4"
+                  :key="b"
+                  class="w-1.5 h-1.5 rounded-full transition-colors"
+                  :class="isMetronomeActive && currentBeat === b ? 'bg-[#D5FF40] scale-125' : 'bg-[#3F3F3E]'"
+                ></span>
+              </div>
+            </button>
+
+            <!-- 3. Monitor Control (102x32, bg #191917, border #282824, Poppins) -->
+            <div class="hidden lg:flex items-center px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium text-[#A1A1AA] whitespace-nowrap">
+              Monitor: 0.0 dB
+            </div>
           </div>
         </div>
       </div>
@@ -274,9 +298,9 @@
       <!-- ======================================================== -->
       <!-- 3. GRID STUDIO: LEFT RUNWAY FLEXES, RIGHT PANEL COMPACT  -->
       <!-- ======================================================== -->
-      <div v-if="studioMode === 'daw'" class="flex-1 min-h-0 w-full mt-2.5 flex flex-col lg:flex-row gap-2.5 items-stretch overflow-hidden">
+      <div v-if="studioMode === 'daw'" class="flex-1 min-h-0 w-full mt-2.5 flex flex-col lg:flex-row gap-2.5 items-stretch overflow-visible lg:overflow-hidden">
         <!-- LEFT DAW VIEWPORT (Flex-1 Expands to Fill Workspace) -->
-        <div class="flex-1 min-h-0 w-full bg-[#141413] border border-[#282824] rounded-[8px] flex flex-col overflow-hidden shadow-sm h-full">
+        <div class="flex-1 min-h-0 w-full bg-[#141413] border border-[#282824] rounded-[8px] flex flex-col overflow-hidden shadow-sm lg:h-full">
           <!-- Track 01 Channel Strip (h-[38px] in FigCraft) -->
           <div class="min-h-[38px] py-1.5 sm:py-0 sm:h-[38px] bg-[#191917] border-b border-[#282824] px-2.5 sm:px-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shrink-0 text-xs">
             <div class="flex items-center gap-2 min-w-0">
@@ -347,19 +371,19 @@
           </div>
 
           <!-- Chromatic Piano Roll Runway (Fills Remaining Height Proportionally) -->
-          <div class="flex-1 min-h-0 flex relative overflow-hidden bg-[#0A0A09]">
+          <div class="flex-1 min-h-0 flex items-stretch relative overflow-hidden bg-[#0A0A09]">
             <!-- Piano Keys (Width: 64px) -->
-            <div class="w-16 bg-[#0E0E0D] border-r border-[#282824] flex flex-col shrink-0 text-[10px] font-semibold select-none z-20 h-full">
+            <div class="w-16 bg-[#0E0E0D] border-r border-[#282824] flex flex-col shrink-0 text-[10px] font-semibold select-none z-20 lg:h-full">
               <div
                 v-for="note in pianoKeys"
                 :key="note.id"
-                class="flex-1 min-h-[12px] flex items-center justify-between px-2.5 border-b border-[#282824]/40 transition-colors"
+                class="h-[18px] lg:h-auto lg:flex-1 lg:min-h-[12px] flex items-center justify-between px-2.5 border-b border-[#282824]/40 transition-colors shrink-0 lg:shrink"
                 :class="[
                   note.isBlack ? 'bg-[#0E0E0D] text-[#A1A1AA]' : 'bg-[#141413] text-[#D4D4D8]',
                   currentNote === note.name && currentFreq > 0 ? '!bg-[#1A2204] !text-[#D5FF40] font-bold shadow-[inset_2px_0_0_#D5FF40]' : ''
                 ]"
               >
-                <span class="text-[9.5px] font-semibold" :class="note.name.startsWith('C') ? 'text-white font-bold' : ''">{{ note.name }}</span>
+                <span class="text-[9.5px] leading-none font-semibold" :class="note.name.startsWith('C') ? 'text-white font-bold' : ''">{{ note.name }}</span>
               </div>
             </div>
 
@@ -367,17 +391,17 @@
             <div
               ref="pianoRollScrollRef"
               @scroll="syncRulerScroll"
-              class="flex-1 flex flex-col relative h-full overflow-x-auto overflow-y-hidden"
+              class="flex-1 flex flex-col relative lg:h-full overflow-x-auto overflow-y-hidden"
             >
               <div
-                class="h-full relative flex flex-col"
+                class="flex-1 lg:h-full relative flex flex-col"
                 :style="{ width: `${totalRunwayWidthPx}px`, minWidth: '100%' }"
               >
                 <!-- Grid Lines Flexing Proportionally -->
                 <div
                   v-for="note in pianoKeys"
                   :key="'grid-' + note.id"
-                  class="flex-1 min-h-[12px] border-b border-[#282824]/30 relative"
+                  class="h-[18px] lg:h-auto lg:flex-1 lg:min-h-[12px] border-b border-[#282824]/30 relative shrink-0 lg:shrink"
                 ></div>
 
                 <!-- Vertical Bar Measure Dividers -->
@@ -479,26 +503,28 @@
         <!-- ======================================================== -->
         <div class="w-full lg:w-[418px] bg-[#141413] border border-[#282824] rounded-[8px] p-[15px] shrink-0 flex flex-col gap-2.5 shadow-sm overflow-y-auto">
           <!-- 0. TABS ROW (388x33, bg #191917, rounded 6px) -->
-          <div class="h-[33px] bg-[#191917] border border-[#282824] rounded-[6px] p-1 flex items-center text-xs font-medium shrink-0">
+          <div class="min-h-[34px] bg-[#191917] border border-[#282824] rounded-[6px] p-1 flex items-center gap-1 text-[11px] sm:text-xs font-medium shrink-0">
             <button
               type="button"
-              class="flex-1 py-1 rounded-[4px] text-center cursor-pointer transition-colors"
+              class="flex-1 py-1 px-1.5 rounded-[4px] text-center whitespace-nowrap cursor-pointer transition-colors"
               :class="inspectorTab === 'pitch' ? 'bg-[#242422] text-[#D5FF40] font-semibold shadow-sm' : 'text-[#A1A1AA] hover:text-white'"
               @click="inspectorTab = 'pitch'"
             >
-              Intonasi dan Nada
+              <span class="sm:hidden">Intonasi</span>
+              <span class="hidden sm:inline">Intonasi dan Nada</span>
             </button>
             <button
               type="button"
-              class="flex-1 py-1 rounded-[4px] text-center cursor-pointer transition-colors"
+              class="flex-1 py-1 px-1.5 rounded-[4px] text-center whitespace-nowrap cursor-pointer transition-colors"
               :class="inspectorTab === 'fx' ? 'bg-[#242422] text-[#D5FF40] font-semibold shadow-sm' : 'text-[#A1A1AA] hover:text-white'"
               @click="inspectorTab = 'fx'"
             >
-              Efek dan Mikrofon
+              <span class="sm:hidden">Efek &amp; Mic</span>
+              <span class="hidden sm:inline">Efek dan Mikrofon</span>
             </button>
             <button
               type="button"
-              class="flex-1 py-1 rounded-[4px] text-center cursor-pointer transition-colors"
+              class="flex-1 py-1 px-1.5 rounded-[4px] text-center whitespace-nowrap cursor-pointer transition-colors"
               :class="inspectorTab === 'report' ? 'bg-[#242422] text-[#D5FF40] font-semibold shadow-sm' : 'text-[#A1A1AA] hover:text-white'"
               @click="inspectorTab = 'report'"
             >
@@ -625,48 +651,61 @@
                 <canvas ref="vibratoCanvasRef" class="w-full h-full block"></canvas>
               </div>
 
-              <div class="grid grid-cols-3 gap-1.5">
-                <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2 py-1.5 min-w-0">
-                  <div class="text-[11px] font-semibold text-[#A1A1AA]">Stabilitas Nada</div>
-                  <div class="text-xs font-bold font-mono tabular-nums mt-0.5 truncate" :class="stabilityScore !== null ? 'text-white' : 'text-[#A1A1AA]'">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2.5 sm:px-2 py-2 sm:py-1.5 min-w-0 flex sm:block items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold text-[#A1A1AA]">Stabilitas Nada</div>
+                    <div class="text-[10.5px] sm:text-[11px] text-[#71717A] sm:text-[#A1A1AA] tabular-nums sm:hidden">
+                      {{ jitterCents !== null ? `Jitter ±${jitterCents.toFixed(1)}c` : 'Deviasi Nada' }}
+                    </div>
+                  </div>
+                  <div class="text-xs font-bold font-mono tabular-nums sm:mt-0.5 shrink-0" :class="stabilityScore !== null ? 'text-white' : 'text-[#A1A1AA]'">
                     {{ stabilityScore !== null ? `${stabilityScore}%` : '--' }}
                   </div>
-                  <div class="text-[11px] text-[#A1A1AA] tabular-nums truncate">
+                  <div class="hidden sm:block text-[11px] text-[#A1A1AA] tabular-nums truncate">
                     {{ jitterCents !== null ? `Jitter ±${jitterCents.toFixed(1)}c` : 'Deviasi Nada' }}
                   </div>
                 </div>
 
-                <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2 py-1.5 min-w-0">
-                  <div class="text-[11px] font-semibold text-[#A1A1AA]">Laju Vibrato</div>
-                  <div class="text-xs font-bold tabular-nums mt-0.5 truncate" :class="vibratoRateHz !== null ? 'text-[#D5FF40] font-mono' : 'text-[#A1A1AA]'">
+                <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2.5 sm:px-2 py-2 sm:py-1.5 min-w-0 flex sm:block items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold text-[#A1A1AA]">Laju Vibrato</div>
+                    <div class="text-[10.5px] sm:text-[11px] text-[#71717A] sm:text-[#A1A1AA] sm:hidden">
+                      {{ vibratoRateHz !== null ? (vibratoRateHz >= 5.0 && vibratoRateHz <= 7.2 ? 'Ideal 5–7 Hz' : 'Modulasi Cepat') : 'Target 5.5–7 Hz' }}
+                    </div>
+                  </div>
+                  <div class="text-xs font-bold tabular-nums sm:mt-0.5 shrink-0" :class="vibratoRateHz !== null ? 'text-[#D5FF40] font-mono' : 'text-[#A1A1AA]'">
                     {{ vibratoRateHz !== null ? `${vibratoRateHz.toFixed(1)} Hz` : (activePitchSamples > 12 ? 'Lurus' : '-- Hz') }}
                   </div>
-                  <div class="text-[11px] text-[#A1A1AA] truncate">
+                  <div class="hidden sm:block text-[11px] text-[#A1A1AA] truncate">
                     {{ vibratoRateHz !== null ? (vibratoRateHz >= 5.0 && vibratoRateHz <= 7.2 ? 'Ideal 5–7 Hz' : 'Modulasi Cepat') : 'Target 5.5–7 Hz' }}
                   </div>
                 </div>
 
-                <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2 py-1.5 min-w-0">
-                  <div class="text-[11px] font-semibold text-[#A1A1AA]">Ayunan Nada</div>
-                  <div class="text-xs font-bold font-mono tabular-nums mt-0.5 truncate" :class="vibratoExtentCents !== null ? 'text-white' : 'text-[#A1A1AA]'">
+                <div class="bg-[#141413] border border-[#282824] rounded-[5px] px-2.5 sm:px-2 py-2 sm:py-1.5 min-w-0 flex sm:block items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-semibold text-[#A1A1AA]">Ayunan Nada</div>
+                    <div class="text-[10.5px] sm:text-[11px] text-[#71717A] sm:text-[#A1A1AA] sm:hidden">Lebar Ayunan</div>
+                  </div>
+                  <div class="text-xs font-bold font-mono tabular-nums sm:mt-0.5 shrink-0" :class="vibratoExtentCents !== null ? 'text-white' : 'text-[#A1A1AA]'">
                     {{ vibratoExtentCents !== null ? `±${Math.round(vibratoExtentCents)}c` : '--' }}
                   </div>
-                  <div class="text-[11px] text-[#A1A1AA] truncate">Lebar Ayunan</div>
+                  <div class="hidden sm:block text-[11px] text-[#A1A1AA] truncate">Lebar Ayunan</div>
                 </div>
               </div>
             </div>
 
             <!-- 3. SESSION SCORE CARD (bg #191917, border #282824) -->
             <div
-              class="h-[56px] bg-[#191917] border border-[#282824] rounded-[8px] p-3 flex flex-col justify-between shrink-0 shadow-sm transition-opacity duration-300"
+              class="min-h-[56px] bg-[#191917] border border-[#282824] rounded-[8px] px-3 py-2.5 flex flex-col justify-center shrink-0 shadow-sm transition-opacity duration-300"
               :class="isRecording && isPerformanceHudActive ? 'opacity-35 hover:opacity-100' : 'opacity-100'"
             >
-              <div class="flex items-center justify-between">
-                <div>
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
                   <div class="text-[11px] text-[#A1A1AA] font-medium">Akurasi Frasa Sesi</div>
                   <div class="text-xs font-bold text-[#E4E4E7] mt-0.5">Jangkauan: {{ activeRangeObj.label }}</div>
                 </div>
-                <div class="text-right">
+                <div class="text-right shrink-0">
                   <div class="text-xs font-bold text-[#D5FF40]">
                     {{ sessionScoreDisplay }}
                   </div>
@@ -677,7 +716,7 @@
 
             <!-- 4. VU CARD (388x56, bg #191917, border #282824) -->
             <div
-              class="h-[56px] bg-[#191917] border border-[#282824] rounded-[8px] p-3 flex flex-col justify-between shrink-0 shadow-sm transition-opacity duration-300"
+              class="min-h-[56px] bg-[#191917] border border-[#282824] rounded-[8px] px-3 py-2.5 flex flex-col justify-between gap-2 shrink-0 shadow-sm transition-opacity duration-300"
               :class="isRecording && isPerformanceHudActive ? 'opacity-35 hover:opacity-100' : 'opacity-100'"
             >
               <div class="flex items-center justify-between text-[11px] font-medium">
