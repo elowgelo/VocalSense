@@ -3,6 +3,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { api, getStoredUser, clearAuth, isAdminUser } from '../api/client';
 import { detectPitchWithMetrics, computeHarmonicPurity, freqToNote, playReferenceTone, midiToFreq, estimateVibrato } from '../utils/pitch';
 import StudioBurgerDrawer from '../components/StudioBurgerDrawer.vue';
+import UserAvatar from '../components/UserAvatar.vue';
 
 // -------------------------------------------------------------
 // Auth & Navigation Drawer State
@@ -386,8 +387,7 @@ onUnmounted(() => {
             class="w-7 h-7 rounded-full bg-[#282824] border border-[#3F3F3E] hover:border-[#D5FF40] flex items-center justify-center text-[10px] font-semibold text-[#D5FF40] transition-colors cursor-pointer shadow-sm overflow-hidden"
             :title="`Profil: ${currentUserName} (${currentUserTier})`"
           >
-            <img v-if="currentUserAvatar" :src="currentUserAvatar" :alt="currentUserName" class="w-full h-full object-cover rounded-full" />
-            <span v-else>{{ currentUserInitials }}</span>
+            <UserAvatar :src="currentUserAvatar" :alt="currentUserName || 'Vokalis'" :initials="currentUserInitials" img-class="w-full h-full object-cover rounded-full" />
           </router-link>
           <router-link
             v-else

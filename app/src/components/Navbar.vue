@@ -59,8 +59,7 @@
             class="w-9 h-9 rounded-full bg-[#191917] border border-white/[0.12] hover:border-white/[0.24] flex items-center justify-center text-xs font-medium text-[#D5FF40] transition-colors overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
             :title="`Profil: ${user.name || 'Pengguna'}`"
           >
-            <img v-if="user?.avatar_url" :src="user.avatar_url" :alt="user.name" class="w-full h-full object-cover" />
-            <span v-else>{{ userInitials }}</span>
+            <UserAvatar :src="user?.avatar_url" :alt="user?.name || 'Pengguna'" :initials="userInitials" />
           </router-link>
 
           <button
@@ -175,6 +174,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { api, getStoredUser } from '../api/client';
+import UserAvatar from './UserAvatar.vue';
 
 const route = useRoute();
 const router = useRouter();

@@ -74,6 +74,10 @@ def ensure_db_schema():
                 conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN favorite_genre VARCHAR(50) NULL")
             if "avatar_url" not in cols:
                 conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN avatar_url VARCHAR(255) NULL")
+            if "avatar_data" not in cols:
+                conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN avatar_data TEXT NULL")
+            if "avatar_mime" not in cols:
+                conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN avatar_mime VARCHAR(50) NULL")
             if "username" not in cols:
                 conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN username VARCHAR(60) NULL")
             conn.exec_driver_sql("CREATE UNIQUE INDEX IF NOT EXISTS ix_vocal_profiles_username ON vocal_profiles(username)")
@@ -138,6 +142,14 @@ def ensure_db_schema():
             )
 
             conn.commit()
+    else:
+        # PostgreSQL additive schema migrations (idempotent)
+        try:
+            with engine.begin() as conn:
+                conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN IF NOT EXISTS avatar_data TEXT NULL")
+                conn.exec_driver_sql("ALTER TABLE vocal_profiles ADD COLUMN IF NOT EXISTS avatar_mime VARCHAR(50) NULL")
+        except Exception as exc:
+            print(f"[VocalSense DB] Non-fatal PostgreSQL migration note: {exc}")
 
     # Seed initial data
     db = SessionLocal()

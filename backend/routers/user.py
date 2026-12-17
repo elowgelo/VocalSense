@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Optional, List, Dict, Any
 
-from fastapi import APIRouter, Depends, HTTPException, status, UploadFile, File
+from fastapi import APIRouter, Depends, HTTPException, Response, status, UploadFile, File
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
@@ -352,6 +352,8 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
         afpath = os.path.join(AVATARS_DIR, afname)
         if os.path.isfile(afpath):
             cloud_storage_bytes += os.path.getsize(afpath)
+        elif profile.avatar_data:
+            cloud_storage_bytes += (len(profile.avatar_data) * 3) // 4
 
     quota_bytes = TIER_STORAGE_QUOTA.get((user.tier or "free").lower(), TIER_STORAGE_QUOTA["free"])
 
@@ -368,6 +370,8 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
             .count()
         )
 
+    valid_avatar_url = profile.resolved_avatar_url()
+
     return {
         "user": {
             "id": user.id,
@@ -377,7 +381,7 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
             "tier": user.tier,
             "tier_expires_at": user.tier_expires_at.isoformat() if user.tier_expires_at else None,
             "created_at": user.created_at.isoformat() if user.created_at else None,
-            "avatar_url": profile.avatar_url,
+            "avatar_url": valid_avatar_url,
         },
         "profile": {
             "username": profile.username,
@@ -390,7 +394,7 @@ def build_full_profile_payload(user: User, db: Session, is_owner: bool = True) -
             "voice_type": profile.voice_type or "Tenore Lirico",
             "stability_score": avg_stability,
             "favorite_genre": profile.favorite_genre or "Pop & Klasik",
-            "avatar_url": profile.avatar_url,
+            "avatar_url": valid_avatar_url,
             "tuning_standard_hz": tuning_hz,
             "input_device_label": profile.input_device_label or "",
             "output_device_label": profile.output_device_label or "",
@@ -564,12 +568,16 @@ async def upload_avatar(
         )
 
     ext = None
+    media_type = "image/png"
     if content.startswith(b"\x89PNG\r\n\x1a\n"):
         ext = "png"
+        media_type = "image/png"
     elif content.startswith(b"\xff\xd8\xff"):
         ext = "jpg"
+        media_type = "image/jpeg"
     elif len(content) >= 12 and content[:4] == b"RIFF" and content[8:12] == b"WEBP":
         ext = "webp"
+        media_type = "image/webp"
 
     if not ext:
         raise HTTPException(
@@ -588,10 +596,15 @@ async def upload_avatar(
                 pass
 
     filename = f"avatar_{user.id}_{uuid.uuid4().hex[:8]}.{ext}"
-    with open(os.path.join(AVATARS_DIR, filename), "wb") as f_out:
-        f_out.write(content)
+    try:
+        with open(os.path.join(AVATARS_DIR, filename), "wb") as f_out:
+            f_out.write(content)
+    except OSError:
+        pass
 
     profile.avatar_url = f"/api/v1/user/avatars/{filename}"
+    profile.avatar_data = base64.b64encode(content).decode("ascii")
+    profile.avatar_mime = media_type
     profile.updated_at = datetime.now(timezone.utc)
     db.commit()
 
@@ -609,23 +622,54 @@ def delete_avatar(user: User = Depends(get_current_user), db: Session = Depends(
             except OSError:
                 pass
     profile.avatar_url = None
+    profile.avatar_data = None
+    profile.avatar_mime = None
     profile.updated_at = datetime.now(timezone.utc)
     db.commit()
     return {"avatar_url": None}
 
 
 @router.get("/avatars/{filename}")
-def serve_avatar(filename: str):
+def serve_avatar(filename: str, db: Session = Depends(get_db)):
     safe_name = os.path.basename(filename)
     file_path = os.path.join(AVATARS_DIR, safe_name)
-    if not os.path.isfile(file_path):
-        raise HTTPException(status_code=404, detail="Avatar tidak ditemukan.")
     media_type = "image/png"
     if safe_name.endswith(".jpg") or safe_name.endswith(".jpeg"):
         media_type = "image/jpeg"
     elif safe_name.endswith(".webp"):
         media_type = "image/webp"
-    return FileResponse(file_path, media_type=media_type)
+
+    cache_headers = {"Cache-Control": "public, max-age=86400"}
+
+    if os.path.isfile(file_path):
+        return FileResponse(file_path, media_type=media_type, headers=cache_headers)
+
+    # Fallback to persistent DB storage when ephemeral container disk (e.g. Render) is reset
+    expected_url = f"/api/v1/user/avatars/{safe_name}"
+    profile = (
+        db.query(VocalProfile)
+        .filter(VocalProfile.avatar_url == expected_url, VocalProfile.avatar_data.isnot(None))
+        .first()
+    )
+    if profile and profile.avatar_data:
+        try:
+            raw_bytes = base64.b64decode(profile.avatar_data)
+            # Re-hydrate local disk cache (best effort)
+            try:
+                os.makedirs(AVATARS_DIR, exist_ok=True)
+                with open(file_path, "wb") as f_out:
+                    f_out.write(raw_bytes)
+            except OSError:
+                pass
+            return Response(
+                content=raw_bytes,
+                media_type=profile.avatar_mime or media_type,
+                headers=cache_headers,
+            )
+        except Exception:
+            pass
+
+    raise HTTPException(status_code=404, detail="Avatar tidak ditemukan.")
 
 
 @router.post("/change-password")

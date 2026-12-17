@@ -74,9 +74,8 @@
           to="/profile"
           class="h-16 rounded-[10px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40]/60 px-3.5 flex items-center gap-3 transition-colors"
         >
-          <div class="w-10 h-10 rounded-full bg-[#131313] border border-[#D5FF40] overflow-hidden flex items-center justify-center shrink-0">
-            <img v-if="form.avatar_url" :src="form.avatar_url" :alt="form.name" class="w-full h-full object-cover" />
-            <span v-else class="text-xs font-bold text-white">{{ initials }}</span>
+          <div class="w-10 h-10 rounded-full bg-[#131313] border border-[#D5FF40] overflow-hidden flex items-center justify-center shrink-0 text-xs font-bold text-white">
+            <UserAvatar :src="form.avatar_url" :alt="form.name || 'Vokalis'" :initials="initials" />
           </div>
           <div class="min-w-0">
             <div class="text-xs font-semibold text-white truncate">{{ form.name || 'Vokalis' }}</div>
@@ -145,9 +144,8 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-4">
-            <div class="w-14 h-14 rounded-full bg-[#131313] border-2 border-[#D5FF40] overflow-hidden flex items-center justify-center shrink-0">
-              <img v-if="form.avatar_url" :src="form.avatar_url" :alt="form.name" class="w-full h-full object-cover" />
-              <span v-else class="text-base font-bold text-white">{{ initials }}</span>
+            <div class="w-14 h-14 rounded-full bg-[#131313] border-2 border-[#D5FF40] overflow-hidden flex items-center justify-center shrink-0 text-base font-bold text-white">
+              <UserAvatar :src="form.avatar_url" :alt="form.name || 'Vokalis'" :initials="initials" />
             </div>
             <div class="flex flex-col gap-1.5">
               <span class="text-[11px] text-[#A1A1AA]">Foto Profil (PNG, JPG, WebP maks 5 MB)</span>
@@ -537,6 +535,7 @@ import { ref, reactive, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { api, getStoredUser, setStoredUser } from '../api/client';
 import StudioBurgerDrawer from '../components/StudioBurgerDrawer.vue';
+import UserAvatar from '../components/UserAvatar.vue';
 
 const router = useRouter();
 const isNavOpen = ref(false);
@@ -734,15 +733,54 @@ async function togglePrivacySwitch(key) {
   await saveAllSettings();
 }
 
+async function compressAvatarFile(file, maxSize = 512) {
+  try {
+    if (!file.type?.startsWith('image/')) return file;
+    const imgUrl = URL.createObjectURL(file);
+    try {
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = imgUrl;
+      });
+      const maxDim = Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height);
+      if (maxDim <= maxSize && file.size <= 180 * 1024) {
+        return file;
+      }
+      const scale = maxDim > maxSize ? maxSize / maxDim : 1;
+      const targetW = Math.max(1, Math.round((img.naturalWidth || img.width) * scale));
+      const targetH = Math.max(1, Math.round((img.naturalHeight || img.height) * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = targetW;
+      canvas.height = targetH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return file;
+      ctx.drawImage(img, 0, 0, targetW, targetH);
+      const outType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, outType, 0.86));
+      if (!blob || blob.size >= file.size) return file;
+      const ext = outType === 'image/webp' ? 'webp' : 'jpg';
+      return new File([blob], `avatar.${ext}`, { type: outType });
+    } finally {
+      URL.revokeObjectURL(imgUrl);
+    }
+  } catch {
+    return file;
+  }
+}
+
 async function handleAvatarUpload(e) {
   const file = e.target.files?.[0];
   if (!file) return;
   avatarBusy.value = true;
   try {
-    const res = await api.uploadAvatar(file);
+    const preparedFile = await compressAvatarFile(file);
+    const res = await api.uploadAvatar(preparedFile);
     form.avatar_url = res.avatar_url;
     const u = getStoredUser() || {};
     setStoredUser({ ...u, avatar_url: res.avatar_url });
+    window.dispatchEvent(new Event('auth-change'));
     showToast('Foto profil berhasil diperbarui.');
   } catch (err) {
     showToast(err.message || 'Gagal mengunggah foto.', true);
@@ -759,6 +797,7 @@ async function handleAvatarDelete() {
     form.avatar_url = null;
     const u = getStoredUser() || {};
     setStoredUser({ ...u, avatar_url: null });
+    window.dispatchEvent(new Event('auth-change'));
     showToast('Foto profil dihapus.');
   } catch (err) {
     showToast(err.message || 'Gagal menghapus foto.', true);

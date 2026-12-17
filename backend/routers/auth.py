@@ -472,6 +472,6 @@ def get_me(user: User = Depends(get_current_user)):
             "tier": user.tier,
             "is_suspended": user.is_suspended,
             "created_at": user.created_at.isoformat(),
-            "avatar_url": user.profile.avatar_url if user.profile else None,
+            "avatar_url": user.profile.resolved_avatar_url() if user.profile else None,
         }
     }

@@ -37,6 +37,7 @@ onMounted(async () => {
     if (u?.id) {
       const stored = getStoredUser() || {};
       setStoredUser({ ...stored, ...u });
+      window.dispatchEvent(new Event('auth-change'));
     }
   } catch {}
 });

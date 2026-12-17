@@ -115,8 +115,7 @@
           <div v-if="user" class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-7 h-7 rounded-full bg-[#282824] border border-[#3F3F3E] flex items-center justify-center text-[10px] font-bold text-[#D5FF40] shrink-0 overflow-hidden">
-                <img v-if="user?.avatar_url" :src="user.avatar_url" :alt="user.name" class="w-full h-full object-cover rounded-full" />
-                <span v-else>{{ initials }}</span>
+                <UserAvatar :src="user?.avatar_url" :alt="user?.name || 'Vokalis'" :initials="initials" img-class="w-full h-full object-cover rounded-full" />
               </div>
               <div class="min-w-0">
                 <div class="text-xs font-bold text-white truncate">{{ user.name || 'Vokalis VocalSense' }}</div>
@@ -157,6 +156,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { api, clearAuth, getStoredUser, isAdminUser } from '../api/client';
+import UserAvatar from './UserAvatar.vue';
 
 const props = defineProps({
   open: { type: Boolean, default: false },

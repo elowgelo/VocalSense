@@ -1,3 +1,4 @@
+import os
 from datetime import datetime, timezone
 from sqlalchemy import (
     Column, Integer, String, Float, Text, Boolean, DateTime, ForeignKey, Index
@@ -29,7 +30,7 @@ class User(Base):
 
     @property
     def avatar_url(self):
-        return self.profile.avatar_url if self.profile else None
+        return self.profile.resolved_avatar_url() if self.profile else None
 
 
 class VocalProfile(Base):
@@ -47,6 +48,8 @@ class VocalProfile(Base):
     stability_score = Column(Float, default=0.0)
     favorite_genre = Column(String(50), nullable=True)
     avatar_url = Column(String(255), nullable=True)
+    avatar_data = Column(Text, nullable=True)       # Persistent base64 image bytes (survives ephemeral container restarts)
+    avatar_mime = Column(String(50), nullable=True) # e.g. image/png, image/jpeg, image/webp
     tuning_standard_hz = Column(Integer, default=440, nullable=False)
     input_device_label = Column(String(150), nullable=True)
     output_device_label = Column(String(150), nullable=True)
@@ -63,6 +66,21 @@ class VocalProfile(Base):
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
 
     user = relationship("User", back_populates="profile")
+
+    def resolved_avatar_url(self):
+        """Return avatar_url only if external, backed by persistent DB bytes, or present on local disk."""
+        url = self.avatar_url
+        if not url:
+            return None
+        if "/api/v1/user/avatars/" in url:
+            if self.avatar_data:
+                return url
+            fname = os.path.basename(url)
+            avatars_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "uploads", "avatars"))
+            if os.path.isfile(os.path.join(avatars_dir, fname)):
+                return url
+            return None
+        return url
 
 
 class Report(Base):

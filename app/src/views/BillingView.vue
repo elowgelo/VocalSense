@@ -58,8 +58,7 @@
           class="w-8 h-8 rounded-full bg-[#282824] border border-[#3F3F3E] hover:border-[#D5FF40] flex items-center justify-center text-[11px] font-bold text-white transition-colors overflow-hidden shadow-sm"
           :title="`Profil: ${userName}`"
         >
-          <img v-if="userAvatar" :src="userAvatar" :alt="userName" class="w-full h-full object-cover rounded-full" />
-          <span v-else>{{ initials }}</span>
+          <UserAvatar :src="userAvatar" :alt="userName || 'Vokalis'" :initials="initials" img-class="w-full h-full object-cover rounded-full" />
         </router-link>
       </div>
     </header>
@@ -299,6 +298,7 @@ import { useRoute } from 'vue-router';
 import { api, getStoredUser } from '../api/client';
 import BillingSuiteModals from '../components/BillingSuiteModals.vue';
 import StudioBurgerDrawer from '../components/StudioBurgerDrawer.vue';
+import UserAvatar from '../components/UserAvatar.vue';
 
 const route = useRoute();
 

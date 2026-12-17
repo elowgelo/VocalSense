@@ -61,8 +61,7 @@
 
         <router-link to="/profile" class="hidden lg:flex items-center gap-2 h-8 px-2.5 rounded-[7px] bg-[#0D0D0C] border border-[#282824] hover:border-[#D5FF40] cursor-pointer transition-colors" title="Profil Administrator">
           <span class="w-5 h-5 rounded-full bg-[#282824] border border-[#3F3F3E] text-[9.5px] font-bold text-[#D5FF40] flex items-center justify-center overflow-hidden shrink-0">
-            <img v-if="adminAvatar" :src="adminAvatar" :alt="adminName" class="w-full h-full object-cover rounded-full" />
-            <span v-else>{{ adminInitials }}</span>
+            <UserAvatar :src="adminAvatar" :alt="adminName || 'Admin'" :initials="adminInitials" img-class="w-full h-full object-cover rounded-full" />
           </span>
           <span class="text-[11px] font-medium text-[#C4C7BA]">{{ adminName }}</span>
         </router-link>
@@ -889,6 +888,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { api, getStoredUser } from '../api/client';
 import AdminSuiteModals from '../components/AdminSuiteModals.vue';
 import StudioBurgerDrawer from '../components/StudioBurgerDrawer.vue';
+import UserAvatar from '../components/UserAvatar.vue';
 
 const route = useRoute();
 const router = useRouter();

@@ -69,14 +69,8 @@
       <section class="shrink-0 rounded-[16px] bg-[#191917] border border-[#282824] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_14px_rgba(0,0,0,0.44)]">
         <div class="flex items-center gap-5 min-w-0">
           <!-- Avatar_Box (60x60) -->
-          <div class="w-[60px] h-[60px] rounded-full bg-[#131313] border-2 border-[#D5FF40] shrink-0 overflow-hidden flex items-center justify-center">
-            <img
-              v-if="profile.avatar_url"
-              :src="profile.avatar_url"
-              :alt="user.name"
-              class="w-full h-full object-cover"
-            />
-            <span v-else class="text-lg font-bold text-white tracking-tight">{{ initials }}</span>
+          <div class="w-[60px] h-[60px] rounded-full bg-[#131313] border-2 border-[#D5FF40] shrink-0 overflow-hidden flex items-center justify-center text-lg font-bold text-white tracking-tight">
+            <UserAvatar :src="profile.avatar_url" :alt="user.name || 'Vokalis'" :initials="initials" />
           </div>
 
           <div class="flex flex-col gap-1 min-w-0">
@@ -388,6 +382,7 @@ import { useRoute } from 'vue-router';
 import { api, getAuthenticatedAudioUrl } from '../api/client';
 import { getAudioTake } from '../lib/audioStorage';
 import StudioBurgerDrawer from '../components/StudioBurgerDrawer.vue';
+import UserAvatar from '../components/UserAvatar.vue';
 
 const route = useRoute();
 
