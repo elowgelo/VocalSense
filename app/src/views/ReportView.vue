@@ -125,38 +125,38 @@
     <!-- ======================================================== -->
     <!-- 1. REPORT TOP BAR (FigCraft Exact 1:1, Studio Consistent)-->
     <!-- ======================================================== -->
-    <header class="print:hidden h-[42px] bg-[#141413] border border-[#282824] rounded-[8px] px-3.5 flex items-center justify-between shrink-0 shadow-sm z-30">
+    <header class="print:hidden h-[42px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex items-center justify-between gap-2 shrink-0 shadow-sm z-30">
       <!-- Top Left Nav -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <!-- Btn_Burger_Nav (w-7 h-7 matching Studio) -->
         <button
           type="button"
-          class="w-7 h-7 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer"
+          class="w-7 h-7 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer shrink-0"
           @click="isNavOpen = !isNavOpen"
           title="Menu Navigasi"
         >
           <span class="material-symbols-rounded text-[18px]">menu</span>
         </button>
 
-        <div class="w-[1px] h-3.5 bg-[#282824]"></div>
+        <div class="w-[1px] h-3.5 bg-[#282824] shrink-0"></div>
 
-        <div class="flex items-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
-          <span class="font-bold text-xs text-white">VocalSense Studio</span>
-          <span class="text-[#52525B] text-xs">/</span>
-          <span class="text-[11px] text-[#A1A1AA] font-medium">Rapor Diagnostik Bio-Akustik (Sesi #{{ sessionId || '01' }})</span>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
+          <span class="font-bold text-xs text-white whitespace-nowrap shrink-0">VocalSense Studio</span>
+          <span class="hidden md:inline text-[#52525B] text-xs shrink-0">/</span>
+          <span class="hidden md:inline text-[11px] text-[#A1A1AA] font-medium truncate">Rapor Diagnostik Bio-Akustik (Sesi #{{ sessionId || '01' }})</span>
         </div>
       </div>
 
       <!-- Top Right Actions Dock (Matching Studio: Status + Divider + Avatar/Login, NO Studio Rekam button) -->
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Status Indicator -->
-        <div class="flex items-center gap-1.5 text-xs text-[#10B981] font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+        <div class="flex items-center gap-1.5 text-xs text-[#10B981] font-semibold whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] shrink-0"></span>
           <span>Evaluasi Selesai</span>
         </div>
 
-        <div class="w-[1px] h-3.5 bg-[#282824]"></div>
+        <div class="w-[1px] h-3.5 bg-[#282824] shrink-0"></div>
 
         <!-- Logged in: Profile Avatar; Not Logged In: "Masuk" Button -->
         <router-link
@@ -856,10 +856,10 @@
     <!-- ======================================================== -->
     <!-- 3. BOTTOM STATUS BAR (1392x26px, FigCraft Exact 1:1)     -->
     <!-- ======================================================== -->
-    <footer class="print:hidden h-[26px] flex items-center justify-between px-2 text-xs text-[#A1A1AA] shrink-0 mt-1">
-      <div class="flex items-center gap-2">
+    <footer class="print:hidden min-h-[26px] flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-4 gap-y-1 px-2 text-xs text-[#A1A1AA] shrink-0 mt-1">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
         <span
-          class="w-1.5 h-1.5 rounded-full"
+          class="w-1.5 h-1.5 rounded-full shrink-0"
           :class="!hasSessionData && !isErrorState ? 'bg-[#F59E0B]' : (isErrorState ? 'bg-[#EE4444]' : 'bg-[#10B981]')"
         ></span>
         <span>{{ isCloudVerified ? 'Rapor Terverifikasi dan Tersimpan di Database' : 'Pratinjau Rapor Sesi Lokal' }}</span>
@@ -867,7 +867,7 @@
         <span v-else class="text-[#52525B] hidden sm:inline">/ Status: {{ isErrorState ? 'Evaluasi Gagal (< 5.0s)' : 'Belum Ada Data Rekaman' }}</span>
         <span class="text-[#52525B] hidden sm:inline">/ DSP McLeod YIN v2.4</span>
       </div>
-      <div class="hidden md:block text-[10px] text-[#52525B]">
+      <div class="hidden lg:block text-[10px] text-[#52525B] whitespace-nowrap shrink-0">
         Mesin Analisis: DSP YIN v2.4, WebAudio FFT 60 FPS, Standar Konservatori Musik
       </div>
     </footer>

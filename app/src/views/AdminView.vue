@@ -346,9 +346,9 @@
           <div class="mt-auto">
             <div class="px-5 py-4 border-t border-[#1E1E1B] bg-[#0E0E0D] grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="rounded-[10px] bg-[#141413] border border-[#242420] p-3.5 space-y-1.5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-semibold text-white">Tier Free (Standar)</span>
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] text-[#A1A1AA]">
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#191917] border border-[#282824] text-[10px] text-[#A1A1AA] whitespace-nowrap shrink-0">
                     <span class="font-mono tabular-nums">{{ executiveSummary?.counts?.free ?? 0 }}</span> akun
                   </span>
                 </div>
@@ -358,9 +358,9 @@
               </div>
 
               <div class="rounded-[10px] bg-[#141413] border border-[#1D4E89]/50 p-3.5 space-y-1.5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-semibold text-[#38BDF8]">Tier Pro Vokal</span>
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#0F2438] border border-[#1D4E89] text-[10px] text-[#38BDF8]">
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#0F2438] border border-[#1D4E89] text-[10px] text-[#38BDF8] whitespace-nowrap shrink-0">
                     <span class="font-mono tabular-nums">{{ executiveSummary?.counts?.pro ?? 0 }}</span> akun
                   </span>
                 </div>
@@ -370,9 +370,9 @@
               </div>
 
               <div class="rounded-[10px] bg-[#141413] border border-[#3E520A]/70 p-3.5 space-y-1.5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-[11px] font-semibold text-[#D5FF40]">Tier Premium Konservatori</span>
-                  <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] border border-[#3E520A] text-[10px] text-[#D5FF40]">
+                  <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] border border-[#3E520A] text-[10px] text-[#D5FF40] whitespace-nowrap shrink-0">
                     <span class="font-mono tabular-nums">{{ executiveSummary?.counts?.premium ?? 0 }}</span> akun
                   </span>
                 </div>

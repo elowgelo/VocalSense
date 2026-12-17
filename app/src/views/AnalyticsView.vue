@@ -567,9 +567,9 @@ onUnmounted(() => {
       <!-- ======================================================== -->
       <!-- 1. Nav_Bar: FigCraft Exact (1376x48, fill #191917, stroke #282824) -->
       <!-- ======================================================== -->
-      <header class="w-full h-[48px] bg-[#191917] border border-[#282824] rounded-[8px] px-4 flex items-center justify-between shrink-0 shadow-sm z-30">
+      <header class="w-full h-[48px] bg-[#191917] border border-[#282824] rounded-[8px] px-2.5 sm:px-4 flex items-center justify-between gap-2 shrink-0 shadow-sm z-30">
         <!-- Left: btn_menu + brand -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <!-- btn_menu (32x32, fill #131313, stroke #282824) -->
           <button
             type="button"
@@ -580,18 +580,18 @@ onUnmounted(() => {
             <span class="material-symbols-rounded text-[18px]">menu</span>
           </button>
 
-          <div class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
-            <span class="font-semibold text-sm text-white">VocalSense AI</span>
-            <span class="text-[#52525B] text-xs">/</span>
-            <span class="text-[13px] font-normal text-[#C0C2B8] hidden sm:inline">Analitik Vokal dan Riwayat Progres</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
+            <span class="font-semibold text-xs sm:text-sm text-white whitespace-nowrap shrink-0">VocalSense AI</span>
+            <span class="hidden sm:inline text-[#52525B] text-xs shrink-0">/</span>
+            <span class="text-[13px] font-normal text-[#C0C2B8] hidden sm:inline truncate">Analitik Vokal dan Riwayat Progres</span>
           </div>
         </div>
 
         <!-- Right: tag + btn_studio + avatar -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
           <!-- tag: Telemetri Cloud Aktif (147x26, fill #1F2818, stroke #2E3D1E, text #D5FF40) -->
-          <div class="h-[26px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 hidden md:flex">
+          <div class="h-[26px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] items-center gap-1.5 hidden lg:flex whitespace-nowrap">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
             <span class="text-[10.5px] font-medium text-[#D5FF40]">Telemetri Cloud Aktif</span>
           </div>
@@ -601,17 +601,20 @@ onUnmounted(() => {
             type="button"
             data-testid="analytics-open-catalog-btn"
             @click="showCatalogModal = true"
-            class="h-[34px] px-3 rounded-[6px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40] hover:text-[#D5FF40] text-[#E4E4E7] text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Katalog Latihan Solfeggio"
+            class="h-[34px] px-2.5 sm:px-3 rounded-[6px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40] hover:text-[#D5FF40] text-[#E4E4E7] text-[11px] font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer"
           >
-            <span>Katalog Latihan</span>
+            <span class="material-symbols-rounded text-[16px] sm:hidden">library_music</span>
+            <span class="hidden sm:inline">Katalog Latihan</span>
           </button>
 
           <!-- btn_studio: Mulai Sesi Baru (137x34, fill #D5FF40, text #191917) -->
           <router-link
             to="/studio"
-            class="h-[34px] px-3.5 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11px] font-bold flex items-center gap-2 transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95"
+            class="h-[34px] px-2.5 sm:px-3.5 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11px] font-bold flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95"
           >
-            <span>Mulai Sesi Baru</span>
+            <span class="sm:hidden">Studio</span>
+            <span class="hidden sm:inline">Mulai Sesi Baru</span>
             <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
           </router-link>
 

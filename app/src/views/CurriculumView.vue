@@ -361,11 +361,11 @@ onMounted(() => {
 
 <template>
   <!-- Full Screen Studio DAW Flex Layout (Boxless, Fluid, 100% Viewport) -->
-  <div class="h-screen max-h-screen bg-[#0E0E0D] text-white font-['Poppins',sans-serif] flex flex-col p-4 sm:p-6 select-none overflow-hidden relative selection:bg-[#D5FF40] selection:text-[#0E0E0D]">
+  <div class="min-h-screen lg:h-screen lg:max-h-screen bg-[#0E0E0D] text-white font-['Poppins',sans-serif] flex flex-col p-3.5 sm:p-6 select-none overflow-y-auto lg:overflow-hidden relative selection:bg-[#D5FF40] selection:text-[#0E0E0D]">
     
     <!-- 1. Screen Header (Clean & Boxless Studio Bar) -->
-    <header class="w-full h-[52px] border-b border-white/[0.08] flex items-center justify-between shrink-0 mb-3 pb-2 z-10">
-      <div class="flex items-center gap-3">
+    <header class="w-full min-h-[52px] border-b border-white/[0.08] flex items-center justify-between gap-2 sm:gap-3 shrink-0 mb-3 pb-2 z-10">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <!-- Drawer Button -->
         <button
           type="button"
@@ -376,18 +376,18 @@ onMounted(() => {
           <span class="material-symbols-rounded text-[18px]">menu</span>
         </button>
 
-        <div class="flex flex-col justify-center">
-          <span class="text-[11px] font-semibold text-[#D5FF40]">
+        <div class="flex flex-col justify-center min-w-0">
+          <span class="text-[11px] font-semibold text-[#D5FF40] truncate">
             Kurikulum Vokal Personal ({{ activePlan ? `Siklus ${activePlan.duration_days} Hari` : 'Belum Dibuat' }})
           </span>
-          <h1 class="text-[16px] font-semibold text-white tracking-tight leading-tight">
+          <h1 class="text-sm sm:text-[16px] font-semibold text-white tracking-tight leading-tight truncate">
             Rencana Latihan Harian & Panduan Maestro AI
           </h1>
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
-        <div class="h-[28px] px-3 rounded-full bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 hidden md:flex">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="h-[28px] px-3 rounded-full bg-[#1F2818] border border-[#2E3D1E] items-center gap-1.5 hidden lg:flex whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
           <span class="text-[10.5px] font-semibold text-[#D5FF40]">
             {{ totalUserSessions > 0 ? `Kebugaran Vokal ${vocalFitness}% (Terverifikasi DSP)` : 'Kebugaran Vokal --% (Belum Ada Rekaman)' }}
@@ -396,9 +396,10 @@ onMounted(() => {
 
         <router-link
           to="/studio"
-          class="h-[34px] px-4 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11px] font-bold flex items-center justify-center transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95"
+          class="h-[34px] px-3 sm:px-4 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11px] font-bold flex items-center justify-center whitespace-nowrap shrink-0 transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95"
         >
-          <span>Mulai Sesi Studio</span>
+          <span class="sm:hidden">Studio</span>
+          <span class="hidden sm:inline">Mulai Sesi Studio</span>
         </router-link>
       </div>
     </header>
