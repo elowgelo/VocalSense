@@ -1262,21 +1262,21 @@ onUnmounted(() => {
             <div class="w-full flex-[1.55] min-h-[370px] bg-[#191917] border border-[#282824] rounded-[16px] p-4 xl:p-5 flex flex-col justify-between gap-3 shadow-sm">
 
               <!-- p24_head -->
-              <div class="h-[24px] flex items-center justify-between shrink-0">
+              <div class="min-h-[24px] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <span class="text-[14px] xl:text-[15px] font-semibold text-white">
                   Parameter Akustik Bio-Vokal Terkini
                 </span>
-                <div class="h-[24px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 shrink-0">
+                <div class="h-[24px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 whitespace-nowrap shrink-0">
                   <span class="material-symbols-rounded text-[#D5FF40] text-[13px]">bolt</span>
                   <span class="text-[10.5px] font-semibold text-[#D5FF40]">Radar 5 Pilar Vokal</span>
                 </div>
               </div>
 
-              <!-- p24_body: Locked Proportions (Radar 35% + Divider + Metrics flex-1) -->
-              <div class="flex-1 min-h-0 flex items-center gap-4 xl:gap-6 py-1">
+              <!-- p24_body: Responsive Stack on Mobile, Locked Proportions on Tablet/Desktop -->
+              <div class="flex-1 min-h-0 flex flex-col sm:flex-row sm:items-center gap-4 xl:gap-6 py-1">
 
                 <!-- Radar_Sesi_24 (r=92, tight viewBox -30 -10 285 245) -->
-                <div class="w-[35%] min-w-[235px] max-w-[325px] h-full max-h-[285px] shrink-0 flex items-center justify-center">
+                <div class="w-full sm:w-[35%] sm:min-w-[220px] max-w-[260px] sm:max-w-[325px] mx-auto sm:mx-0 h-[210px] sm:h-full max-h-[285px] shrink-0 flex items-center justify-center">
                   <svg class="w-full h-full overflow-visible" viewBox="-30 -10 285 245">
                     <!-- Concentric Pentagon Grids (35%, 65%, 100% at r=92) -->
                     <polygon :points="radarPoints([35, 35, 35, 35, 35])" fill="none" stroke="#282824" stroke-width="1" />
@@ -1337,11 +1337,12 @@ onUnmounted(() => {
                   </svg>
                 </div>
 
-                <!-- p_div24: Vertical Divider matched to Radar height -->
-                <div class="w-[1px] h-full max-h-[265px] bg-[#282824] shrink-0"></div>
+                <!-- p_div24: Horizontal on mobile, Vertical on sm+ -->
+                <div class="sm:hidden w-full h-[1px] bg-[#282824] shrink-0"></div>
+                <div class="hidden sm:block w-[1px] h-full max-h-[265px] bg-[#282824] shrink-0"></div>
 
-                <!-- p24_metrics: Locked 270px Max Height Aligned with Radar -->
-                <div class="flex-1 h-full max-h-[270px] flex flex-col justify-between min-w-0">
+                <!-- p24_metrics -->
+                <div class="w-full sm:flex-1 sm:h-full sm:max-h-[270px] flex flex-col justify-between gap-2.5 sm:gap-0 min-w-0">
                   <div
                     v-for="(key, i) in PILLAR_KEYS"
                     :key="'p24_m_' + key"
@@ -1380,9 +1381,9 @@ onUnmounted(() => {
               </div>
 
               <!-- c24_feed: Guru Vokal Feedback from Real DB -->
-              <div class="min-h-[40px] py-2.5 px-3.5 bg-[#1F2818] border border-[#2E3D1E] rounded-[10px] flex items-center gap-2.5 shrink-0">
-                <span class="material-symbols-rounded text-[#D5FF40] text-[15px] shrink-0">bolt</span>
-                <p class="text-[11px] xl:text-[11.5px] text-white truncate">
+              <div class="min-h-[40px] py-2.5 px-3.5 bg-[#1F2818] border border-[#2E3D1E] rounded-[10px] flex items-start sm:items-center gap-2.5 shrink-0">
+                <span class="material-symbols-rounded text-[#D5FF40] text-[15px] shrink-0 mt-0.5 sm:mt-0">bolt</span>
+                <p class="text-[11px] xl:text-[11.5px] text-white leading-relaxed">
                   {{ evalLatest(sessionLatest) }}
                 </p>
               </div>
@@ -1496,20 +1497,20 @@ onUnmounted(() => {
             <div class="w-full flex-[1.55] min-h-[370px] bg-[#191917] border border-[#282824] rounded-[16px] p-4 xl:p-5 flex flex-col justify-between gap-3 shadow-sm">
 
               <!-- p01_head -->
-              <div class="h-[24px] flex items-center justify-between shrink-0">
+              <div class="min-h-[24px] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <span class="text-[14px] xl:text-[15px] font-semibold text-[#C0C2B8]">
                   Parameter Akustik Baseline #{{ sessionBaseline.id }}
                 </span>
-                <div class="h-[24px] px-2.5 rounded-[4px] bg-[#131313] border border-[#282824] flex items-center shrink-0">
+                <div class="h-[24px] px-2.5 rounded-[4px] bg-[#131313] border border-[#282824] flex items-center whitespace-nowrap shrink-0">
                   <span class="text-[10.5px] font-semibold text-[#A1A1AA]">Acuan Baseline Awal</span>
                 </div>
               </div>
 
-              <!-- p01_body: Locked Proportions (Radar 35% + Divider + Metrics flex-1) -->
-              <div class="flex-1 min-h-0 flex items-center gap-4 xl:gap-6 py-1">
+              <!-- p01_body: Responsive Stack on Mobile, Locked Proportions on Tablet/Desktop -->
+              <div class="flex-1 min-h-0 flex flex-col sm:flex-row sm:items-center gap-4 xl:gap-6 py-1">
 
                 <!-- Radar_Sesi_01 (r=92, tight viewBox -30 -10 285 245) -->
-                <div class="w-[35%] min-w-[235px] max-w-[325px] h-full max-h-[285px] shrink-0 flex items-center justify-center">
+                <div class="w-full sm:w-[35%] sm:min-w-[220px] max-w-[260px] sm:max-w-[325px] mx-auto sm:mx-0 h-[210px] sm:h-full max-h-[285px] shrink-0 flex items-center justify-center">
                   <svg class="w-full h-full overflow-visible" viewBox="-30 -10 285 245">
                     <!-- Concentric Pentagon Grids (35%, 65%, 100% at r=92) -->
                     <polygon :points="radarPoints([35, 35, 35, 35, 35])" fill="none" stroke="#282824" stroke-width="1" />
@@ -1570,11 +1571,12 @@ onUnmounted(() => {
                   </svg>
                 </div>
 
-                <!-- p_div01: Vertical Divider matched to Radar height -->
-                <div class="w-[1px] h-full max-h-[265px] bg-[#282824] shrink-0"></div>
+                <!-- p_div01: Horizontal on mobile, Vertical on sm+ -->
+                <div class="sm:hidden w-full h-[1px] bg-[#282824] shrink-0"></div>
+                <div class="hidden sm:block w-[1px] h-full max-h-[265px] bg-[#282824] shrink-0"></div>
 
-                <!-- p01_metrics: Locked 270px Max Height Aligned with Radar -->
-                <div class="flex-1 h-full max-h-[270px] flex flex-col justify-between min-w-0">
+                <!-- p01_metrics -->
+                <div class="w-full sm:flex-1 sm:h-full sm:max-h-[270px] flex flex-col justify-between gap-2.5 sm:gap-0 min-w-0">
                   <div
                     v-for="(key, i) in PILLAR_KEYS"
                     :key="'p01_m_' + key"
@@ -1608,9 +1610,9 @@ onUnmounted(() => {
               </div>
 
               <!-- c01_feed: Baseline Evaluation from Real DB -->
-              <div class="min-h-[40px] py-2.5 px-3.5 bg-[#131313] border border-[#282824] rounded-[10px] flex items-center gap-2.5 shrink-0">
-                <span class="material-symbols-rounded text-[#A1A1AA] text-[15px] shrink-0">info</span>
-                <p class="text-[11px] xl:text-[11.5px] text-[#C0C2B8] truncate">
+              <div class="min-h-[40px] py-2.5 px-3.5 bg-[#131313] border border-[#282824] rounded-[10px] flex items-start sm:items-center gap-2.5 shrink-0">
+                <span class="material-symbols-rounded text-[#A1A1AA] text-[15px] shrink-0 mt-0.5 sm:mt-0">info</span>
+                <p class="text-[11px] xl:text-[11.5px] text-[#C0C2B8] leading-relaxed">
                   {{ evalBaseline(sessionBaseline) }}
                 </p>
               </div>

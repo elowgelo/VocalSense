@@ -734,10 +734,10 @@
                 :title="`${blob.note} (${blob.register}) • ${blob.cents >= 0 ? '+' : ''}${blob.cents.toFixed(1)}c • ${blob.start.toFixed(2)}s (${blob.dur.toFixed(2)}s)`"
                 @click.stop="seekToTime(blob.start)"
               >
-                <span v-if="blob.widthPct >= 4" class="truncate leading-none">
-                  {{ blob.widthPct >= 11 ? `${blob.note} (${blob.register})` : blob.note }}
+                <span v-if="blob.widthPct >= 5" class="truncate leading-none">
+                  {{ blob.widthPct >= 15 ? `${blob.note} (${blob.register})` : blob.note }}
                 </span>
-                <span v-if="blob.widthPct >= 8" class="text-[8.5px] opacity-90 ml-1 shrink-0 leading-none">
+                <span v-if="blob.widthPct >= 12" class="text-[8.5px] opacity-90 ml-1 shrink-0 leading-none">
                   {{ blob.cents >= 0 ? '+' : '' }}{{ blob.cents.toFixed(1) }}c
                 </span>
               </div>
