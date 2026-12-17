@@ -365,7 +365,7 @@
                   </span>
                 </div>
                 <div class="text-[11px] text-[#8E8E93]">
-                  Durasi tanpa batas, {{ configData.dsp_algorithm }} (±{{ configData.pitch_tolerance_cents }}c), serta sertifikat rapor PDF.
+                  Durasi tanpa batas, {{ configData.dsp_algorithm }} (±{{ configData.pitch_tolerance_cents }}c), serta ekspor rapor PDF.
                 </div>
               </div>
 

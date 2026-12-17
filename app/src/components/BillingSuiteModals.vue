@@ -758,7 +758,7 @@ const displayedPricingCards = computed(() => {
     quota_seconds: 900,
     features: [
       'Semua Fitur Pro Studio',
-      'Sertifikasi PDF Resmi',
+      'Ekspor Rapor PDF & Track MIDI',
       'Monitoring Kelelahan Vokal',
       'Komparasi Multitrack A/B',
       'API Webhook Konservatori',

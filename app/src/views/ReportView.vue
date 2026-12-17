@@ -2,7 +2,7 @@
   <div class="report-view min-h-screen lg:h-screen lg:max-h-screen bg-[#0E0E0D] text-white font-['Poppins',sans-serif] flex flex-col p-2.5 sm:p-3 select-none overflow-y-auto lg:overflow-hidden relative selection:bg-[#D4FF40] selection:text-[#0F0F0F]">
     
     <!-- ======================================================== -->
-    <!-- DOKUMEN CETAK A4 KONSERVATORI RESMI (PRINT ONLY)         -->
+    <!-- DOKUMEN CETAK RAPOR EVALUASI VOKAL A4 (PRINT ONLY)       -->
     <!-- ======================================================== -->
     <div class="hidden print:block fixed inset-0 bg-white text-zinc-900 p-6 font-sans z-[9999] leading-relaxed">
       <div class="border-2 border-zinc-900 p-6 rounded-lg relative min-h-[95vh] flex flex-col justify-between bg-white">
@@ -13,11 +13,11 @@
                 <div class="w-8 h-8 rounded bg-zinc-900 text-white flex items-center justify-center font-black text-sm">VS</div>
                 <h1 class="text-2xl font-black tracking-tight text-zinc-900">VocalSense AI</h1>
               </div>
-              <p class="text-xs font-sans tabular-nums text-zinc-600 mt-1">Sertifikasi Diagnostik Vokal dan Lembar Evaluasi Konservatori</p>
+              <p class="text-xs font-sans tabular-nums text-zinc-600 mt-1">Rapor Diagnostik Vokal dan Ringkasan Analisis DSP</p>
             </div>
             <div class="text-right">
               <span class="inline-block px-3 py-1 bg-zinc-100 border border-zinc-700 text-zinc-900 text-xs font-sans tabular-nums font-bold rounded">
-                Sertifikat Evaluasi Resmi
+                Rapor Evaluasi Vokal
               </span>
               <div class="text-xs font-sans tabular-nums text-zinc-700 mt-1">ID Sesi: #{{ sessionId }}</div>
               <div class="text-xs font-sans tabular-nums text-zinc-500">Waktu: {{ sessionDateFormatted }}</div>
@@ -337,11 +337,11 @@
               :disabled="!hasSessionData"
               class="min-h-[32px] py-1.5 px-2.5 sm:px-3 rounded-[6px] bg-[#191917] border border-[#282824] text-[11px] sm:text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
               :class="!hasSessionData ? 'text-[#52525B] opacity-40 cursor-not-allowed' : 'text-[#D4D4D8] hover:border-[#3E520A] hover:text-white cursor-pointer'"
-              @click="hasSessionData && (showA4CertModal = true)"
-              title="Buka Pratinjau Sertifikat Konservatori A4"
+              @click="hasSessionData && triggerPrint()"
+              title="Cetak atau Simpan Rapor Evaluasi Vokal (PDF)"
             >
               <span class="material-symbols-rounded text-[14px] shrink-0">print</span>
-              <span>Cetak Sertifikat</span>
+              <span>Cetak Rapor</span>
             </button>
 
             <button
@@ -939,120 +939,7 @@
       </div>
     </div>
 
-    <!-- B. A4_Cert_Modal (Screen_Report_08: 780x596px) -->
-    <div
-      v-if="showA4CertModal"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
-      @click.self="showA4CertModal = false"
-    >
-      <div class="w-[780px] max-w-[calc(100vw-32px)] bg-[#141413] border border-[#282824] rounded-[8px] p-6 shadow-2xl flex flex-col gap-4 font-sans text-xs">
-        <div class="flex items-start justify-between pb-3 border-b border-[#282824]">
-          <div>
-            <h2 class="text-base font-semibold text-white tracking-tight">
-              Pratinjau Sertifikat Resmi Konservatori A4
-            </h2>
-            <p class="text-xs text-[#A1A1AA] mt-0.5">
-              Dokumen standar ISO 216 siap dicetak atau diunduh dalam format vektor PDF.
-            </p>
-          </div>
-          <button
-            type="button"
-            class="w-7 h-7 rounded-[4px] bg-[#191917] border border-[#282824] hover:text-white text-[#A1A1AA] flex items-center justify-center cursor-pointer transition-colors"
-            @click="showA4CertModal = false"
-          >
-            <span class="material-symbols-rounded text-[16px]">close</span>
-          </button>
-        </div>
-
-        <div class="bg-white text-zinc-900 rounded-[6px] p-6 border-2 border-zinc-800 shadow-lg space-y-4">
-          <div class="flex items-center justify-between border-b-2 border-zinc-900 pb-2.5">
-            <div>
-              <div class="text-[10px] font-bold text-zinc-500">
-                Institut Musik Bio-Akustik VocalSense
-              </div>
-              <div class="text-lg font-bold tracking-tight text-zinc-900">
-                Sertifikat Kelayakan Vokal
-              </div>
-            </div>
-            <div class="text-right text-[10px] font-semibold text-zinc-600 tabular-nums">
-              No. Reg: VS-REC-{{ sessionId }}
-            </div>
-          </div>
-
-          <div class="text-xs space-y-1">
-            <span class="text-zinc-500 text-[10px] block">Diberikan kepada penyanyi vokal:</span>
-            <div class="text-xl font-black text-zinc-900 tracking-tight">
-              {{ user ? user.name : 'Vokalis VocalSense' }}
-            </div>
-            <div class="text-[11px] font-semibold text-zinc-700">
-              Klasifikasi Vokal: {{ vocalFachDisplay }}, Rentang Nada: {{ tessituraRangeLabel }}
-            </div>
-            <p class="text-[11px] text-zinc-600 leading-relaxed pt-1">
-              Telah menyelesaikan sesi evaluasi vokal komprehensif bio-akustik DSP YIN v2.4 dan meraih Skor Agregat <strong>{{ displayedScore }}</strong> dari 100 dengan predikat <strong>{{ calmPredicateText }}</strong>.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-5 gap-2 text-center pt-1 border-t border-zinc-200">
-            <div class="p-1.5 bg-zinc-100 rounded border border-zinc-300">
-              <span class="text-[9px] text-zinc-600 block">Akurasi Nada</span>
-              <span class="text-sm font-bold text-zinc-900">{{ pitchAccuracy }}%</span>
-            </div>
-            <div class="p-1.5 bg-zinc-100 rounded border border-zinc-300">
-              <span class="text-[9px] text-zinc-600 block">Stabilitas Pitch</span>
-              <span class="text-sm font-bold text-zinc-900">{{ pitchStability }}%</span>
-            </div>
-            <div class="p-1.5 bg-zinc-100 rounded border border-zinc-300">
-              <span class="text-[9px] text-zinc-600 block">Kualitas Vibrato</span>
-              <span class="text-sm font-bold text-zinc-900">{{ vibratoQuality }}%</span>
-            </div>
-            <div class="p-1.5 bg-zinc-100 rounded border border-zinc-300">
-              <span class="text-[9px] text-zinc-600 block">Kontrol Napas</span>
-              <span class="text-sm font-bold text-zinc-900">{{ breathSupport }}%</span>
-            </div>
-            <div class="p-1.5 bg-zinc-100 rounded border border-zinc-300">
-              <span class="text-[9px] text-zinc-600 block">Resonansi</span>
-              <span class="text-sm font-bold text-zinc-900">{{ resonance }}%</span>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between pt-2 border-t border-zinc-300 text-[10px] text-zinc-500">
-            <div>
-              <span class="font-bold text-zinc-700 block">Sistem Evaluasi Akustik Otomatis VocalSense AI</span>
-              <span>ID Sesi #{{ sessionId }}, {{ sessionDateFormatted }}</span>
-            </div>
-            <div class="text-right">
-              <span class="font-bold text-zinc-800 block">DSP YIN CMNDF + 3-Band FFT</span>
-              <span>{{ isCloudVerified ? 'Tersimpan di Database Akun' : 'Pratinjau Lokal' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between pt-2">
-          <span class="text-[11px] text-[#A1A1AA]">
-            Ukuran cetak 210 x 297 mm, resolusi 300 DPI siap cetak
-          </span>
-          <div class="flex items-center gap-2">
-            <button
-              type="button"
-              class="h-8 px-3 rounded-[4px] bg-[#191917] border border-[#282824] hover:border-[#D4FF40] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-              @click="triggerPrint"
-            >
-              <span class="material-symbols-rounded text-[14px]">print</span>
-              <span>Cetak Sertifikat</span>
-            </button>
-            <button
-              type="button"
-              class="h-8 px-4 rounded-[4px] bg-[#D4FF40] text-[#0F0F0F] text-xs font-bold flex items-center gap-1.5 hover:bg-[#c6f030] cursor-pointer"
-              @click="triggerPrint"
-            >
-              <span>Unduh PDF Vektor</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- C. Export_Data_Modal (Screen_Report_09: 580x442px) -->
+    <!-- B. Export_Data_Modal (Screen_Report_09: 580x442px) -->
     <div
       v-if="showExportModal"
       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
@@ -1080,8 +967,8 @@
         <div class="space-y-2">
           <div class="p-3 rounded-[6px] bg-[#191917] border border-[#282824] flex items-center justify-between">
             <div>
-              <div class="font-bold text-white text-xs">Laporan Konservatori Resmi (PDF)</div>
-              <div class="text-[10px] text-[#A1A1AA]">Dokumen sertifikat evaluasi standar A4 300 DPI</div>
+              <div class="font-bold text-white text-xs">Rapor Evaluasi Vokal (PDF)</div>
+              <div class="text-[10px] text-[#A1A1AA]">Ringkasan skor 5 pilar dan tabel deviasi nada siap cetak A4</div>
             </div>
             <button type="button" @click="triggerPrint" class="h-7 px-3 rounded-[4px] bg-[#141413] border border-[#282824] hover:border-[#D4FF40] text-xs font-semibold text-[#D4FF40] cursor-pointer">
               Unduh PDF
@@ -1149,7 +1036,6 @@ const route = useRoute();
 
 const isNavOpen = ref(false);
 const showRadarHUD = ref(false);
-const showA4CertModal = ref(false);
 const showExportModal = ref(false);
 const showTargetedDrillModal = ref(false);
 const selectedDrillNote = ref('');

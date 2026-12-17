@@ -625,7 +625,7 @@ def delete_single_report(report_id: int, user: User = Depends(get_current_user),
 
 
 
-# FR-015 PDF Vocal Diagnostic Report & Certificate
+# FR-015 PDF Vocal Diagnostic Report
 @router.get("/reports/{report_id}/pdf")
 def get_report_pdf(report_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     report = db.query(Report).filter(Report.id == report_id).first()
@@ -638,12 +638,12 @@ def get_report_pdf(report_id: int, user: User = Depends(get_current_user), db: S
     safe_email = html.escape(user.email or "")
     safe_dur = float(report.duration_seconds or 0.0)
 
-    # Generate official print-ready HTML / Certificate format
+    # Generate print-ready HTML report format
     html_content = f"""<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>VocalSense AI - Sertifikat & Rapor Vokal #{report.id}</title>
+<title>VocalSense AI - Rapor Evaluasi Vokal #{report.id}</title>
 <style>
   body {{ font-family: 'Poppins', sans-serif; background: #0E0E0D; color: #FFFFFF; padding: 40px; margin: 0; }}
   .cert-box {{ border: 2px solid #D5FF40; border-radius: 12px; padding: 32px; background: #141413; max-width: 800px; margin: 0 auto; }}
@@ -659,7 +659,7 @@ def get_report_pdf(report_id: int, user: User = Depends(get_current_user), db: S
 </head>
 <body>
   <div class="cert-box">
-    <div class="title">VocalSense AI - Laporan Resmi Evaluasi Vokal</div>
+    <div class="title">VocalSense AI - Rapor Evaluasi Vokal</div>
     <div class="subtitle">ID Transkrip: VS-EVAL-{report.id}, Penyanyi: {safe_name} ({safe_email})</div>
     
     <div>

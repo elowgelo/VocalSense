@@ -216,7 +216,7 @@ const navLinks = [
   { to: '/studio', title: 'Studio Rekam Vokal', desc: 'Perekaman nada langsung, piano roll, dan metronom' },
   { to: '/tuner', title: 'Chromatic Tuner', desc: 'Penyeteman vokal 440/432 Hz dan deviasi nada' },
   { to: '/range-finder', title: 'Uji Jangkauan Vokal', desc: 'Uji rentang nada dan klasifikasi vokal' },
-  { to: '/report', title: 'Rapor Diagnostik Vokal', desc: 'Sertifikat resmi dan evaluasi 5 pilar' },
+  { to: '/report', title: 'Rapor Diagnostik Vokal', desc: 'Evaluasi 5 pilar, Piano Roll, dan ekspor rapor' },
   { to: '/analytics', title: 'Analitik Vokal dan Riwayat Progres', desc: 'Arsip rekaman, formant, dan kurva intonasi' },
   { to: '/curriculum', title: 'Kurikulum AI dan Tugas Latihan', desc: 'Rencana latihan harian dari Maestro AI' },
   { to: '/profile', title: 'Profil Vokalis dan Paket', desc: 'Karakter vokal dan status paket' },

@@ -90,7 +90,7 @@
         <div class="h-[1px] w-full bg-[#282824]"></div>
 
         <p class="text-[11.5px] leading-[18px] text-[#C0C2B8]">
-          Tingkatkan ke VocalSense Pro untuk membuka durasi rekam 300 detik, ekspor stems multitrack, dan sertifikasi resmi. Seluruh riwayat transaksi otomatis tersimpan di sini.
+          Tingkatkan ke VocalSense Pro untuk membuka durasi rekam 300 detik, analisis AI Coach, dan ekspor rapor PDF lengkap. Seluruh riwayat transaksi otomatis tersimpan di sini.
         </p>
 
         <ul class="flex flex-col gap-2 text-[11.5px] text-[#C0C2B8]">
