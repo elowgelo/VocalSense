@@ -642,30 +642,30 @@ onMounted(() => {
         </div>
       </div>
 
-      <footer class="w-full h-[32px] flex items-center justify-between text-[10.5px] text-[#A1A1AA] shrink-0 border-t border-white/[0.04]">
+      <footer class="w-full min-h-[32px] py-1.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#A1A1AA] shrink-0 border-t border-white/[0.04]">
         <div class="flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
           <span>Rapor Terverifikasi & Tersimpan di Cloud</span>
         </div>
-        <div>
+        <div class="hidden sm:block">
           <span>Mesin Analisis: DSP YIN v2.4 dengan Google Gemini</span>
         </div>
       </footer>
     </main>
 
-    <!-- B. STATE AKTIF (Boxless DAW 2-Column Split: Filling Full Screen) -->
-    <main v-else-if="activePlan" class="w-full flex-1 min-h-0 flex flex-col lg:flex-row gap-6 lg:gap-8 overflow-hidden">
+    <!-- B. STATE AKTIF (Boxless DAW 2-Column Split: Filling Full Screen on Desktop, Smooth Scroll on Mobile) -->
+    <main v-else-if="activePlan" class="w-full flex-1 min-h-0 flex flex-col lg:flex-row gap-6 lg:gap-8 overflow-visible lg:overflow-hidden">
       
       <!-- LEFT: Timeline / Tasks Column (Boxless, Fluid) -->
-      <section class="w-full lg:flex-[1.25] h-full min-h-0 flex flex-col lg:border-r lg:border-white/[0.06] lg:pr-6">
+      <section class="w-full lg:flex-[1.25] lg:h-full min-h-0 flex flex-col lg:border-r lg:border-white/[0.06] lg:pr-6">
         
         <!-- Header row -->
-        <div class="flex items-center justify-between pb-3 shrink-0">
-          <div>
-            <h2 class="text-[14px] font-semibold text-white">
+        <div class="flex items-start sm:items-center justify-between gap-2 pb-3 shrink-0">
+          <div class="min-w-0">
+            <h2 class="text-[14px] font-semibold text-white leading-snug">
               Daftar Tugas Latihan: {{ activePlan.title }}
             </h2>
-            <span class="text-[11px] text-[#A1A1AA]">
+            <span class="text-[11px] text-[#A1A1AA] block mt-0.5">
               Fokus {{ activePlan.target_weakness }} (Siklus {{ activePlan.duration_days }} Hari)
             </span>
           </div>
@@ -674,7 +674,7 @@ onMounted(() => {
             type="button"
             @click="handleResetCurriculum"
             :disabled="isResetting"
-            class="h-[24px] px-2.5 rounded-[4px] bg-white/[0.04] hover:bg-[#221010] text-[#A1A1AA] hover:text-[#EF4444] text-[10.5px] font-medium transition-colors flex items-center gap-1 cursor-pointer"
+            class="h-[26px] px-2.5 rounded-[4px] bg-white/[0.04] hover:bg-[#221010] text-[#A1A1AA] hover:text-[#EF4444] text-[10.5px] font-medium whitespace-nowrap shrink-0 transition-colors flex items-center gap-1 cursor-pointer"
             title="Reset Kurikulum dari Database"
           >
             <span>{{ isResetting ? 'Mereset...' : 'Reset' }}</span>
@@ -682,7 +682,7 @@ onMounted(() => {
         </div>
 
         <!-- Boxless Timeline Task Stream -->
-        <div class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-2">
+        <div class="flex-1 min-h-0 lg:overflow-y-auto space-y-2 lg:pr-2">
           <template v-for="(task, idx) in activePlan.syllabus" :key="idx">
             
             <!-- Priority Active Task (Ready): Subtle accent wash, left lime bar -->
@@ -832,17 +832,17 @@ onMounted(() => {
       </section>
 
       <!-- RIGHT: Maestro AI Consultation Column (Boxless, Fluid) -->
-      <section class="w-full lg:flex-1 h-full min-h-0 flex flex-col gap-3">
+      <section class="w-full lg:flex-1 lg:h-full min-h-[420px] lg:min-h-0 flex flex-col gap-3 pt-4 lg:pt-0 border-t border-white/[0.08] lg:border-t-0">
         
         <!-- Upper Editorial Briefing -->
         <div class="shrink-0 space-y-2 pb-1">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#D5FF40]"></span>
-              <span class="text-[13px] font-bold text-white">Maestro AI Vokal</span>
-              <span class="text-[10px] text-[#A1A1AA]">(Instruktur Pribadi Gemini)</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-[#D5FF40] shrink-0"></span>
+              <span class="text-[13px] font-bold text-white whitespace-nowrap">Maestro AI Vokal</span>
+              <span class="text-[10px] text-[#A1A1AA] hidden sm:inline">(Instruktur Pribadi Gemini)</span>
             </div>
-            <div class="text-[10.5px] text-[#D5FF40] font-medium">
+            <div class="text-[10.5px] text-[#D5FF40] font-medium whitespace-nowrap shrink-0">
               {{ totalUserSessions > 0 ? `Sesi #${latestReport ? latestReport.id : '01'} Terdeteksi` : 'Mode Panduan' }}
             </div>
           </div>
@@ -879,7 +879,7 @@ onMounted(() => {
           <!-- Message stream: Open, breathable, auto-scrolling -->
           <div
             ref="chatContainer"
-            class="flex-1 min-h-0 overflow-y-auto pr-2"
+            class="flex-1 min-h-[240px] max-h-[420px] lg:max-h-none lg:min-h-0 overflow-y-auto pr-2"
           >
             <TransitionGroup name="chat-msg" tag="div" class="flex flex-col gap-2.5 pb-1">
               <div

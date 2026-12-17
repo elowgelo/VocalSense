@@ -993,9 +993,9 @@ onUnmounted(() => {
         <!-- ======================================================== -->
         <!-- 1. Nav_Bar_Comparison (#191917, h-[54px] xl:h-[58px])    -->
         <!-- ======================================================== -->
-        <header class="w-full h-[54px] xl:h-[58px] bg-[#191917] border border-[#282824] rounded-[10px] px-4 flex items-center justify-between shrink-0 shadow-sm z-10">
+        <header class="w-full min-h-[52px] sm:h-[54px] xl:h-[58px] bg-[#191917] border border-[#282824] rounded-[10px] px-2.5 sm:px-4 py-2 sm:py-0 flex items-center justify-between gap-2 shrink-0 shadow-sm z-10">
           <!-- Left_Nav -->
-          <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               class="w-8 h-8 rounded-[6px] bg-[#191917] border border-[#282824] hover:border-[#3E520A] flex items-center justify-center text-[#A1A1AA] hover:text-[#D5FF40] transition-colors cursor-pointer shrink-0"
@@ -1006,29 +1006,31 @@ onUnmounted(() => {
             </button>
             <button
               @click="goBack"
-              class="h-[34px] xl:h-[36px] px-3 rounded-[6px] bg-[#131313] hover:bg-[#20201E] border border-[#282824] hover:border-[#D5FF40] text-white text-[11.5px] xl:text-[12px] font-semibold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+              class="h-[34px] xl:h-[36px] px-2.5 sm:px-3 rounded-[6px] bg-[#131313] hover:bg-[#20201E] border border-[#282824] hover:border-[#D5FF40] text-white text-[11.5px] xl:text-[12px] font-semibold flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors cursor-pointer shrink-0"
             >
               <span class="material-symbols-rounded text-[#C0C2B8] text-[14px]">arrow_back</span>
-              <span>Kembali ke Riwayat Sesi</span>
+              <span class="sm:hidden">Riwayat</span>
+              <span class="hidden sm:inline">Kembali ke Riwayat Sesi</span>
             </button>
 
-            <span class="text-[11px] text-[#52525B]">/</span>
+            <span class="hidden md:inline text-[11px] text-[#52525B] shrink-0">/</span>
 
-            <h1 class="text-[14px] xl:text-[15px] font-semibold text-white truncate">
+            <h1 class="hidden md:block text-[14px] xl:text-[15px] font-semibold text-white truncate">
               Komparasi Audio Vokal Side-by-Side
             </h1>
 
-            <div class="h-[26px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] items-center gap-1.5 hidden md:flex shrink-0">
+            <div class="h-[26px] px-2.5 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] items-center gap-1.5 hidden lg:flex whitespace-nowrap shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
               <span class="text-[10px] font-semibold text-[#D5FF40]">Multitrack A/B</span>
             </div>
           </div>
 
           <!-- Right_Nav -->
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               @click="exportPdf"
-              class="h-[34px] xl:h-[36px] px-3.5 rounded-[6px] bg-[#131313] hover:bg-[#20201E] border border-[#282824] hover:border-[#C0C2B8] text-[#C0C2B8] text-[11.5px] xl:text-[12px] font-semibold flex items-center gap-2 transition-colors cursor-pointer"
+              title="Ekspor Laporan PDF"
+              class="h-[34px] xl:h-[36px] px-2.5 sm:px-3.5 rounded-[6px] bg-[#131313] hover:bg-[#20201E] border border-[#282824] hover:border-[#C0C2B8] text-[#C0C2B8] text-[11.5px] xl:text-[12px] font-semibold flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
             >
               <span class="material-symbols-rounded text-[14px]">print</span>
               <span class="hidden sm:inline">Ekspor Laporan PDF</span>
@@ -1036,9 +1038,10 @@ onUnmounted(() => {
 
             <router-link
               to="/studio"
-              class="h-[34px] xl:h-[36px] px-4 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11.5px] xl:text-[12px] font-bold flex items-center gap-2 transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95"
+              class="h-[34px] xl:h-[36px] px-3 sm:px-4 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11.5px] xl:text-[12px] font-bold flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95"
             >
-              <span>Muat Ulang Modul ke Studio</span>
+              <span class="sm:hidden">Studio</span>
+              <span class="hidden sm:inline">Muat Ulang Modul ke Studio</span>
               <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
             </router-link>
           </div>

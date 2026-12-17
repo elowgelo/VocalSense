@@ -297,14 +297,14 @@
     <!-- STATE C: FULL POPULATED REPORT (Screen_Report_02_Full_Populated, CARDLESS ARCHITECTURE) -->
     <div
       v-else
-      class="print:hidden flex-1 min-h-0 w-full mt-2.5 flex flex-col xl:flex-row gap-5 items-stretch overflow-hidden px-1"
+      class="print:hidden flex-1 min-h-0 w-full mt-2.5 flex flex-col xl:flex-row gap-5 items-stretch overflow-visible xl:overflow-hidden px-1"
     >
       
       <!-- ====================================================== -->
       <!-- LEFT BIOMETRIC COLUMN (CARDLESS, 460px width)          -->
       <!-- No background, no border card, clean divider rules.    -->
       <!-- ====================================================== -->
-      <aside class="w-full xl:w-[460px] flex flex-col gap-2 shrink-0 overflow-y-auto pr-1 select-none">
+      <aside class="w-full xl:w-[460px] flex flex-col gap-2 shrink-0 xl:overflow-y-auto xl:pr-1 select-none">
         
         <!-- 1. Score_Header (460x96px) -->
         <div class="flex flex-col gap-1 shrink-0">
@@ -335,24 +335,24 @@
             <button
               type="button"
               :disabled="!hasSessionData"
-              class="h-7.5 px-3 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              class="min-h-[32px] py-1.5 px-2.5 sm:px-3 rounded-[6px] bg-[#191917] border border-[#282824] text-[11px] sm:text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
               :class="!hasSessionData ? 'text-[#52525B] opacity-40 cursor-not-allowed' : 'text-[#D4D4D8] hover:border-[#3E520A] hover:text-white cursor-pointer'"
               @click="hasSessionData && (showA4CertModal = true)"
               title="Buka Pratinjau Sertifikat Konservatori A4"
             >
-              <span class="material-symbols-rounded text-[14px]">print</span>
-              <span>Cetak Sertifikat A4</span>
+              <span class="material-symbols-rounded text-[14px] shrink-0">print</span>
+              <span>Cetak Sertifikat</span>
             </button>
 
             <button
               type="button"
               :disabled="!hasSessionData"
-              class="h-7.5 px-3 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+              class="min-h-[32px] py-1.5 px-2.5 sm:px-3 rounded-[6px] bg-[#191917] border border-[#282824] text-[11px] sm:text-xs font-medium flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
               :class="!hasSessionData ? 'text-[#52525B] opacity-40 cursor-not-allowed' : 'text-[#D4D4D8] hover:border-[#3E520A] hover:text-white cursor-pointer'"
               @click="hasSessionData && (showExportModal = true)"
               title="Ekspor Data Audio, MIDI, JSON, dan CSV"
             >
-              <span class="material-symbols-rounded text-[14px]">download</span>
+              <span class="material-symbols-rounded text-[14px] shrink-0">download</span>
               <span>Ekspor Data</span>
             </button>
           </div>
@@ -627,23 +627,23 @@
       <!-- RIGHT TIMELINE COLUMN (CARDLESS OUTER CONTAINER)       -->
       <!-- No card background or outer border wrapping the column.-->
       <!-- ====================================================== -->
-      <main class="flex-1 min-w-0 flex flex-col gap-3 shrink-0 overflow-hidden">
+      <main class="flex-1 min-w-0 flex flex-col gap-3 shrink-0 overflow-visible xl:overflow-hidden">
         
-        <!-- 1. T_Hdr: Timeline Header & Player Controls (912x36px) -->
-        <div class="h-[36px] flex items-center justify-between shrink-0 border-b border-[#282824] pb-2">
+        <!-- 1. T_Hdr: Timeline Header & Player Controls -->
+        <div class="min-h-[36px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 border-b border-[#282824] pb-2.5">
           <!-- Left: Title & Sub -->
-          <div>
-            <h2 class="text-sm font-semibold text-white leading-none">Jalur Nada dan Sinkronisasi Audio</h2>
-            <p class="text-[11px] text-[#A1A1AA] mt-0.5">Visualisasi nada interaktif dan pelacakan intonasi real-time</p>
+          <div class="min-w-0">
+            <h2 class="text-sm font-semibold text-white leading-snug">Jalur Nada dan Sinkronisasi Audio</h2>
+            <p class="text-[11px] text-[#A1A1AA] mt-0.5 leading-snug">Visualisasi nada interaktif dan pelacakan intonasi real-time</p>
           </div>
 
           <!-- Right: Putar Audio + T_Chip -->
-          <div class="flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
             <span v-if="audioPlaybackNotice" class="text-[10px] text-[#F49E0B] font-medium hidden sm:inline">{{ audioPlaybackNotice }}</span>
             <button
               type="button"
               :disabled="!hasPlayableAudio"
-              class="h-[26px] px-3 rounded-[4px] bg-[#191917] border border-[#282824] text-xs font-medium flex items-center gap-1.5 transition-colors"
+              class="h-[28px] px-3 rounded-[4px] bg-[#191917] border border-[#282824] text-xs font-medium flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
               :class="hasPlayableAudio ? 'hover:border-[#3E520A] text-white cursor-pointer' : 'text-[#52525B] opacity-50 cursor-not-allowed'"
               @click="toggleAudioPlayback"
             >
@@ -653,7 +653,7 @@
             </button>
 
             <!-- T_Chip: Real Current Time / Real Total Duration -->
-            <div class="h-[26px] px-2.5 rounded-[4px] bg-[#141413] border border-[#282824] text-xs font-mono font-medium flex items-center gap-1">
+            <div class="h-[28px] px-2.5 rounded-[4px] bg-[#141413] border border-[#282824] text-xs font-mono font-medium flex items-center gap-1 whitespace-nowrap shrink-0">
               <span class="text-[#D4FF40] font-bold">{{ formatTimePrecise(playbackCurrentTime) }}</span>
               <span class="text-[#52525B]">/</span>
               <span class="text-[#A1A1AA]">{{ formatTimePrecise(totalDuration) }}</span>
@@ -664,8 +664,8 @@
         <!-- 2. Piano_Roll_Card: 50% Top Half Workspace (Keyboard + Canvas + Wave Lane) -->
         <div class="flex-1 min-h-0 w-full bg-[#141413] border border-[#282824] rounded-[8px] flex flex-col overflow-hidden shadow-inner">
           
-          <!-- Roll_Body: Adaptive 16-Key KB + Master Runway Canvas -->
-          <div class="flex-1 min-h-0 w-full flex overflow-hidden">
+          <!-- Roll_Body: Adaptive KB + Master Runway Canvas (Explicit height on mobile/tablet so absolute blocks never collapse to 0px) -->
+          <div class="h-[260px] sm:h-[300px] xl:h-auto xl:flex-1 xl:min-h-0 w-full flex items-stretch overflow-hidden">
             
             <!-- Dynamic Adaptive Keyboard (64px width, 16 chromatic keys centered on sung notes) -->
             <div class="w-16 h-full border-r border-[#282824] flex flex-col shrink-0 bg-[#141413] select-none">
@@ -768,16 +768,16 @@
         </div>
 
         <!-- 3. Anomaly_Section: 50% Bottom Half (Card Container matching Piano Roll) -->
-        <div class="flex-1 min-h-0 w-full bg-[#141413] border border-[#282824] rounded-[8px] p-3 flex flex-col gap-2.5 overflow-hidden shadow-sm">
+        <div class="flex-1 min-h-0 w-full bg-[#141413] border border-[#282824] rounded-[8px] p-3 flex flex-col gap-2.5 overflow-visible xl:overflow-hidden shadow-sm">
           
           <!-- Header: Title + Dynamic Filter Tabs -->
-          <div class="flex items-center justify-between text-xs shrink-0">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs shrink-0">
             <h3 class="font-bold text-white text-xs">Titik Anomali Intonasi Nada Terdeteksi</h3>
             
-            <div class="flex items-center gap-1.5 text-xs font-semibold">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs font-semibold">
               <button
                 type="button"
-                class="h-[26px] px-3 rounded-[4px] transition-colors cursor-pointer"
+                class="min-h-[28px] px-2.5 sm:px-3 py-1 rounded-[4px] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 :class="activeFilter === 'all' ? 'bg-[#D4FF40] text-[#0F0F0F] font-bold' : 'bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-white'"
                 @click="activeFilter = 'all'"
               >
@@ -785,7 +785,7 @@
               </button>
               <button
                 type="button"
-                class="h-[26px] px-3 rounded-[4px] transition-colors cursor-pointer"
+                class="min-h-[28px] px-2.5 sm:px-3 py-1 rounded-[4px] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 :class="activeFilter === 'flat' ? 'bg-[#D4FF40] text-[#0F0F0F] font-bold' : 'bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-[#F49E0B]'"
                 @click="activeFilter = 'flat'"
               >
@@ -793,7 +793,7 @@
               </button>
               <button
                 type="button"
-                class="h-[26px] px-3 rounded-[4px] transition-colors cursor-pointer"
+                class="min-h-[28px] px-2.5 sm:px-3 py-1 rounded-[4px] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
                 :class="activeFilter === 'sharp' ? 'bg-[#D4FF40] text-[#0F0F0F] font-bold' : 'bg-[#191917] border border-[#282824] text-[#A1A1AA] hover:text-[#EE4444]'"
                 @click="activeFilter = 'sharp'"
               >
@@ -803,7 +803,7 @@
           </div>
 
           <!-- Dynamic Anomaly Cue Rows -->
-          <div class="space-y-2 overflow-y-auto pr-0.5 flex-1 min-h-0">
+          <div class="space-y-2 xl:overflow-y-auto xl:pr-0.5 flex-1 min-h-0">
             <div v-if="filteredAnomalies.length === 0" class="p-4 text-center text-xs text-[#A1A1AA] bg-[#141413] rounded-[6px] border border-[#282824]">
               Tidak terdeteksi deviasi anomali intonasi pada kategori ini (semua nada dalam toleransi presisi).
             </div>
@@ -811,14 +811,14 @@
             <div
               v-for="item in filteredAnomalies"
               :key="item.id"
-              class="h-[52px] rounded-[6px] px-3 flex items-center justify-between gap-4 transition-colors cursor-pointer shrink-0"
+              class="min-h-[52px] rounded-[6px] p-2.5 sm:px-3 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2 transition-colors cursor-pointer shrink-0"
               :class="isCueActive(item) ?'bg-[#191917] border border-[#D4FF40]':'bg-[#141413] border border-[#282824] hover:border-[#3E520A]'"
               @click="seekToTime(item.timestamp)"
             >
               <!-- B_Jump: Timestamp Jump Button -->
               <button
                 type="button"
-                class="h-8 px-2.5 rounded-[4px] border text-xs font-mono font-bold flex items-center gap-1.5 shrink-0 transition-colors"
+                class="h-8 px-2.5 rounded-[4px] border text-xs font-mono font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
                 :class="isCueActive(item) ? 'bg-[#2B3714] border-[#D4FF40] text-[#D4FF40]' : 'bg-[#282824] border-[#3E3E3E] text-white'"
               >
                 <span class="material-symbols-rounded text-[14px]">play_arrow</span>
@@ -826,16 +826,16 @@
               </button>
 
               <!-- N_Blk: Note & Cents -->
-              <div class="w-[110px] shrink-0 flex flex-col justify-center">
+              <div class="min-w-[100px] md:w-[116px] shrink-0 flex flex-col justify-center">
                 <span class="font-bold text-xs text-white">Nada {{ item.note }}</span>
-                <span class="text-xs font-semibold" :class="item.cents < 0 ? 'text-[#F49E0B]' : 'text-[#EE4444]'">
+                <span class="text-[11px] sm:text-xs font-semibold whitespace-nowrap" :class="item.cents < 0 ? 'text-[#F49E0B]' : 'text-[#EE4444]'">
                   <span class="font-mono tabular-nums">{{ item.cents > 0 ? `+${item.cents}` : item.cents }}</span> sen ({{ item.cents < 0 ? 'Flat' : 'Sharp' }})
                 </span>
               </div>
 
-              <!-- T_Box: Description & Active Status -->
-              <div class="flex-1 min-w-0 flex flex-col justify-center">
-                <p class="text-xs text-[#A1A1AA] truncate">
+              <!-- T_Box: Description & Active Status (Full width line 2 on mobile, middle flex-1 on desktop) -->
+              <div class="order-last w-full md:order-none md:w-auto md:flex-1 min-w-0 flex flex-col justify-center pt-1.5 md:pt-0 border-t border-white/[0.06] md:border-t-0">
+                <p class="text-[11.5px] sm:text-xs text-[#A1A1AA] leading-relaxed md:truncate">
                   {{ item.desc }}
                 </p>
                 <span v-if="isCueActive(item)" class="text-[11px] font-semibold text-[#D4FF40]">
@@ -846,7 +846,7 @@
               <!-- Action: Trigger Targeted Drill Modal -->
               <button
                 type="button"
-                class="h-7 px-2.5 rounded-[4px] bg-[#191917] hover:bg-[#1A2204] border border-[#282824] hover:border-[#D4FF40] text-xs font-semibold text-[#D4FF40] shrink-0 cursor-pointer transition-colors"
+                class="h-7 px-2.5 rounded-[4px] bg-[#191917] hover:bg-[#1A2204] border border-[#282824] hover:border-[#D4FF40] text-[11px] sm:text-xs font-semibold text-[#D4FF40] whitespace-nowrap shrink-0 cursor-pointer transition-colors ml-auto md:ml-0"
                 @click.stop="openTargetedDrill(item)"
                 title="Buka Latihan Terarah"
               >

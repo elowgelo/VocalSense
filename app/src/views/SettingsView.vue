@@ -1,8 +1,8 @@
 <template>
   <div class="settings-view min-h-screen bg-[#0F0F0F] text-white font-['Poppins'] px-4 sm:px-8 py-6 flex flex-col gap-5 selection:bg-[#D5FF40] selection:text-[#0F0F0F]">
     <!-- Top_Nav (48px) -->
-    <header class="h-12 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 min-w-0">
+    <header class="h-12 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <button
           type="button"
           data-testid="settings-burger-btn"
@@ -14,31 +14,33 @@
         </button>
         <router-link
           to="/profile"
-          class="h-8 px-3 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11px] font-medium text-white flex items-center shrink-0 transition-colors"
+          class="h-8 px-2.5 sm:px-3 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11px] font-medium text-white flex items-center whitespace-nowrap shrink-0 transition-colors"
         >
-          Profil Vokalis
+          <span class="sm:hidden">Profil</span>
+          <span class="hidden sm:inline">Profil Vokalis</span>
         </router-link>
         <router-link
           to="/studio"
-          class="hidden sm:flex h-8 px-3 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11px] font-medium text-[#C0C2B8] hover:text-white items-center shrink-0 transition-colors"
+          class="hidden sm:flex h-8 px-3 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11px] font-medium text-[#C0C2B8] hover:text-white items-center whitespace-nowrap shrink-0 transition-colors"
         >
           Studio Rekam
         </router-link>
         <span class="text-[#52525B] text-xs hidden md:inline">/</span>
-        <span class="text-[13px] font-semibold text-white truncate">Pengaturan Studio</span>
+        <span class="hidden sm:inline text-[13px] font-semibold text-white truncate">Pengaturan Studio</span>
       </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <span class="h-[30px] px-2.5 rounded-[8px] bg-[#131313] border border-[#282824] text-[11px] text-[#A1A1AA] hidden sm:flex items-center">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <span class="h-[30px] px-2.5 rounded-[8px] bg-[#131313] border border-[#282824] text-[11px] text-[#A1A1AA] hidden sm:flex items-center whitespace-nowrap">
           {{ saveStatusLabel }}
         </span>
         <button
           type="button"
           :disabled="isSaving"
           @click="saveAllSettings"
-          class="h-[34px] px-4 rounded-[8px] bg-[#D5FF40] hover:bg-[#c8f230] disabled:opacity-60 text-[#191917] text-[11px] font-semibold flex items-center transition-colors cursor-pointer"
+          class="h-[34px] px-3 sm:px-4 rounded-[8px] bg-[#D5FF40] hover:bg-[#c8f230] disabled:opacity-60 text-[#191917] text-[11px] font-semibold flex items-center whitespace-nowrap transition-colors cursor-pointer"
         >
-          {{ isSaving ? 'Menyimpan...' : 'Simpan Perubahan' }}
+          <span class="sm:hidden">{{ isSaving ? 'Menyimpan...' : 'Simpan' }}</span>
+          <span class="hidden sm:inline">{{ isSaving ? 'Menyimpan...' : 'Simpan Perubahan' }}</span>
         </button>
       </div>
     </header>

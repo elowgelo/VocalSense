@@ -336,9 +336,9 @@ onMounted(() => {
       <!-- ======================================================== -->
       <!-- 1. Nav_Bar_Vocal_Range (FigCraft Exact: 1376x60, #191917, stroke #282824) -->
       <!-- ======================================================== -->
-      <header class="w-full h-[58px] bg-[#191917] border border-[#282824] rounded-[8px] px-4 sm:px-5 flex items-center justify-between shrink-0 shadow-sm z-10">
+      <header class="w-full min-h-[52px] sm:h-[58px] bg-[#191917] border border-[#282824] rounded-[8px] px-2.5 sm:px-5 py-2 sm:py-0 flex items-center justify-between gap-2 shrink-0 shadow-sm z-10">
         <!-- Left_Nav (gap 3, flex items-center) -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             class="w-8 h-8 rounded-[6px] bg-[#191917] border border-[#282824] hover:border-[#3E520A] flex items-center justify-center text-[#A1A1AA] hover:text-[#D5FF40] transition-colors cursor-pointer shrink-0"
@@ -350,22 +350,23 @@ onMounted(() => {
           <!-- btn_back: Kembali ke Riwayat Sesi (height 32px, bg #131313, border #282824) -->
           <router-link
             to="/analytics"
-            class="h-[34px] px-3.5 rounded-[6px] bg-[#131313] hover:bg-[#20201E] border border-[#282824] hover:border-[#D5FF40] text-white text-[11.5px] font-semibold flex items-center gap-2 transition-colors cursor-pointer shrink-0"
+            class="h-[34px] px-2.5 sm:px-3.5 rounded-[6px] bg-[#131313] hover:bg-[#20201E] border border-[#282824] hover:border-[#D5FF40] text-white text-[11.5px] font-semibold flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-colors cursor-pointer shrink-0"
           >
             <span class="material-symbols-rounded text-[#C0C2B8] text-[14px]">arrow_back</span>
-            <span>Kembali ke Riwayat Sesi</span>
+            <span class="sm:hidden">Riwayat</span>
+            <span class="hidden sm:inline">Kembali ke Riwayat Sesi</span>
           </router-link>
 
           <!-- sep -->
-          <span class="text-[12px] text-[#52525B]">/</span>
+          <span class="hidden md:inline text-[12px] text-[#52525B] shrink-0">/</span>
 
           <!-- crumb: Peta Register Vokal dan Analisis Rentang Nada -->
-          <h1 class="text-[14px] xl:text-[15px] font-semibold text-white truncate">
+          <h1 class="hidden md:block text-[14px] xl:text-[15px] font-semibold text-white truncate">
             Peta Register Vokal dan Analisis Rentang Nada
           </h1>
 
           <!-- tag_mod: Pelacak Tessitura (bg #1F2818, border #2E3D1E, text #D5FF40) -->
-          <div class="h-[28px] px-3 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] items-center gap-1.5 hidden md:flex shrink-0">
+          <div class="h-[28px] px-3 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] items-center gap-1.5 hidden lg:flex whitespace-nowrap shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
             <span class="text-[11px] font-semibold text-[#D5FF40]">Pelacak Tessitura</span>
           </div>
@@ -374,9 +375,10 @@ onMounted(() => {
         <!-- Right: btn_st Uji Nada Baru di Studio (fill #D5FF40, text #191917) -->
         <router-link
           to="/studio"
-          class="h-[36px] px-4 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[12px] font-bold flex items-center gap-2 transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95 shrink-0"
+          class="h-[34px] sm:h-[36px] px-3 sm:px-4 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#191917] text-[11.5px] sm:text-[12px] font-bold flex items-center gap-1.5 sm:gap-2 whitespace-nowrap transition-[background-color,border-color,color,transform] cursor-pointer shadow-sm active:scale-95 shrink-0"
         >
-          <span>Uji Nada Baru di Studio</span>
+          <span class="sm:hidden">Studio</span>
+          <span class="hidden sm:inline">Uji Nada Baru di Studio</span>
           <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
         </router-link>
       </header>
@@ -387,20 +389,20 @@ onMounted(() => {
       <!-- ======================================================== -->
       <!-- 2. Continuum_Span_Card (Dynamic Real Database Span)       -->
       <!-- ======================================================== -->
-      <section class="w-full h-[124px] xl:h-[132px] bg-[#191917] border border-[#282824] rounded-[8px] p-4 xl:p-5 flex flex-col justify-between shrink-0 shadow-sm">
+      <section class="w-full min-h-[124px] lg:h-[124px] xl:h-[132px] bg-[#191917] border border-[#282824] rounded-[8px] p-3.5 sm:p-4 xl:p-5 flex flex-col justify-between gap-3 shrink-0 shadow-sm">
         <!-- sh: Header Row (hl + tag) -->
-        <div class="h-[24px] flex items-center justify-between">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5">
-            <span class="text-[14px] xl:text-[15px] font-semibold text-white">
+        <div class="min-h-[24px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
+            <span class="text-[13.5px] sm:text-[14px] xl:text-[15px] font-semibold text-white">
               Kontur Rentang Vokal Aktif: {{ lowestNote }} hingga {{ highestNote }}
             </span>
-            <span class="text-[11.5px] xl:text-[12px] text-[#A1A1AA]">
+            <span class="text-[11px] sm:text-[11.5px] xl:text-[12px] text-[#A1A1AA]">
               <span class="font-mono tabular-nums">{{ totalSemitones }}</span> semitone total, span frekuensi <span class="font-mono tabular-nums">{{ minFreqHz }}</span> hingga <span class="font-mono tabular-nums">{{ maxFreqHz }}</span> Hz
             </span>
           </div>
 
           <!-- tag: Surplus Semitone (fill #1F2818, stroke #2E3D1E, text #D5FF40) -->
-          <div class="h-[26px] px-3 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 shrink-0">
+          <div class="h-[26px] px-3 rounded-[4px] bg-[#1F2818] border border-[#2E3D1E] flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto shrink-0">
             <span class="material-symbols-rounded text-[#D5FF40] text-[13px]">bolt</span>
             <span class="text-[11px] font-semibold text-[#D5FF40]">
               Surplus {{ Math.max(1, totalSemitones - 15) }} Semitone Terbuka
@@ -408,8 +410,9 @@ onMounted(() => {
           </div>
         </div>
 
-        <!-- cr: Continuum Range 4 Segments Bar (Proportionate Realtime Registers) -->
-        <div class="w-full h-[52px] xl:h-[58px] flex items-stretch gap-2.5 xl:gap-3">
+        <!-- cr: Continuum Range 4 Segments Bar (Scrollable on Mobile) -->
+        <div class="w-full overflow-x-auto pb-1">
+          <div class="min-w-[680px] w-full h-[52px] xl:h-[58px] flex items-stretch gap-2.5 xl:gap-3">
           
           <!-- seg1: Register Dada -->
           <div
@@ -488,6 +491,7 @@ onMounted(() => {
             </span>
           </div>
 
+        </div>
         </div>
       </section>
 
@@ -697,22 +701,22 @@ onMounted(() => {
             <div
               v-for="row in milestoneRows"
               :key="row.id"
-              class="w-full h-[46px] xl:h-[48px] px-4 rounded-[6px] border flex items-center justify-between text-[12px] transition-colors"
+              class="w-full min-h-[46px] py-2 sm:py-0 sm:h-[46px] xl:h-[48px] px-3 sm:px-4 rounded-[6px] border flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-[12px] transition-colors"
               :class="row.highlight ?'bg-[#1F2818] border-[#2E3D1E]':'bg-[#131313] border-[#282824] hover:border-[#3E520A]'"
             >
-              <div class="flex items-center gap-3 sm:gap-4">
-                <span :class="row.highlight ? 'text-white font-semibold' : 'text-[#C0C2B8]'">
+              <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+                <span class="truncate" :class="row.highlight ? 'text-white font-semibold' : 'text-[#C0C2B8]'">
                   {{ row.date }} ({{ row.sessionLabel }})
                 </span>
-                <span class="w-[1px] h-3 bg-[#282824]"></span>
-                <span :class="row.highlight ? 'text-[#D5FF40] font-bold text-[12.5px] xl:text-[13px]' : 'text-white font-bold text-[12.5px] xl:text-[13px]'">
+                <span class="w-[1px] h-3 bg-[#282824] shrink-0"></span>
+                <span class="whitespace-nowrap shrink-0" :class="row.highlight ? 'text-[#D5FF40] font-bold text-[12.5px] xl:text-[13px]' : 'text-white font-bold text-[12.5px] xl:text-[13px]'">
                   {{ row.range }}
                 </span>
               </div>
-              <div class="flex items-center gap-3 sm:gap-4">
-                <span class="text-[#A1A1AA] text-[11.5px] font-medium hidden sm:inline">{{ row.semitones }}</span>
+              <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <span class="text-[#A1A1AA] text-[11.5px] font-medium hidden sm:inline whitespace-nowrap">{{ row.semitones }}</span>
                 <span
-                  class="h-[26px] px-3 rounded-[4px] border text-[10.5px] font-semibold flex items-center"
+                  class="h-[26px] px-2.5 sm:px-3 rounded-[4px] border text-[10.5px] font-semibold flex items-center whitespace-nowrap"
                   :class="row.highlight ? 'bg-[#191917] border-[#2E3D1E] text-[#D5FF40]' : 'bg-[#191917] border-[#282824] text-[#A1A1AA]'"
                 >
                   {{ row.badge }}

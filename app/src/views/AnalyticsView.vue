@@ -774,18 +774,18 @@ onUnmounted(() => {
       <!-- ======================================================== -->
       <template v-else>
       <!-- ======================================================== -->
-      <!-- 2. Hero_Row: FigCraft Exact (1376x78, Cardless Layout)   -->
+      <!-- 2. Hero_Row: Responsive Stack on Mobile/Tablet, Cardless Row on Desktop -->
       <!-- ======================================================== -->
-      <section class="w-full h-[78px] shrink-0 flex items-center justify-between">
+      <section class="w-full lg:h-[78px] shrink-0 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 lg:gap-0">
         
         <!-- KPI_Score (450x78) -->
-        <div class="flex-1 h-full flex flex-col justify-between py-1 pr-6">
-          <div class="flex items-center justify-between text-[11px]">
+        <div class="flex-1 lg:h-full flex flex-col justify-between gap-1.5 lg:gap-0 p-3 lg:py-1 lg:px-0 lg:pr-6 rounded-[8px] lg:rounded-none bg-[#141413] lg:bg-transparent border border-[#282824] lg:border-0">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
             <span class="text-[#A1A1AA] font-medium">Rata-rata Skor Konservatori</span>
-            <span class="text-[#D5FF40] font-semibold">{{ vocalFachType }}</span>
+            <span class="text-[#D5FF40] font-semibold whitespace-nowrap shrink-0">{{ vocalFachType }}</span>
           </div>
-          <div class="flex items-baseline gap-2.5">
-            <span class="text-[34px] sm:text-[38px] font-bold text-[#D5FF40] leading-none tracking-tight">
+          <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span class="text-[32px] sm:text-[38px] font-bold text-[#D5FF40] leading-none tracking-tight">
               {{ avgConservatoryScore > 0 ? avgConservatoryScore : '—' }}
             </span>
             <span class="text-[11px] text-[#A1A1AA]">
@@ -795,26 +795,26 @@ onUnmounted(() => {
         </div>
 
         <!-- div_1: 1x52 Hairline (#282824) -->
-        <div class="w-[1px] h-[52px] bg-[#282824] shrink-0 mx-2 hidden sm:block"></div>
+        <div class="w-[1px] h-[52px] bg-[#282824] shrink-0 mx-2 hidden lg:block"></div>
 
         <!-- KPI_Range (474x78) - Navigates to Screen_04 Peta Register Vokal -->
         <router-link
           to="/vocal-range"
-          class="flex-[1.1] h-full flex flex-col justify-between py-1 px-4 sm:px-6 hover:bg-[#1f2818]/30 rounded-[6px] transition-colors cursor-pointer group"
+          class="flex-[1.1] lg:h-full flex flex-col justify-between gap-1 lg:gap-0 p-3 lg:py-1 lg:px-6 rounded-[8px] lg:rounded-[6px] bg-[#141413] lg:bg-transparent border border-[#282824] lg:border-0 hover:bg-[#1f2818]/30 transition-colors cursor-pointer group"
           title="Buka Peta Register Vokal dan Analisis Rentang Nada"
         >
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-[#A1A1AA] group-hover:text-white font-medium transition-colors flex items-center gap-1.5">
-              <span>Pertumbuhan Rentang Vokal</span>
-              <span class="material-symbols-rounded text-[14px] opacity-0 group-hover:opacity-100 transition-opacity text-[#D5FF40]">arrow_forward</span>
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-[#A1A1AA] group-hover:text-white font-medium transition-colors flex items-center gap-1.5 min-w-0">
+              <span class="truncate">Pertumbuhan Rentang Vokal</span>
+              <span class="material-symbols-rounded text-[14px] opacity-0 group-hover:opacity-100 transition-opacity text-[#D5FF40] shrink-0">arrow_forward</span>
             </span>
-            <span class="text-[#D5FF40] font-semibold">{{ rangeInfo.expansion }}</span>
+            <span class="text-[#D5FF40] font-semibold whitespace-nowrap shrink-0">{{ rangeInfo.expansion }}</span>
           </div>
-          <div class="flex items-baseline justify-between mt-0.5">
+          <div class="flex items-baseline justify-between gap-2 mt-0.5">
             <span class="text-[14px] sm:text-[15px] font-semibold text-white truncate group-hover:text-[#D5FF40] transition-colors">
               {{ rangeInfo.span }}
             </span>
-            <span class="text-[10.5px] text-[#A1A1AA] ml-2 shrink-0">
+            <span class="text-[10.5px] text-[#A1A1AA] shrink-0">
               {{ rangeInfo.tessitura }}
             </span>
           </div>
@@ -828,22 +828,22 @@ onUnmounted(() => {
         </router-link>
 
         <!-- div_2: 1x52 Hairline (#282824) -->
-        <div class="w-[1px] h-[52px] bg-[#282824] shrink-0 mx-2 hidden sm:block"></div>
+        <div class="w-[1px] h-[52px] bg-[#282824] shrink-0 mx-2 hidden lg:block"></div>
 
         <!-- KPI_Streak (450x78) - Opens Screen_09_Milestone_Celebration -->
         <button
           type="button"
           data-testid="kpi-streak-trigger"
           @click="showMilestoneModal = true"
-          class="flex-1 h-full flex flex-col justify-between py-1 pl-4 sm:pl-6 text-left hover:bg-[#1f2818]/30 rounded-[6px] transition-colors cursor-pointer group"
+          class="flex-1 lg:h-full flex flex-col justify-between gap-1.5 lg:gap-0 p-3 lg:py-1 lg:px-0 lg:pl-6 text-left rounded-[8px] lg:rounded-[6px] bg-[#141413] lg:bg-transparent border border-[#282824] lg:border-0 hover:bg-[#1f2818]/30 transition-colors cursor-pointer group"
           title="Lihat Pencapaian Konsistensi dan Hadiah Harian"
         >
           <div class="flex items-center justify-between text-[11px] w-full">
             <span class="text-[#A1A1AA] group-hover:text-white font-medium transition-colors">Konsistensi Latihan</span>
             <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">local_fire_department</span>
           </div>
-          <div class="flex items-baseline gap-2.5">
-            <span class="text-[28px] sm:text-[32px] font-bold text-white leading-none tracking-tight group-hover:text-[#D5FF40] transition-colors">
+          <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span class="text-[26px] sm:text-[32px] font-bold text-white leading-none tracking-tight group-hover:text-[#D5FF40] transition-colors">
               {{ practiceStreakDays }} Hari
             </span>
             <span class="text-[11px] text-[#A1A1AA]">
@@ -860,18 +860,18 @@ onUnmounted(() => {
       <!-- ======================================================== -->
       <!-- 3. Workstage_Row: FigCraft Exact (1376x345, gap 24)      -->
       <!-- ======================================================== -->
-      <section class="w-full flex-1 flex flex-col xl:flex-row items-stretch gap-6 min-h-0 overflow-hidden">
+      <section class="w-full flex-1 flex flex-col xl:flex-row items-stretch gap-6 min-h-0 overflow-visible xl:overflow-hidden">
         
         <!-- Left: Trend_Chart_Area (867x345, Cardless Outer, Curve_Canvas is the Card) -->
-        <div class="flex-[1.9] flex flex-col justify-between min-h-0 overflow-hidden">
+        <div class="flex-[1.9] flex flex-col justify-between min-h-0 overflow-visible xl:overflow-hidden">
           <!-- Head (867x40) -->
-          <div class="flex items-center justify-between pb-2 shrink-0">
-            <div class="flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 shrink-0">
+            <div class="flex flex-col min-w-0">
               <h2 class="text-[13.5px] font-semibold text-white">Kurva Tren Perkembangan Sesi Latihan</h2>
               <p class="text-[10px] text-[#A1A1AA]">Evolusi skor total dan akurasi intonasi vokal per rekaman realtime</p>
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
               <!-- leg: Skor Total Sesi -->
               <div class="flex items-center gap-1.5 text-[10.5px] text-[#D5FF40]">
                 <span class="w-[7px] h-[7px] bg-[#D5FF40] rounded-[1px]"></span>
@@ -917,7 +917,7 @@ onUnmounted(() => {
           </div>
 
           <!-- Curve_Canvas: The Card (867x275, fill #191917, stroke #282824) -->
-          <div class="relative w-full flex-1 min-h-0 bg-[#191917] border border-[#282824] rounded-[6px] p-3 flex flex-col justify-between overflow-hidden shadow-inner">
+          <div class="relative w-full h-[220px] sm:h-[260px] xl:h-auto xl:flex-1 xl:min-h-0 bg-[#191917] border border-[#282824] rounded-[6px] p-3 flex flex-col justify-between overflow-hidden shadow-inner">
             <svg
               v-if="chartData.length > 0"
               class="w-full h-full overflow-visible"
@@ -1069,8 +1069,8 @@ onUnmounted(() => {
       <section class="w-full flex-1 min-h-[220px] flex flex-col min-h-0 overflow-hidden">
         
         <!-- Top: Riwayat Arsip Rekaman Sesi Vokal & Kosongkan Riwayat Action -->
-        <div class="flex items-center justify-between pb-2 shrink-0">
-          <div class="flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 shrink-0">
+          <div class="flex flex-col min-w-0">
             <!-- Exact FigCraft: No badge pill! -->
             <h2 class="text-[13.5px] font-semibold text-white">Riwayat Arsip Rekaman Sesi Vokal</h2>
             <p class="text-[10px] text-[#A1A1AA]">Telemetri 5 pilar dan rekaman audio tersimpan persisten di database cloud</p>
@@ -1081,7 +1081,7 @@ onUnmounted(() => {
             v-if="sessionsLedger.length > 0"
             type="button"
             @click="showClearModal = true"
-            class="h-[30px] px-3.5 rounded-[5px] bg-[#131313] hover:bg-[#240A0A] border border-[#282824] hover:border-[#EF4444] text-[#C4C7BA] hover:text-[#EF4444] text-[10.5px] font-medium flex items-center gap-2 cursor-pointer transition-colors"
+            class="h-[30px] px-3.5 rounded-[5px] bg-[#131313] hover:bg-[#240A0A] border border-[#282824] hover:border-[#EF4444] text-[#C4C7BA] hover:text-[#EF4444] text-[10.5px] font-medium flex items-center gap-2 whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer transition-colors"
           >
             <span class="material-symbols-rounded text-[13px]">delete</span>
             <span>Kosongkan Riwayat</span>

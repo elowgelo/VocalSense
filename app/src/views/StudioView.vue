@@ -874,15 +874,15 @@
       <!-- ======================================================== -->
       <!-- 3B. SOLFEGGIO CATALOG (Fills Viewport, Zero Empty Space) -->
       <!-- ======================================================== -->
-      <div v-else-if="studioMode === 'solfeggio'" class="flex-1 min-h-0 w-full flex flex-col justify-start gap-3 sm:gap-4 rounded-[8px] bg-[#141413] border border-[#282824] p-4 sm:py-4 sm:px-6 lg:px-8 shadow-sm overflow-hidden">
-        <!-- C_Hdr (Height: 46px, FigCraft Exact) -->
-        <div class="h-[46px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#282824]/60 shrink-0">
+      <div v-else-if="studioMode === 'solfeggio'" class="flex-1 min-h-0 w-full flex flex-col justify-start gap-3 sm:gap-4 rounded-[8px] bg-[#141413] border border-[#282824] p-4 sm:py-4 sm:px-6 lg:px-8 shadow-sm overflow-visible lg:overflow-hidden">
+        <!-- C_Hdr -->
+        <div class="min-h-[46px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-[#282824]/60 shrink-0">
           <div>
             <h2 class="text-base sm:text-[18px] font-bold text-white tracking-tight">Katalog Latihan Solfeggio</h2>
             <p class="text-xs text-[#8E8E93] mt-0.5">Pilih modul latihan intonasi dan pendengaran auditori metode Listen-then-Sing.</p>
           </div>
           <!-- Filter Pills -->
-          <div class="flex items-center gap-1.5 text-xs font-semibold self-start sm:self-auto">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold self-start sm:self-auto">
             <button
               type="button"
               @click="selectedFilter = 'Semua'"
