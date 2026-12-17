@@ -3086,6 +3086,7 @@ let lastMidiTracked = null;
 let silenceFrameCount = 0;
 let pendingNoteBuffer = null;
 let pendingNoteFrames = 0;
+let pendingNoteStartSec = 0;
 let activeNoteBlock = null;
 
 function processPitchFrame() {
@@ -3141,13 +3142,13 @@ function processPitchFrame() {
   }
 
   // Noise Gate check: Hanya proses jika sinyal vokal berada di atas ambang batas (default -40 dBFS)
-  const isAboveGate = dbfs >= micNoiseGateDbfs.value && rms >= 0.007;
+  const isAboveGate = dbfs >= micNoiseGateDbfs.value && rms >= 0.004;
 
   const now = frameNow;
 
   if (isAboveGate) {
-    // Ambil pitch dengan ambang kejelasan harmonik 0.65
-    const pitch = detectPitch(buffer, audioContext.sampleRate, 0.65);
+    // Ambil pitch dengan ambang kejelasan harmonik 0.52 agar vokal bernapas/lembut tidak putus-putus
+    const pitch = detectPitch(buffer, audioContext.sampleRate, 0.52);
     if (pitch >= 75 && pitch <= 1150) {
       silenceFrameCount = 0;
       consecutiveSilenceFrames = 0;
@@ -3212,7 +3213,7 @@ function processPitchFrame() {
 
         const currentSec = currentElapsedSec.value;
 
-        // Jika suara vokal terus berlanjut pada nada yang sama, pertahankan balok aktif
+        // Jika suara vokal terus berlanjut pada nada yang sama, pertahankan balok aktif (reactive proxy)
         if (activeNoteBlock && activeNoteBlock.midiNote === noteInfo.midiNote) {
           activeNoteBlock.duration = Math.max(0.08, currentSec - activeNoteBlock.startTime);
           activeNoteBlock.cents = noteInfo.cents;
@@ -3220,10 +3221,10 @@ function processPitchFrame() {
           pendingNoteBuffer = null;
           pendingNoteFrames = 0;
         } else {
-          // Cek apakah balok terakhir bernada sama dan baru saja jeda sangat singkat (<= 0.18s) -> sambung ulang agar tidak pecah jadi kotak kecil
+          // Cek apakah balok terakhir bernada sama dan baru saja jeda singkat (<= 0.28s) -> sambung ulang agar mulus
           const lastBlock = detectedNotesList.value[detectedNotesList.value.length - 1];
           const lastEnd = lastBlock ? (lastBlock.startTime + lastBlock.duration) : -1;
-          if (!activeNoteBlock && lastBlock && lastBlock.midiNote === noteInfo.midiNote && (currentSec - lastEnd) <= 0.18) {
+          if (!activeNoteBlock && lastBlock && lastBlock.midiNote === noteInfo.midiNote && (currentSec - lastEnd) <= 0.28) {
             activeNoteBlock = lastBlock;
             activeNoteBlock.duration = Math.max(0.08, currentSec - activeNoteBlock.startTime);
             activeNoteBlock.cents = noteInfo.cents;
@@ -3231,32 +3232,33 @@ function processPitchFrame() {
             pendingNoteBuffer = null;
             pendingNoteFrames = 0;
           } else if (pendingNoteBuffer === noteInfo.midiNote) {
-            // Debounce 5 frame (~85ms) untuk menyaring glissando/slide semiton singkat dan konsonan
+            // Debounce 3 frame (~50ms): responsif tapi tetap menyaring glitch 1-2 frame
             pendingNoteFrames++;
-            if (pendingNoteFrames >= 5) {
+            if (pendingNoteFrames >= 3) {
               let prevEndTime = 0;
               if (activeNoteBlock) {
-                activeNoteBlock.duration = Math.max(0.08, currentSec - activeNoteBlock.startTime);
+                activeNoteBlock.duration = Math.max(0.08, pendingNoteStartSec - activeNoteBlock.startTime);
                 activeNoteBlock.w = (activeNoteBlock.duration / (totalBarsCount.value * 3.0)) * 100;
-                // Buang balok micro-glitch (< 0.09s) agar tidak menumpuk di piano roll
-                if (activeNoteBlock.duration < 0.09 && detectedNotesList.value[detectedNotesList.value.length - 1] === activeNoteBlock) {
+                // Buang balok micro-glitch (< 0.08s) agar tidak menumpuk di piano roll
+                if (activeNoteBlock.duration < 0.08 && detectedNotesList.value[detectedNotesList.value.length - 1] === activeNoteBlock) {
                   detectedNotesList.value.pop();
                 } else {
                   prevEndTime = activeNoteBlock.startTime + activeNoteBlock.duration;
                 }
               }
-              const nextStart = Math.max(prevEndTime, currentSec);
-              const newBlock = {
+              const nextStart = Math.max(prevEndTime, pendingNoteStartSec);
+              const initDur = Math.max(0.08, currentSec - nextStart);
+              detectedNotesList.value.push({
                 startTime: nextStart,
-                duration: 0.09,
+                duration: initDur,
                 midiNote: noteInfo.midiNote,
                 note: fullNoteName,
                 cents: noteInfo.cents,
                 x: (nextStart / (totalBarsCount.value * 3.0)) * 100,
-                w: 0.5
-              };
-              detectedNotesList.value.push(newBlock);
-              activeNoteBlock = newBlock;
+                w: (initDur / (totalBarsCount.value * 3.0)) * 100
+              });
+              // Ambil referensi reactive proxy dari array agar update durasi live langsung me-render mulus di Vue
+              activeNoteBlock = detectedNotesList.value[detectedNotesList.value.length - 1];
 
               pendingNoteBuffer = null;
               pendingNoteFrames = 0;
@@ -3264,6 +3266,7 @@ function processPitchFrame() {
           } else {
             pendingNoteBuffer = noteInfo.midiNote;
             pendingNoteFrames = 1;
+            pendingNoteStartSec = currentSec;
           }
         }
       }
@@ -3279,8 +3282,11 @@ function processPitchFrame() {
 
 function handleSilence(now = performance.now()) {
   silenceFrameCount++;
-  pendingNoteBuffer = null;
-  pendingNoteFrames = 0;
+  // Jangan langsung hapus pendingNote saat dropout 1-2 frame agar blok nada tidak nyendat-nyendat
+  if (silenceFrameCount >= 3) {
+    pendingNoteBuffer = null;
+    pendingNoteFrames = 0;
+  }
 
   if (consecutiveSilenceFrames < 2) {
     consecutiveSilenceFrames++;
@@ -3296,12 +3302,12 @@ function handleSilence(now = performance.now()) {
     drawPitchStabilityScope();
   }
 
-  // Toleransi hening 8 frame (~135ms) agar konsonan atau micro-dropout tidak memotong nada sustain menjadi potongan pendek
-  if (silenceFrameCount >= 8) {
+  // Toleransi hening 12 frame (~200ms) agar konsonan atau micro-dropout tidak memotong nada sustain
+  if (silenceFrameCount >= 12) {
     if (activeNoteBlock) {
       activeNoteBlock.duration = Math.max(0.08, currentElapsedSec.value - activeNoteBlock.startTime);
       activeNoteBlock.w = (activeNoteBlock.duration / (totalBarsCount.value * 3.0)) * 100;
-      if (activeNoteBlock.duration < 0.09 && detectedNotesList.value[detectedNotesList.value.length - 1] === activeNoteBlock) {
+      if (activeNoteBlock.duration < 0.08 && detectedNotesList.value[detectedNotesList.value.length - 1] === activeNoteBlock) {
         detectedNotesList.value.pop();
       }
       activeNoteBlock = null;
