@@ -752,7 +752,7 @@
                 @click="openConfirmationModal"
                 class="flex-1 h-9 px-3.5 rounded-[6px] bg-[#D5FF40] hover:bg-[#c6f030] text-[#0F0F0F] text-xs font-semibold flex items-center justify-center gap-1.5 transition-[background-color,border-color,color,transform] active:scale-95 cursor-pointer shadow-sm"
               >
-                <span>Lanjut ke Evaluasi AI</span>
+                <span>Evaluasi</span>
                 <span class="material-symbols-rounded text-[16px]">arrow_forward</span>
               </button>
             </div>
@@ -1407,19 +1407,12 @@
           </button>
           <button
             type="button"
-            class="h-8 px-3.5 rounded-[4px] bg-[#191917] hover:bg-[#242422] border border-[#3E520A] text-[#D5FF40] text-xs font-semibold cursor-pointer transition-colors"
-            @click="confirmWithoutTrim"
-          >
-            Lanjut Tanpa Memotong
-          </button>
-          <button
-            type="button"
-            :disabled="!!trimDurationError || !trimAudioBuffer"
+            :disabled="!!trimDurationError"
             class="h-8 px-4 rounded-[4px] text-xs font-semibold transition-colors shadow-sm flex items-center gap-1.5"
-            :class="trimDurationError || !trimAudioBuffer ? 'bg-[#282824] text-[#A1A1AA] cursor-not-allowed' : 'bg-[#D5FF40] hover:bg-[#c6f030] text-[#0F0F0F] cursor-pointer active:scale-95'"
+            :class="trimDurationError ? 'bg-[#282824] text-[#A1A1AA] cursor-not-allowed' : 'bg-[#D5FF40] hover:bg-[#c6f030] text-[#0F0F0F] cursor-pointer active:scale-95'"
             @click="confirmWithTrim"
           >
-            <span>Simpan Pemangkasan dan Mulai Evaluasi</span>
+            <span>Simpan</span>
             <span class="material-symbols-rounded text-[16px]">arrow_forward</span>
           </button>
         </div>
@@ -2647,7 +2640,11 @@ async function confirmWithoutTrim() {
 }
 
 async function confirmWithTrim() {
-  if (trimDurationError.value || !trimAudioBuffer) return;
+  if (trimDurationError.value) return;
+  if (!trimAudioBuffer) {
+    await confirmWithoutTrim();
+    return;
+  }
   stopTrimPreview();
   showConfirmAnalysisModal.value = false;
   const startS = trimStartSec.value;

@@ -696,16 +696,16 @@
               class="flex-1 h-full bg-[#0F0F0F] relative overflow-hidden cursor-pointer"
               @click="handleCanvasSeek"
             >
-              <!-- 16 Horizontal Lane Lines (6.25% height each) -->
+              <!-- Dynamic Horizontal Lane Lines -->
               <div
                 v-for="(k, idx) in activeKeys16"
                 :key="'lane-' + idx"
                 class="absolute left-0 right-0 border-b border-[#1E1E1B]"
                 :class="k.isBlack ? 'bg-[#141412]/60' : 'bg-[#0F0F0D]'"
-                :style="{ top: `${idx * 6.25}%`, height: '6.25%' }"
+                :style="{ top: `${idx * laneHeightPct}%`, height: `${laneHeightPct}%` }"
               ></div>
 
-              <!-- Vertical Measure Grid Lines (every 60px) -->
+              <!-- Vertical Measure Grid Lines -->
               <div class="absolute inset-0 flex justify-between pointer-events-none">
                 <div
                   v-for="b in 14"
@@ -715,26 +715,31 @@
                 ></div>
               </div>
 
-              <!-- Real Dynamic Note Blobs from Session -->
+              <!-- Real Dynamic Note Blobs from Session (Proportional Duration, Non-Overlapping) -->
               <div
                 v-for="blob in dynamicNoteBlobs"
                 :key="blob.id"
-                class="absolute rounded-[3px] flex items-center justify-between px-2 text-[9.5px] font-bold shadow-sm transition-[width,left,transform,background-color,border-color] duration-150 select-none cursor-pointer"
+                class="absolute rounded-[3px] flex items-center justify-between px-1.5 text-[9.5px] font-bold shadow-sm transition-[width,left,transform,background-color,border-color] duration-150 select-none cursor-pointer overflow-hidden"
                 :class="[
-                  blob.cents < -15 ? 'bg-[#F49E0B] text-[#0F0F0F] ring-1 ring-white' : (blob.cents > 15 ? 'bg-[#EE4444] text-[#0F0F0F]' : 'bg-[#D4FF40] text-[#0F0F0F]'),
-                  isBlobActive(blob) ?'ring-2 ring-white scale-102 z-20':'z-10'
+                  blob.cents < -15 ? 'bg-[#F49E0B] text-[#0F0F0F] ring-1 ring-white/80' : (blob.cents > 15 ? 'bg-[#EE4444] text-[#0F0F0F]' : 'bg-[#D4FF40] text-[#0F0F0F]'),
+                  isBlobActive(blob) ? 'ring-2 ring-white scale-[1.02] z-20' : 'z-10'
                 ]"
                 :style="{
-                  left: `${(blob.start / Math.max(1, totalDuration)) * 100}%`,
-                  top: `calc(${getBlobRow(blob) * 6.25}% + 1.5px)`,
-                  width: `${Math.max(48, (blob.dur / Math.max(1, totalDuration)) * 100)}%`,
-                  maxWidth: '240px',
-                  height: 'calc(6.25% - 3px)'
+                  left: `${blob.leftPct}%`,
+                  top: `calc(${getBlobRow(blob) * laneHeightPct}% + 2px)`,
+                  width: `${blob.widthPct}%`,
+                  minWidth: '8px',
+                  height: `calc(${laneHeightPct}% - 4px)`
                 }"
+                :title="`${blob.note} (${blob.register}) • ${blob.cents >= 0 ? '+' : ''}${blob.cents.toFixed(1)}c • ${blob.start.toFixed(2)}s (${blob.dur.toFixed(2)}s)`"
                 @click.stop="seekToTime(blob.start)"
               >
-                <span class="truncate">{{ blob.note }} ({{ blob.register }})</span>
-                <span class="text-[8.5px] opacity-90 ml-1 shrink-0">{{ blob.cents >= 0 ? '+' : '' }}{{ blob.cents.toFixed(1) }}c</span>
+                <span v-if="blob.widthPct >= 4" class="truncate leading-none">
+                  {{ blob.widthPct >= 11 ? `${blob.note} (${blob.register})` : blob.note }}
+                </span>
+                <span v-if="blob.widthPct >= 8" class="text-[8.5px] opacity-90 ml-1 shrink-0 leading-none">
+                  {{ blob.cents >= 0 ? '+' : '' }}{{ blob.cents.toFixed(1) }}c
+                </span>
               </div>
 
               <!-- Laser Scrubber Playhead -->
@@ -1465,7 +1470,7 @@ const radarPolygonPoints = computed(() => {
   };
 });
 
-// Adaptive Chromatic Keys (16 keys dynamically centered around actual sung notes)
+// Adaptive Chromatic Keys dynamically sized to the actual sung vocal range (+padding)
 const activeKeys16 = computed(() => {
   let rawMidis = [];
   let rawList = [];
@@ -1478,7 +1483,9 @@ const activeKeys16 = computed(() => {
     } catch {}
   }
   if (rawList.length > 0) {
-    rawMidis = rawList.map(n => n.midi != null ? Number(n.midi) : noteNameToMidi(n.note)).filter(m => m > 0);
+    rawMidis = rawList
+      .map(n => (n.midiNote != null ? Number(n.midiNote) : (n.midi != null ? Number(n.midi) : noteNameToMidi(n.note))))
+      .filter(m => m > 0);
   }
   if (reportData.value.notes_detected) {
     const parts = String(reportData.value.notes_detected).split(/[,•\s]+/).filter(Boolean);
@@ -1488,30 +1495,30 @@ const activeKeys16 = computed(() => {
     });
   }
 
-  let centerMidi = 60; // C4 default
+  let minMidi = 53; // F3 default
+  let maxMidi = 68; // G#4 default
   if (rawMidis.length > 0) {
     const minM = Math.min(...rawMidis);
     const maxM = Math.max(...rawMidis);
-    centerMidi = Math.round((minM + maxM) / 2);
+    minMidi = Math.max(21, minM - 2);
+    maxMidi = Math.min(96, maxM + 2);
+    // Keep at least 10 semitones visible for comfortable vertical proportion, capped at 26
+    while (maxMidi - minMidi + 1 < 10) {
+      if (maxMidi < 96) maxMidi++;
+      if (maxMidi - minMidi + 1 < 10 && minMidi > 21) minMidi--;
+    }
+    if (maxMidi - minMidi + 1 > 26) {
+      const center = Math.round((minM + maxM) / 2);
+      minMidi = Math.max(21, center - 12);
+      maxMidi = Math.min(96, minMidi + 25);
+    }
   } else {
     const range = tessituraRangeLabel.value.toUpperCase();
+    let centerMidi = 60;
     if (range.includes('2')) centerMidi = 46;
     else if (range.includes('5') || range.includes('6')) centerMidi = 74;
-  }
-
-  let maxMidi = Math.min(96, Math.max(45, centerMidi + 7));
-  let minMidi = maxMidi - 15;
-  if (rawMidis.length > 0) {
-    const minM = Math.min(...rawMidis);
-    const maxM = Math.max(...rawMidis);
-    if (maxM > maxMidi) {
-      maxMidi = Math.min(96, maxM + 1);
-      minMidi = maxMidi - 15;
-    }
-    if (minM < minMidi) {
-      minMidi = Math.max(21, minM - 1);
-      maxMidi = minMidi + 15;
-    }
+    maxMidi = Math.min(96, Math.max(45, centerMidi + 6));
+    minMidi = maxMidi - 11;
   }
 
   const keys = [];
@@ -1530,14 +1537,17 @@ const activeKeys16 = computed(() => {
   return keys;
 });
 
+const laneHeightPct = computed(() => 100 / Math.max(1, activeKeys16.value.length));
+
 function getBlobRow(blob) {
   const keys = activeKeys16.value;
   const maxMidi = keys[0]?.midi || 72;
+  const maxRow = Math.max(0, keys.length - 1);
   const midi = blob.midi != null ? blob.midi : noteNameToMidi(blob.note);
-  return Math.max(0, Math.min(15, maxMidi - midi));
+  return Math.max(0, Math.min(maxRow, maxMidi - midi));
 }
 
-// Dynamic Note Blobs from Real Session Data or Tessitura
+// Dynamic Note Blobs from Real Session Data (Proportional Width & Overlap-Free per Row)
 const dynamicNoteBlobs = computed(() => {
   let rawList = [];
   if (Array.isArray(reportData.value.notes) && reportData.value.notes.length > 0) {
@@ -1549,17 +1559,28 @@ const dynamicNoteBlobs = computed(() => {
     } catch {}
   }
 
-  const dur = Math.max(1, totalDuration.value);
+  const dur = Math.max(0.5, totalDuration.value);
   const keys = activeKeys16.value;
   const maxMidi = keys[0]?.midi || 72;
+  const maxRow = Math.max(0, keys.length - 1);
 
-  if (rawList.length > 0) {
-    return rawList.map((n, i) => {
-      const start = Number(n.startTime != null ? n.startTime : (n.start != null ? n.start : (i * (dur / Math.max(1, rawList.length)))));
-      const nDur = Number(n.duration != null ? n.duration : (n.dur != null ? n.dur : 1.2));
+  if (rawList.length === 0) return [];
+
+  const normalized = rawList
+    .map((n, i) => {
+      const start = Math.max(
+        0,
+        Number(n.startTime != null ? n.startTime : (n.start != null ? n.start : (i * (dur / Math.max(1, rawList.length)))))
+      );
+      const nDur = Math.max(
+        0.08,
+        Number(n.duration != null ? n.duration : (n.dur != null ? n.dur : 0.4))
+      );
       const midi = n.midiNote != null ? Number(n.midiNote) : (n.midi != null ? Number(n.midi) : (n.note ? noteNameToMidi(n.note) : 60));
-      const rowIdx = Math.max(0, Math.min(15, maxMidi - midi));
+      const rowIdx = Math.max(0, Math.min(maxRow, maxMidi - midi));
       const cents = n.cents != null ? Number(n.cents) : 0;
+      const leftPct = Math.min(98.5, Math.max(0, (start / dur) * 100));
+      const rawWidthPct = Math.min(100 - leftPct, Math.max(1.2, (nDur / dur) * 100));
       return {
         id: `blob-${i}`,
         note: n.note || midiToNoteName(midi),
@@ -1568,12 +1589,27 @@ const dynamicNoteBlobs = computed(() => {
         start,
         dur: nDur,
         cents,
-        register: n.register || (midi >= 67 ? 'Mixed' : 'Chest')
+        leftPct,
+        widthPct: rawWidthPct,
+        register: n.register || (midi >= 67 ? 'Mixed' : 'Chest'),
       };
-    });
+    })
+    .sort((a, b) => a.start - b.start);
+
+  // Prevent horizontal overlap between consecutive notes on the exact same pitch row
+  const lastByRow = new Map();
+  for (const blob of normalized) {
+    const prev = lastByRow.get(blob.rowIdx);
+    if (prev) {
+      const gapPct = 0.35;
+      if (prev.leftPct + prev.widthPct > blob.leftPct - gapPct) {
+        prev.widthPct = Math.max(0.8, blob.leftPct - prev.leftPct - gapPct);
+      }
+    }
+    lastByRow.set(blob.rowIdx, blob);
   }
 
-  return [];
+  return normalized;
 });
 
 // Dynamic Anomalies List
@@ -2032,17 +2068,45 @@ async function loadSession() {
   isErrorState.value = false;
   isCloudVerified.value = false;
 
-  // When visiting /report without session_id/id parameter, check vs_last_report first
+  // When visiting /report without session_id/id parameter, fetch the latest cloud report first
+  // so opening /report from a different browser or device automatically stays in sync.
   if (!qId) {
+    try {
+      const list = await api.getReports();
+      const reports = Array.isArray(list) ? list : (list?.reports || []);
+      if (reports.length > 0 && reports[0]?.id != null) {
+        let latest = reports[0];
+        try {
+          const full = await api.getReport(latest.id);
+          if (full && (full.id != null || full.overall_score != null)) {
+            latest = full;
+          }
+        } catch {}
+        reportData.value = latest;
+        sessionId.value = String(latest.id);
+        hasSessionData.value = true;
+        isCloudVerified.value = true;
+        try {
+          localStorage.setItem('vs_last_report', JSON.stringify(latest));
+        } catch {}
+        await initRealAudio();
+        return;
+      }
+    } catch (err) {
+      console.warn('[VocalSense] Cloud latest report fetch failed, falling back to local cache:', err);
+    }
+
     const raw = localStorage.getItem('vs_last_report');
     if (raw) {
       try {
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.id != null || parsed.overall_score != null)) {
+        const matchesUser = !parsed?.user_id || !user.value?.id || String(parsed.user_id) === String(user.value.id);
+        if (matchesUser && parsed && (parsed.id != null || parsed.overall_score != null)) {
           reportData.value = parsed;
           sessionId.value = String(parsed.id || '01');
           hasSessionData.value = true;
           isCloudVerified.value = !!parsed.id && !String(parsed.id).startsWith('local_');
+          await initRealAudio();
           return;
         }
       } catch {}
