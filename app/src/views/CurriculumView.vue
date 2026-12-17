@@ -284,38 +284,113 @@ function stopAudioDemo() {
 // -------------------------------------------------------------
 const userQuery = ref('');
 const chatContainer = ref(null);
+let nextMsgId = 2;
 const coachMessages = ref([
   {
+    id: 1,
     role: 'ai',
     text: 'Halo, saya Maestro AI. Berdasarkan rekaman telemetri akustik Anda, saya siap memandu teknik vokal dan menjawab pertanyaan seputar latihan harian.'
   }
 ]);
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function formatInlineMarkdown(escapedLine) {
+  return escapedLine
+    .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-white/[0.08] font-mono text-[10.5px] text-[#D5FF40]">$1</code>')
+    .replace(/\*\*\*([^*]+?)\*\*\*/g, '<strong class="font-semibold italic text-white">$1</strong>')
+    .replace(/\*\*([^*]+?)\*\*/g, '<strong class="font-semibold text-white">$1</strong>')
+    .replace(/__([^_]+?)__/g, '<strong class="font-semibold text-white">$1</strong>')
+    .replace(/(^|[\s(])\*([^*\s](?:[^*]*?[^*\s])?)\*(?=[\s).,!?:;]|$)/g, '$1<em class="italic text-[#F4F4F5]">$2</em>')
+    .replace(/(^|[\s(])_([^_\s](?:[^_]*?[^_\s])?)_(?=[\s).,!?:;]|$)/g, '$1<em class="italic text-[#F4F4F5]">$2</em>');
+}
+
+function formatCoachMarkdown(rawText) {
+  const escaped = escapeHtml(rawText).replace(/\r\n/g, '\n');
+  const lines = escaped.split('\n');
+  const htmlParts = [];
+
+  for (const rawLine of lines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) {
+      if (htmlParts.length > 0 && !htmlParts[htmlParts.length - 1].includes('chat-spacer')) {
+        htmlParts.push('<div class="chat-spacer h-1.5"></div>');
+      }
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+      htmlParts.push('<hr class="my-2 border-white/[0.1]" />');
+      continue;
+    }
+
+    const headingMatch = trimmed.match(/^#{1,4}\s+(.+)$/);
+    if (headingMatch) {
+      htmlParts.push(
+        `<div class="font-semibold text-white text-[12px] mt-2 first:mt-0 mb-0.5">${formatInlineMarkdown(headingMatch[1])}</div>`
+      );
+      continue;
+    }
+
+    const bulletMatch = trimmed.match(/^[-*•]\s+(.+)$/);
+    if (bulletMatch) {
+      htmlParts.push(
+        `<div class="flex items-start gap-1.5 pl-1 my-0.5"><span class="text-[#D5FF40] shrink-0 leading-relaxed">&bull;</span><span class="min-w-0 leading-relaxed">${formatInlineMarkdown(bulletMatch[1])}</span></div>`
+      );
+      continue;
+    }
+
+    const numberedMatch = trimmed.match(/^(\d+)\.\s+(.+)$/);
+    if (numberedMatch) {
+      htmlParts.push(
+        `<div class="flex items-start gap-1.5 pl-0.5 my-0.5"><span class="font-mono text-[#D5FF40] font-semibold shrink-0 leading-relaxed">${numberedMatch[1]}.</span><span class="min-w-0 leading-relaxed">${formatInlineMarkdown(numberedMatch[2])}</span></div>`
+      );
+      continue;
+    }
+
+    htmlParts.push(`<p class="leading-relaxed">${formatInlineMarkdown(trimmed)}</p>`);
+  }
+
+  return htmlParts.join('');
+}
+
 async function scrollChatToBottom() {
   await nextTick();
   if (chatContainer.value) {
-    chatContainer.value.scrollTop = chatContainer.value.scrollHeight;
+    chatContainer.value.scrollTo({
+      top: chatContainer.value.scrollHeight,
+      behavior: 'smooth',
+    });
   }
 }
 
 async function askQuestion(q) {
   if (!q || !q.trim() || isChatLoading.value) return;
   const questionText = q.trim();
-  coachMessages.value.push({ role: 'user', text: questionText });
+  coachMessages.value.push({ id: nextMsgId++, role: 'user', text: questionText });
   userQuery.value = '';
   scrollChatToBottom();
 
   isChatLoading.value = true;
+  scrollChatToBottom();
   try {
     const res = await api.chatWithMaestro(questionText);
     if (res && res.reply) {
-      coachMessages.value.push({ role: 'ai', text: res.reply });
+      coachMessages.value.push({ id: nextMsgId++, role: 'ai', text: res.reply });
     } else {
-      coachMessages.value.push({ role: 'ai', text: 'Maestro AI telah menerima pertanyaan Anda, namun respon tidak tersedia.' });
+      coachMessages.value.push({ id: nextMsgId++, role: 'ai', text: 'Maestro AI telah menerima pertanyaan Anda, namun respon tidak tersedia.' });
     }
   } catch (err) {
     console.warn('[VocalSense] Chat error:', err);
     coachMessages.value.push({
+      id: nextMsgId++,
       role: 'ai',
       text: 'Gagal menghubungi Maestro AI: ' + (err.message || 'Periksa koneksi server.')
     });
@@ -804,39 +879,42 @@ onMounted(() => {
           <!-- Message stream: Open, breathable, auto-scrolling -->
           <div
             ref="chatContainer"
-            class="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-2"
+            class="flex-1 min-h-0 overflow-y-auto pr-2"
           >
-            <div
-              v-for="(msg, idx) in coachMessages"
-              :key="idx"
-              class="p-3 rounded-[8px] text-[11.5px] leading-relaxed"
-              :class="msg.role === 'user' 
-                ? 'bg-[#D5FF40]/10 text-[#D5FF40] ml-6 self-end' 
-                : 'bg-white/[0.03] text-[#E0E2D8] mr-2 whitespace-pre-line'"
-            >
-              <div class="text-[10px] font-bold mb-1 opacity-70">
-                {{ msg.role === 'user' ? 'Anda' : 'Maestro AI' }}
+            <TransitionGroup name="chat-msg" tag="div" class="flex flex-col gap-2.5 pb-1">
+              <div
+                v-for="msg in coachMessages"
+                :key="msg.id"
+                class="p-3 rounded-[8px] text-[11.5px] leading-relaxed border"
+                :class="msg.role === 'user'
+                  ? 'bg-[#D5FF40]/10 border-[#D5FF40]/20 text-[#D5FF40] ml-6 self-end'
+                  : 'bg-white/[0.03] border-white/[0.06] text-[#E0E2D8] mr-2'"
+              >
+                <div class="text-[10px] font-bold mb-1 opacity-70">
+                  {{ msg.role === 'user' ? 'Anda' : 'Maestro AI' }}
+                </div>
+                <div v-if="msg.role === 'user'" class="select-text whitespace-pre-line">{{ msg.text }}</div>
+                <div
+                  v-else
+                  class="select-text space-y-1 break-words"
+                  v-html="formatCoachMarkdown(msg.text)"
+                ></div>
               </div>
-              <div class="select-text">{{ msg.text }}</div>
-            </div>
-          </div>
 
-          <!-- Suggestion Chips: Minimal borderless pills -->
-          <div class="flex flex-col gap-1 shrink-0">
-            <button
-              type="button"
-              @click="askQuestion('Bagaimana cara melemaskan laring saat masuk nada C5?')"
-              class="h-[28px] px-3 rounded-[5px] bg-white/[0.03] hover:bg-[#D5FF40]/10 hover:text-[#D5FF40] text-left text-[10.5px] text-[#A1A1AA] truncate transition-colors cursor-pointer"
-            >
-              Bagaimana cara melemaskan laring saat masuk nada C5?
-            </button>
-            <button
-              type="button"
-              @click="askQuestion('Kenapa vibrato saya sering bergetar terlalu cepat 7 Hz?')"
-              class="h-[28px] px-3 rounded-[5px] bg-white/[0.03] hover:bg-[#D5FF40]/10 hover:text-[#D5FF40] text-left text-[10.5px] text-[#A1A1AA] truncate transition-colors cursor-pointer"
-            >
-              Kenapa vibrato saya sering bergetar terlalu cepat 7 Hz?
-            </button>
+              <!-- Animated Typing Indicator -->
+              <div
+                v-if="isChatLoading"
+                key="maestro-typing"
+                class="p-3 rounded-[8px] text-[11.5px] bg-white/[0.03] border border-white/[0.06] text-[#E0E2D8] mr-2 self-start"
+              >
+                <div class="text-[10px] font-bold mb-1.5 opacity-70">Maestro AI</div>
+                <div class="flex items-center gap-1.5 h-4">
+                  <span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
+                  <span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#D5FF40]" style="animation-delay: 0.16s"></span>
+                  <span class="typing-dot w-1.5 h-1.5 rounded-full bg-[#D5FF40]" style="animation-delay: 0.32s"></span>
+                </div>
+              </div>
+            </TransitionGroup>
           </div>
 
           <!-- Bottom Command Bar -->
@@ -881,3 +959,38 @@ onMounted(() => {
 
   </div>
 </template>
+
+<style scoped>
+.chat-msg-enter-active {
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chat-msg-leave-active {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.chat-msg-enter-from {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+}
+.chat-msg-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+}
+.chat-msg-move {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes maestroTypingBounce {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0) scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.1);
+  }
+}
+
+.typing-dot {
+  animation: maestroTypingBounce 1.1s infinite ease-in-out;
+}
+</style>
