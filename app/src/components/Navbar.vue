@@ -75,13 +75,13 @@
         <template v-else>
           <router-link
             to="/login"
-            class="h-9 px-3 rounded-[8px] flex items-center text-xs font-medium text-[#C4C7BA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+            class="hidden sm:flex h-9 px-3 rounded-[8px] items-center text-xs font-medium text-[#C4C7BA] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
           >
             Masuk
           </router-link>
           <router-link
             to="/register"
-            class="h-9 px-4 rounded-[8px] flex items-center text-xs font-semibold text-[#0E0E0D] bg-[#D5FF40] hover:bg-[#c6f030] transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="h-9 px-3.5 sm:px-4 rounded-[8px] flex items-center text-xs font-semibold text-[#0E0E0D] bg-[#D5FF40] hover:bg-[#c6f030] transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             Daftar
           </router-link>

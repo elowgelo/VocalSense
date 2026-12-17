@@ -82,9 +82,9 @@
       <!-- ======================================================== -->
       <!-- 2. JAKOB DAW TRANSPORT BAR (FigCraft Exact 1:1)          -->
       <!-- ======================================================== -->
-      <div v-if="studioMode === 'daw'" class="min-h-[48px] py-1.5 md:py-0 md:h-[48px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex flex-wrap md:flex-nowrap items-center justify-between shrink-0 gap-2 sm:gap-3 shadow-sm mt-2.5 overflow-x-auto">
+      <div v-if="studioMode === 'daw'" class="min-h-[48px] py-1.5 xl:py-0 xl:h-[48px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex flex-wrap xl:flex-nowrap items-center justify-between shrink-0 gap-2 sm:gap-3 shadow-sm mt-2.5">
         <!-- Transport Left Dock: Controls + LCD Counter (Poppins Tabular) -->
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
           <!-- Rewind Button (32x32) -->
           <button
             type="button"
@@ -136,7 +136,7 @@
           />
           <button
             type="button"
-            class="h-8 px-3 rounded-[6px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40] text-[#D4D4D8] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition-colors"
+            class="h-8 px-3 rounded-[6px] bg-[#191917] border border-[#282824] hover:border-[#D5FF40] text-[#D4D4D8] hover:text-[#D5FF40] focus-visible:ring-2 focus-visible:ring-[#D5FF40] focus-visible:outline-none flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             @click="triggerAudioUpload"
             :disabled="isRecording || isAnalyzing"
             title="Unggah Berkas Audio (.wav, .mp3, .m4a, max 25MB)"
@@ -160,7 +160,7 @@
 
           <!-- LCD Time Counter (Poppins Font, Tabular Nums) -->
           <div
-            class="flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#0A0A09] border transition-colors ml-1"
+            class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-[6px] bg-[#0A0A09] border transition-colors whitespace-nowrap shrink-0"
             :class="isNearFreeLimit ? 'border-[#F59E0B]' : 'border-[#282824]'"
           >
             <span class="text-xs font-bold font-mono text-[#D5FF40] tabular-nums">
@@ -180,9 +180,9 @@
         </div>
 
         <!-- Transport Right Settings: 3 SEPARATE INSET PILLS (FigCraft Exact 1:1) -->
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- 1. Music Props Display (172x32, bg #191917, border #282824) -->
-          <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium">
+          <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium whitespace-nowrap">
             <span class="text-white font-semibold"><span class="font-mono tabular-nums">{{ activeDrill?.tempo || 80 }}</span> BPM</span>
             <span class="w-[1px] h-3 bg-[#282824]"></span>
             <span class="text-white font-semibold">C Mayor</span>
@@ -193,7 +193,7 @@
           <!-- 2. Metronome Control (120x32, FigCraft text is ALWAYS #D5FF40 Lime) -->
           <button
             type="button"
-            class="h-8 px-3 rounded-[6px] bg-[#191917] border border-[#282824] flex items-center gap-2 text-xs font-semibold text-[#D5FF40] cursor-pointer hover:border-[#3E520A] transition-colors"
+            class="h-8 px-3 rounded-[6px] bg-[#191917] border border-[#282824] flex items-center gap-2 text-xs font-semibold text-[#D5FF40] whitespace-nowrap shrink-0 cursor-pointer hover:border-[#3E520A] transition-colors"
             @click="toggleMetronome"
             title="Metronom"
           >
@@ -278,17 +278,17 @@
         <!-- LEFT DAW VIEWPORT (Flex-1 Expands to Fill Workspace) -->
         <div class="flex-1 min-h-0 w-full bg-[#141413] border border-[#282824] rounded-[8px] flex flex-col overflow-hidden shadow-sm h-full">
           <!-- Track 01 Channel Strip (h-[38px] in FigCraft) -->
-          <div class="h-[38px] bg-[#191917] border-b border-[#282824] px-3.5 flex items-center justify-between shrink-0 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="w-[3px] h-[18px] rounded-full bg-[#D5FF40]"></span>
-              <span class="material-symbols-rounded text-[#D5FF40] text-[16px]">mic</span>
-              <span class="font-bold text-white text-xs">Trek Vokal Utama</span>
-              <span class="w-[1px] h-3 bg-[#282824]"></span>
-              <span class="text-[#A1A1AA] text-[11px] truncate max-w-[320px]">{{ cleanMicDeviceLabel }}</span>
+          <div class="min-h-[38px] py-1.5 sm:py-0 sm:h-[38px] bg-[#191917] border-b border-[#282824] px-2.5 sm:px-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shrink-0 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-[3px] h-[18px] rounded-full bg-[#D5FF40] shrink-0"></span>
+              <span class="material-symbols-rounded text-[#D5FF40] text-[16px] shrink-0">mic</span>
+              <span class="font-bold text-white text-xs whitespace-nowrap shrink-0">Trek Vokal Utama</span>
+              <span class="hidden md:block w-[1px] h-3 bg-[#282824] shrink-0"></span>
+              <span class="hidden md:inline text-[#A1A1AA] text-[11px] truncate max-w-[260px]">{{ cleanMicDeviceLabel }}</span>
             </div>
 
             <!-- Track Controls: M, S, Arm, Vol, Pan (All Poppins) -->
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 type="button"
                 class="w-5 h-5 rounded-[3px] border text-[9px] font-bold cursor-pointer transition-colors"
@@ -313,15 +313,15 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-[#EF4444]"></span>
               </button>
 
-              <div class="flex items-center gap-1.5 ml-2">
+              <div class="flex items-center gap-1.5 ml-1 sm:ml-2 whitespace-nowrap">
                 <span class="text-[10px] text-[#A1A1AA] font-medium">Vol</span>
-                <div class="w-16 h-1 bg-[#0A0A09] rounded-full overflow-hidden border border-[#282824]">
+                <div class="w-14 sm:w-16 h-1 bg-[#0A0A09] rounded-full overflow-hidden border border-[#282824]">
                   <div class="h-full bg-[#D5FF40] w-3/4"></div>
                 </div>
                 <span class="text-[10px] text-[#D4D4D8] font-medium">-1.5 dB</span>
               </div>
 
-              <span class="text-[10px] text-[#A1A1AA] font-medium ml-2">Pan: <strong class="text-[#D5FF40]">C</strong></span>
+              <span class="text-[10px] text-[#A1A1AA] font-medium ml-1 sm:ml-2 whitespace-nowrap">Pan: <strong class="text-[#D5FF40]">C</strong></span>
             </div>
           </div>
 
@@ -1966,10 +1966,11 @@ function handleStudioKeydown(e) {
   if (e.key === 'Escape') {
     isNavOpen.value = false;
     showConfirmAnalysisModal.value = false;
-    showDrillCatalogModal.value = false;
-    showDrillDetailModal.value = false;
-    showMilestoneModal.value = false;
-    showSessionReportModal.value = false;
+    showMicPermissionModal.value = false;
+    showClippingModal.value = false;
+    showFatigueModal.value = false;
+    showLoginToSaveModal.value = false;
+    selectedModule.value = null;
   }
 }
 
