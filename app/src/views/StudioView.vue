@@ -23,7 +23,7 @@
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
             <span class="font-bold text-xs text-white whitespace-nowrap shrink-0">VocalSense Studio</span>
             <span class="hidden md:block w-[1px] h-3 bg-[#282824] shrink-0"></span>
-            <span class="hidden md:inline text-[11px] text-[#A1A1AA] font-medium truncate">{{ studioMode === 'daw' ? (activeDrill ? `Solfeggio: ${activeDrill.title}` : 'Sesi Vokal #01 - Vokal Lead') : 'Katalog Pelatihan Solfeggio' }}</span>
+            <span class="hidden md:inline text-[11px] text-[#A1A1AA] font-medium truncate">{{ studioMode === 'daw' ? (activeDrill ? `Solfeggio: ${activeDrill.title}` : currentSessionLabel) : 'Katalog Pelatihan Solfeggio' }}</span>
           </div>
         </div>
 
@@ -455,20 +455,21 @@
                     </p>
                   </div>
 
-                  <!-- Active Pitch Blocks (Exact Row Percentage per key, Smooth Sustain & Zero Clutter) -->
+                  <!-- Active Pitch Blocks (Exact Proportional Width, Smooth Sustain & Zero Overlap) -->
                   <div
-                    v-for="(block, idx) in detectedNotesList"
-                    :key="idx"
-                    class="absolute rounded-[3px] bg-[#D5FF40] text-[#0A0A09] text-[9.5px] font-bold flex items-center justify-between shadow-sm shadow-[#D5FF40]/30 border border-[#b8e61e] whitespace-nowrap z-10 px-2 overflow-hidden transition-[width] duration-75"
+                    v-for="block in renderedPitchBlocks"
+                    :key="block.renderKey"
+                    class="absolute rounded-[3px] bg-[#D5FF40] text-[#0A0A09] text-[9.5px] font-bold flex items-center justify-between shadow-sm shadow-[#D5FF40]/30 border border-[#b8e61e] whitespace-nowrap z-10 px-1.5 overflow-hidden transition-[width] duration-75"
                     :style="{
-                      left: `${(block.startTime / 3.0) * barWidthPx}px`,
+                      left: `${block.leftPx}px`,
                       top: `calc(${getMidiKeyIndex(block.midiNote) * (100 / pianoKeys.length)}% + 1px)`,
                       height: `calc(${100 / pianoKeys.length}% - 2px)`,
-                      width: `${Math.max(14, (block.duration / 3.0) * barWidthPx)}px`
+                      width: `${block.widthPx}px`
                     }"
+                    :title="`${block.note} (${block.cents >= 0 ? '+' : ''}${block.cents}c) • ${block.startTime.toFixed(2)}s (${block.duration.toFixed(2)}s)`"
                   >
-                    <span class="font-bold truncate text-[10px]">{{ block.note }}</span>
-                    <span v-if="(block.duration / 3.0) * barWidthPx > 36" class="text-[8.5px] ml-1.5 opacity-80 shrink-0 font-medium">{{ block.cents >= 0 ? '+' : '' }}{{ block.cents }}c</span>
+                    <span v-if="block.widthPx >= 24" class="font-bold truncate text-[10px]">{{ block.note }}</span>
+                    <span v-if="block.widthPx >= 54" class="text-[8.5px] ml-1.5 opacity-80 shrink-0 font-medium">{{ block.cents >= 0 ? '+' : '' }}{{ block.cents }}c</span>
                   </div>
                 </div>
               </div>
@@ -998,7 +999,7 @@
     <!-- ======================================================== -->
     <StudioBurgerDrawer
       :open="isNavOpen"
-      :page-title="activeDrill?.title || 'Sesi Vokal #01 - Vokal Lead'"
+      :page-title="activeDrill?.title || currentSessionLabel"
       page-subtitle="Audio dan data pitch tersimpan otomatis di cloud."
       :status-badge="isRecording ? 'Merekam Live' : 'Auto-Save Aktif'"
       :has-local-catalog="true"
@@ -2035,6 +2036,33 @@ const currentFreq = ref(0.0);
 const currentCents = ref(0);
 const activeVocalRegister = ref('Siaga');
 const detectedNotesList = ref([]);
+
+// Overlap-free, duration-proportional layout for live Piano Roll note blocks
+const renderedPitchBlocks = computed(() => {
+  const pxPerSec = barWidthPx.value / 3.0;
+  const items = detectedNotesList.value
+    .map((b, idx) => {
+      const leftPx = Math.max(0, b.startTime * pxPerSec);
+      const rawWidthPx = Math.max(6, b.duration * pxPerSec);
+      return {
+        ...b,
+        renderKey: `${idx}-${b.midiNote}-${b.startTime.toFixed(3)}`,
+        leftPx,
+        widthPx: rawWidthPx,
+      };
+    })
+    .sort((a, b) => a.leftPx - b.leftPx);
+
+  const lastByMidi = new Map();
+  for (const item of items) {
+    const prev = lastByMidi.get(item.midiNote);
+    if (prev && prev.leftPx + prev.widthPx > item.leftPx - 2) {
+      prev.widthPx = Math.max(4, item.leftPx - prev.leftPx - 2);
+    }
+    lastByMidi.set(item.midiNote, item);
+  }
+  return items;
+});
 const stabilityScore = ref(null);
 const jitterCents = ref(null);
 const vibratoRateHz = ref(null);
@@ -2190,6 +2218,9 @@ const isFreeUser = computed(() => {
   return (!t || t.toLowerCase() === 'free') && !isAdmin.value;
 });
 const totalSavedTakes = computed(() => (savedReportsList.value ? savedReportsList.value.length : 0));
+const nextSessionCode = computed(() => String(totalSavedTakes.value + 1).padStart(2, '0'));
+const currentSessionLabel = computed(() => `Sesi Vokal #${nextSessionCode.value} - Vokal Lead`);
+const defaultTakeTitle = computed(() => `Sesi Vokal #${nextSessionCode.value}`);
 const freeTakesRemaining = computed(() => Math.max(0, 3 - totalSavedTakes.value));
 const isFreeQuotaExhausted = computed(() => isFreeUser.value && totalSavedTakes.value >= 3);
 
@@ -2915,7 +2946,7 @@ async function finalizeRecordingSubmission(audioBlob, filename = 'studio_session
 
       sessionScoreDisplay.value = `${acc.toFixed(1)}% (${acc >= 90 ? 'A' : (acc >= 80 ? 'B' : 'C')})`;
       pendingTakePayload.value = {
-        song_title: activeDrill.value?.title || selectedDrill.value?.title || 'Sesi Vokal Studio',
+        song_title: activeDrill.value?.title || selectedDrill.value?.title || defaultTakeTitle.value,
         overall_score: Math.round((acc * 0.6 + stab * 0.4) * 10) / 10,
         pitch_accuracy: acc,
         stability: stab,
@@ -2956,7 +2987,7 @@ async function finalizeRecordingSubmission(audioBlob, filename = 'studio_session
         sessionStorage.setItem('vs_last_audio_url', window.__VS_LAST_AUDIO_URL__);
       } catch (e) {}
     }
-    formData.append('song_title', activeDrill.value?.title || selectedDrill.value?.title || 'Sesi Vokal Studio');
+    formData.append('song_title', activeDrill.value?.title || selectedDrill.value?.title || defaultTakeTitle.value);
     formData.append('duration_seconds', Math.max(1, sessionSeconds.value).toString());
     if (detectedNotesList.value.length > 0) {
       formData.append('notes_json', JSON.stringify(detectedNotesList.value));
@@ -2990,7 +3021,7 @@ async function finalizeRecordingSubmission(audioBlob, filename = 'studio_session
     const realDuration = Number(analysis.duration_seconds ?? Math.max(1, sessionSeconds.value));
 
     const reportPayload = {
-      song_title: activeDrill.value?.title || selectedDrill.value?.title || 'Sesi Vokal Studio',
+      song_title: activeDrill.value?.title || selectedDrill.value?.title || defaultTakeTitle.value,
       overall_score: overall,
       pitch_accuracy: accuracy,
       stability: stabilityVal,
@@ -3183,29 +3214,45 @@ function processPitchFrame() {
 
         // Jika suara vokal terus berlanjut pada nada yang sama, pertahankan balok aktif
         if (activeNoteBlock && activeNoteBlock.midiNote === noteInfo.midiNote) {
-          activeNoteBlock.duration = Math.max(0.1, currentSec - activeNoteBlock.startTime);
+          activeNoteBlock.duration = Math.max(0.08, currentSec - activeNoteBlock.startTime);
           activeNoteBlock.cents = noteInfo.cents;
           activeNoteBlock.w = (activeNoteBlock.duration / (totalBarsCount.value * 3.0)) * 100;
           pendingNoteBuffer = null;
           pendingNoteFrames = 0;
         } else {
-          // Debounce 2 frame (~33ms) sebelum membuat balok baru untuk menyaring transient pendek/hembusan
-          if (pendingNoteBuffer === noteInfo.midiNote) {
+          // Cek apakah balok terakhir bernada sama dan baru saja jeda sangat singkat (<= 0.18s) -> sambung ulang agar tidak pecah jadi kotak kecil
+          const lastBlock = detectedNotesList.value[detectedNotesList.value.length - 1];
+          const lastEnd = lastBlock ? (lastBlock.startTime + lastBlock.duration) : -1;
+          if (!activeNoteBlock && lastBlock && lastBlock.midiNote === noteInfo.midiNote && (currentSec - lastEnd) <= 0.18) {
+            activeNoteBlock = lastBlock;
+            activeNoteBlock.duration = Math.max(0.08, currentSec - activeNoteBlock.startTime);
+            activeNoteBlock.cents = noteInfo.cents;
+            activeNoteBlock.w = (activeNoteBlock.duration / (totalBarsCount.value * 3.0)) * 100;
+            pendingNoteBuffer = null;
+            pendingNoteFrames = 0;
+          } else if (pendingNoteBuffer === noteInfo.midiNote) {
+            // Debounce 5 frame (~85ms) untuk menyaring glissando/slide semiton singkat dan konsonan
             pendingNoteFrames++;
-            if (pendingNoteFrames >= 2) {
-              // Finalisasi balok sebelumnya jika ada
+            if (pendingNoteFrames >= 5) {
+              let prevEndTime = 0;
               if (activeNoteBlock) {
-                activeNoteBlock.duration = Math.max(0.1, currentSec - activeNoteBlock.startTime);
+                activeNoteBlock.duration = Math.max(0.08, currentSec - activeNoteBlock.startTime);
                 activeNoteBlock.w = (activeNoteBlock.duration / (totalBarsCount.value * 3.0)) * 100;
+                // Buang balok micro-glitch (< 0.09s) agar tidak menumpuk di piano roll
+                if (activeNoteBlock.duration < 0.09 && detectedNotesList.value[detectedNotesList.value.length - 1] === activeNoteBlock) {
+                  detectedNotesList.value.pop();
+                } else {
+                  prevEndTime = activeNoteBlock.startTime + activeNoteBlock.duration;
+                }
               }
-              // Buat balok aktif baru di posisi waktu sekarang
+              const nextStart = Math.max(prevEndTime, currentSec);
               const newBlock = {
-                startTime: Math.max(0, currentSec - 0.05),
-                duration: 0.1,
+                startTime: nextStart,
+                duration: 0.09,
                 midiNote: noteInfo.midiNote,
                 note: fullNoteName,
                 cents: noteInfo.cents,
-                x: (Math.max(0, currentSec - 0.05) / (totalBarsCount.value * 3.0)) * 100,
+                x: (nextStart / (totalBarsCount.value * 3.0)) * 100,
                 w: 0.5
               };
               detectedNotesList.value.push(newBlock);
@@ -3249,12 +3296,14 @@ function handleSilence(now = performance.now()) {
     drawPitchStabilityScope();
   }
 
-  // Begitu hening 3 frame (~50ms), segera lepaskan activeNoteBlock!
-  // Balok vokal SELESAI dan TIDAK diperpanjang saat idle / hening.
-  if (silenceFrameCount >= 3) {
+  // Toleransi hening 8 frame (~135ms) agar konsonan atau micro-dropout tidak memotong nada sustain menjadi potongan pendek
+  if (silenceFrameCount >= 8) {
     if (activeNoteBlock) {
-      activeNoteBlock.duration = Math.max(0.1, currentElapsedSec.value - activeNoteBlock.startTime);
+      activeNoteBlock.duration = Math.max(0.08, currentElapsedSec.value - activeNoteBlock.startTime);
       activeNoteBlock.w = (activeNoteBlock.duration / (totalBarsCount.value * 3.0)) * 100;
+      if (activeNoteBlock.duration < 0.09 && detectedNotesList.value[detectedNotesList.value.length - 1] === activeNoteBlock) {
+        detectedNotesList.value.pop();
+      }
       activeNoteBlock = null;
     }
   }

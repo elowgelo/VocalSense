@@ -496,14 +496,45 @@ def analyze_audio_signal(
             }
         )
 
+    # Vibrato-smoothed MIDI contour (~0.18s window) for accurate note segmentation:
+    # preserves wide 5-7 Hz vibrato inside a single note while cleanly splitting half-step melody moves.
+    frame_rate = float(analysis_sr) / float(hop_len)
+    seg_smooth_win = max(5, int(round(0.18 * frame_rate)))
+    if seg_smooth_win % 2 == 0:
+        seg_smooth_win += 1
+    smooth_midi_arr = exact_midi_arr.copy()
+    _i = 0
+    while _i < num_frames:
+        if voiced_mask[_i]:
+            _j = _i
+            while _j < num_frames and voiced_mask[_j]:
+                _j += 1
+            run = exact_midi_arr[_i:_j]
+            if run.size >= 3:
+                w = min(seg_smooth_win, run.size if run.size % 2 == 1 else max(3, run.size - 1))
+                pad = w // 2
+                ker = np.ones(w, dtype=np.float64) / float(w)
+                smooth_midi_arr[_i:_j] = np.convolve(np.pad(run, (pad, pad), mode="edge"), ker, mode="valid")
+            _i = _j
+        else:
+            _i += 1
+    smooth_nearest_midi_arr = np.round(smooth_midi_arr).astype(np.int32)
+
     for k in range(num_frames):
         if voiced_mask[k]:
             if seg_start is None:
                 seg_start = k
                 seg_frames = [k]
             else:
-                prev_midi = int(round(float(np.median(exact_midi_arr[seg_frames[-3:]]))))
-                if abs(int(nearest_midi_arr[k]) - prev_midi) <= 1 and (k - seg_frames[-1]) <= 2:
+                anchor_midi = int(round(float(np.median(smooth_midi_arr[seg_frames[-5:]]))))
+                same_note = (
+                    (
+                        int(smooth_nearest_midi_arr[k]) == anchor_midi
+                        or abs(float(smooth_midi_arr[k]) - anchor_midi) <= 0.55
+                    )
+                    and (k - seg_frames[-1]) <= 2
+                )
+                if same_note:
                     seg_frames.append(k)
                 else:
                     _flush_segment(seg_start, seg_frames)
@@ -528,6 +559,7 @@ def analyze_audio_signal(
     vib_rates: List[float] = []
     vib_extents: List[float] = []
     drift_stds: List[float] = []
+    drift_weights: List[float] = []
     jitter_vals: List[float] = []
     shimmer_vals: List[float] = []
 
@@ -546,15 +578,27 @@ def analyze_audio_signal(
         jitter_vals.extend(f0_diff.tolist())
         shimmer_vals.extend(rms_diff.tolist())
 
-        # Detrend slow drift (~0.25s moving average)
+        # Trim natural vocal attack/release edges (~12%) before measuring sustained stability
+        if len(rel_cents) >= 10:
+            edge_trim = max(1, int(round(len(rel_cents) * 0.12)))
+            core_cents = rel_cents[edge_trim:-edge_trim]
+        else:
+            core_cents = rel_cents
+
+        # Detrend slow drift (~0.25s moving average) with edge padding (no zero-pad distortion)
         smooth_win = max(3, int(round(0.25 * frame_rate)))
         if smooth_win % 2 == 0:
             smooth_win += 1
         if len(rel_cents) >= min_vib_frames:
             kernel = np.ones(smooth_win, dtype=np.float64) / smooth_win
-            trend = np.convolve(rel_cents, kernel, mode="same")
+            pad_w = smooth_win // 2
+            padded = np.pad(rel_cents, (pad_w, pad_w), mode="edge")
+            trend = np.convolve(padded, kernel, mode="valid")
             detrended = rel_cents - trend
-            drift_stds.append(float(np.std(trend)))
+            trend_core = trend[edge_trim:-edge_trim] if len(rel_cents) >= 10 else trend
+            mad_sigma = 1.4826 * float(np.median(np.abs(trend_core - float(np.median(trend_core)))))
+            drift_stds.append(mad_sigma)
+            drift_weights.append(float(len(idxs)))
 
             # Spectral check for LFO vibrato in [3.8, 9.0] Hz
             n_fft_vib = max(256, 1 << (len(detrended) * 4 - 1).bit_length())
@@ -575,13 +619,22 @@ def analyze_audio_signal(
                     vib_rates.append(dom_freq)
                     vib_extents.append(extent_c)
         else:
-            drift_stds.append(float(np.std(rel_cents)))
+            mad_sigma = 1.4826 * float(np.median(np.abs(core_cents - float(np.median(core_cents)))))
+            drift_stds.append(mad_sigma)
+            drift_weights.append(float(len(idxs)))
 
     if not drift_stds:
-        drift_stds.append(float(np.std(cents_arr[voiced_mask])))
+        voiced_c = cents_arr[voiced_mask]
+        drift_stds.append(1.4826 * float(np.median(np.abs(voiced_c - float(np.median(voiced_c))))))
+        drift_weights.append(1.0)
 
-    sigma_cents = float(np.mean(drift_stds))
-    stability = round(max(0.0, min(100.0, 100.0 - sigma_cents * 2.5)), 1)
+    jitter_pct = round(float(np.mean(jitter_vals)) if jitter_vals else 0.0, 2)
+    shimmer_pct = round(float(np.mean(shimmer_vals)) if shimmer_vals else 0.0, 2)
+
+    sigma_cents = float(np.average(drift_stds, weights=drift_weights))
+    drift_score = max(0.0, min(100.0, 100.0 - sigma_cents * 1.4))
+    jitter_score = max(0.0, min(100.0, 100.0 - max(0.0, jitter_pct - 0.35) * 18.0))
+    stability = round(max(0.0, min(100.0, drift_score * 0.75 + jitter_score * 0.25)), 1)
 
     if vib_rates:
         vibrato_rate_hz = round(float(np.mean(vib_rates)), 2)
@@ -604,8 +657,7 @@ def analyze_audio_signal(
         # Honest straight-tone score (penalized if shaky)
         vibrato_score = round(max(30.0, min(78.0, 78.0 - sigma_cents * 1.2)), 1)
 
-    jitter_pct = round(float(np.mean(jitter_vals)) if jitter_vals else 0.0, 2)
-    shimmer_pct = round(float(np.mean(shimmer_vals)) if shimmer_vals else 0.0, 2)
+    # (jitter_pct and shimmer_pct already computed above for stability weighting)
 
     # --- SDD 2.4.5 Real 3-Band FFT Resonance Balance (100-400, 400-2000, 2000-5000 Hz) ---
     voiced_frames_mat = frames[voiced_mask].astype(np.float64)
