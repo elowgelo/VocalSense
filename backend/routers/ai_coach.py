@@ -83,9 +83,9 @@ def call_gemini_curriculum(
     )
 
     models_to_try = [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-2.0-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
     ]
     last_err = None
     headers = {
@@ -103,11 +103,14 @@ def call_gemini_curriculum(
     for model_name in models_to_try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
         try:
-            with httpx.Client(timeout=15.0) as client:
+            with httpx.Client(timeout=25.0) as client:
                 res = client.post(url, headers=headers, json=payload)
                 if res.status_code == 200:
                     data = res.json()
-                    text = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    parts = data["candidates"][0]["content"]["parts"]
+                    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                    if not text:
+                        text = parts[-1].get("text", "").strip()
                     parsed = json.loads(text)
                     if isinstance(parsed, dict) and "syllabus" in parsed:
                         syllabus = parsed["syllabus"]
@@ -257,9 +260,9 @@ def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
     )
     prompt = f"KONTEKS VOKAL PENYANYI:\n{user_context}\n\nPERTANYAAN PENYANYI:\n{message}"
     models_to_try = [
-        "gemini-2.5-flash",
-        "gemini-2.5-flash-lite",
-        "gemini-2.0-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
     ]
     last_err = None
     headers = {
@@ -276,11 +279,13 @@ def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
     for model_name in models_to_try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
         try:
-            with httpx.Client(timeout=15.0) as client:
+            with httpx.Client(timeout=20.0) as client:
                 res = client.post(url, headers=headers, json=payload)
                 if res.status_code == 200:
                     data = res.json()
-                    return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    parts = data["candidates"][0]["content"]["parts"]
+                    text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+                    return text or parts[-1].get("text", "").strip()
                 elif res.status_code == 403:
                     last_err = f"HTTP 403: {res.text}"
                     break
@@ -293,7 +298,11 @@ def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
         except Exception as e:
             last_err = str(e)
 
-    # Conservatory Bio-Acoustic fallback for chat if Gemini API is restricted by Google Cloud billing
+    print(f"[VocalSense AI] Gemini chat fallback triggered: {last_err}")
+    err_hint = (last_err or "Koneksi Gemini API tidak tersedia")[:120]
+    fallback_note = f"[Catatan Sistem: Respon dihasilkan oleh Mesin Bio-Akustik Maestro AI karena Gemini API sementara tidak merespons ({err_hint}).]"
+
+    # Conservatory Bio-Acoustic fallback for chat if Gemini API is unavailable
     q_lower = message.lower()
     if "laring" in q_lower or "c5" in q_lower or "lemas" in q_lower:
         return (
@@ -301,7 +310,7 @@ def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
             "1. Tahan rahang bawah tetap longgar tanpa memajukan dagu ke depan.\n"
             "2. Gunakan sensasi 'menguap ringan' (silent yawn) untuk menjaga posisi soft palate (langit-langit lunak) tetap terangkat secara pasif.\n"
             "3. Jangan mendorong udara lebih banyak; alihkan penempatan resonansi ke area zygomatic (tulang pipi) agar pita suara bertransisi ke register head voice secara mulus.\n\n"
-            "[Catatan Sistem: Respon dihasilkan oleh Mesin Bio-Akustik Maestro AI. Google Gemini API mengembalikan kode 403 (Aktivasi billing diperlukan di https://aistudio.google.com/billing)]."
+            f"{fallback_note}"
         )
     elif "vibrato" in q_lower or "7 hz" in q_lower or "getar" in q_lower:
         return (
@@ -309,14 +318,14 @@ def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
             "1. Hal ini biasanya dipicu oleh ketegangan pada otot laring ekstrinsik atau tekanan udara subglotal yang berlebihan.\n"
             "2. Idealnya, vibrato konservatori berada pada frekuensi 5.0 hingga 6.2 Hz dengan modulasi amplitudo yang stabil.\n"
             "3. Latihan perbaikan: Nyanyikan nada sustain lurus (straight tone) selama 4 ketukan, lalu lepaskan vibrato secara gradual tanpa memompa diafragma.\n\n"
-            "[Catatan Sistem: Respon dihasilkan oleh Mesin Bio-Akustik Maestro AI. Google Gemini API mengembalikan kode 403 (Aktivasi billing diperlukan di https://aistudio.google.com/billing)]."
+            f"{fallback_note}"
         )
     else:
         return (
             f"Berdasarkan analisis telemetri akustik vokal Anda:\n"
             f"Untuk pertanyaan Anda mengenai '{message}', kuncinya adalah menjaga koordinasi aliran udara subglotal yang konstan dan merelaksasi otot leher bagian samping. "
             f"Fokuskan latihan Anda pada kestabilan intonasi dan pantau deviasi cents pada Studio Rekam.\n\n"
-            f"[Catatan Sistem: Respon dihasilkan oleh Mesin Bio-Akustik Maestro AI. Google Gemini API mengembalikan kode 403 (Aktivasi billing diperlukan di https://aistudio.google.com/billing)]."
+            f"{fallback_note}"
         )
 
 
