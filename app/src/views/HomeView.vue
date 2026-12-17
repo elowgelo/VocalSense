@@ -680,31 +680,14 @@
     <!-- ========================================================
          8. COMPACT FOOTER
          ======================================================== -->
-    <footer class="border-t border-white/[0.08] bg-[#0E0E0D] py-10 text-xs sm:text-sm text-[#A1A1AA]">
-      <div class="max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <img src="/favicon.svg" alt="VocalSense AI" class="w-6 h-6 object-contain shrink-0" />
-          <span class="font-medium text-white">VocalSense AI</span>
-          <span class="text-[#52525B]">/</span>
-          <span>Workstation Analisis Vokal DSP</span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-x-7 gap-y-2 text-[#C4C7BA]">
-          <router-link to="/studio" class="hover:text-white transition-colors">Studio</router-link>
-          <router-link to="/tuner" class="hover:text-white transition-colors">Tuner</router-link>
-          <router-link to="/billing" class="hover:text-white transition-colors">Paket</router-link>
-          <router-link to="/terms" class="hover:text-white transition-colors">Syarat &amp; Ketentuan</router-link>
-          <router-link to="/privacy" class="hover:text-white transition-colors">Privasi</router-link>
-          <router-link to="/refund" class="hover:text-white transition-colors">Refund</router-link>
-        </div>
-      </div>
-    </footer>
+    <Footer />
   </div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import Navbar from '../components/Navbar.vue';
+import Footer from '../components/Footer.vue';
 import HomeAcousticSandbox from '../components/HomeAcousticSandbox.vue';
 
 const billingInterval = ref('yearly');

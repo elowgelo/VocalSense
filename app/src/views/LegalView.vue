@@ -1,24 +1,21 @@
 <template>
-  <div class="min-h-screen bg-[#0F0F0F] text-white font-['Poppins'] px-4 sm:px-8 py-6 flex flex-col gap-6 selection:bg-[#D5FF40] selection:text-[#0F0F0F]">
-    <header class="h-12 max-w-[920px] w-full mx-auto rounded-[10px] bg-[#191917] border border-[#282824] px-4 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="w-2 h-2 rounded-full bg-[#D5FF40] shrink-0"></span>
-        <router-link to="/" class="text-[13px] font-semibold text-white hover:text-[#D5FF40] transition-colors shrink-0">
-          VocalSense AI
+  <div class="min-h-screen bg-[#0E0E0D] text-white font-['Poppins'] flex flex-col selection:bg-[#D5FF40] selection:text-[#0E0E0D]">
+    <Navbar />
+
+    <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-[#191917] border border-[#282824] px-4 py-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-[#D5FF40] shrink-0"></span>
+          <span class="text-xs font-medium text-[#C0C2B8] truncate">Dokumen Legal &amp; Kepatuhan</span>
+        </div>
+
+        <router-link
+          to="/billing"
+          class="h-8 px-3 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11px] font-medium text-white flex items-center transition-colors shrink-0"
+        >
+          Kembali ke Billing
         </router-link>
-        <span class="text-[#52525B] text-xs">/</span>
-        <span class="text-xs text-[#C0C2B8] truncate">Dokumen Legal &amp; Kepatuhan</span>
       </div>
-
-      <router-link
-        to="/billing"
-        class="h-8 px-3 rounded-[8px] bg-[#131313] border border-[#282824] hover:border-[#D5FF40]/60 text-[11px] font-medium text-white flex items-center transition-colors"
-      >
-        Kembali ke Billing
-      </router-link>
-    </header>
-
-    <main class="max-w-[920px] w-full mx-auto flex flex-col gap-5">
       <!-- Tabs -->
       <nav class="flex flex-wrap gap-2">
         <router-link
@@ -147,12 +144,16 @@
         </section>
       </article>
     </main>
+
+    <Footer />
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import Navbar from '../components/Navbar.vue';
+import Footer from '../components/Footer.vue';
 
 const route = useRoute();
 

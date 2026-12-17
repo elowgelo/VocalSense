@@ -5,30 +5,30 @@
       <!-- ======================================================== -->
       <!-- 1. TOP STUDIO UTILITY BAR (FigCraft Exact 1:1)           -->
       <!-- ======================================================== -->
-      <header class="h-[42px] bg-[#141413] border border-[#282824] rounded-[8px] px-3.5 flex items-center justify-between shrink-0 shadow-sm">
+      <header class="h-[42px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex items-center justify-between gap-2 shrink-0 shadow-sm">
         <!-- Top Left Nav -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
-            class="w-7 h-7 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer"
+            class="w-7 h-7 rounded-[6px] bg-[#0A0A09] border border-[#282824] hover:border-[#3E520A] hover:text-[#D5FF40] flex items-center justify-center text-[#C4C7BA] transition-colors cursor-pointer shrink-0"
             @click="isNavOpen = !isNavOpen"
             title="Menu Navigasi"
           >
             <span class="material-symbols-rounded text-[18px]">menu</span>
           </button>
 
-          <div class="w-[1px] h-3.5 bg-[#282824]"></div>
+          <div class="w-[1px] h-3.5 bg-[#282824] shrink-0"></div>
 
-          <div class="flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
-            <span class="font-bold text-xs text-white">VocalSense Studio</span>
-            <span class="w-[1px] h-3 bg-[#282824]"></span>
-            <span class="text-[11px] text-[#A1A1AA] font-medium">{{ studioMode === 'daw' ? (activeDrill ? `Solfeggio: ${activeDrill.title}` : 'Sesi Vokal #01 - Vokal Lead') : 'Katalog Pelatihan Solfeggio' }}</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40] shrink-0"></span>
+            <span class="font-bold text-xs text-white whitespace-nowrap shrink-0">VocalSense Studio</span>
+            <span class="hidden md:block w-[1px] h-3 bg-[#282824] shrink-0"></span>
+            <span class="hidden md:inline text-[11px] text-[#A1A1AA] font-medium truncate">{{ studioMode === 'daw' ? (activeDrill ? `Solfeggio: ${activeDrill.title}` : 'Sesi Vokal #01 - Vokal Lead') : 'Katalog Pelatihan Solfeggio' }}</span>
           </div>
         </div>
 
         <!-- Top Right Profile / Login Action -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <!-- Status Indicator -->
           <div v-if="studioMode === 'solfeggio'" class="flex items-center gap-1.5 text-xs text-[#D5FF40] font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-[#D5FF40]"></span>
@@ -82,9 +82,9 @@
       <!-- ======================================================== -->
       <!-- 2. JAKOB DAW TRANSPORT BAR (FigCraft Exact 1:1)          -->
       <!-- ======================================================== -->
-      <div v-if="studioMode === 'daw'" class="h-[48px] bg-[#141413] border border-[#282824] rounded-[8px] px-3.5 flex items-center justify-between shrink-0 gap-3 shadow-sm mt-2.5">
+      <div v-if="studioMode === 'daw'" class="min-h-[48px] py-1.5 md:py-0 md:h-[48px] bg-[#141413] border border-[#282824] rounded-[8px] px-2.5 sm:px-3.5 flex flex-wrap md:flex-nowrap items-center justify-between shrink-0 gap-2 sm:gap-3 shadow-sm mt-2.5 overflow-x-auto">
         <!-- Transport Left Dock: Controls + LCD Counter (Poppins Tabular) -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Rewind Button (32x32) -->
           <button
             type="button"
@@ -180,7 +180,7 @@
         </div>
 
         <!-- Transport Right Settings: 3 SEPARATE INSET PILLS (FigCraft Exact 1:1) -->
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <!-- 1. Music Props Display (172x32, bg #191917, border #282824) -->
           <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-[6px] bg-[#191917] border border-[#282824] text-xs font-medium">
             <span class="text-white font-semibold"><span class="font-mono tabular-nums">{{ activeDrill?.tempo || 80 }}</span> BPM</span>
@@ -216,7 +216,7 @@
       </div>
 
       <!-- Mic Disconnected Notice (FigCraft Screen_Studio_06) -->
-      <div v-if="micDisconnected" class="h-9 px-3 rounded-[6px] bg-[#221212] border border-[#EF4444]/30 flex items-center justify-between text-xs text-red-200 mt-2 shrink-0">
+      <div v-if="micDisconnected" class="min-h-9 py-1.5 px-3 rounded-[6px] bg-[#221212] border border-[#EF4444]/30 flex flex-wrap items-center justify-between gap-2 text-xs text-red-200 mt-2 shrink-0">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-[#EF4444]"></span>
           <span>Mikrofon terputus atau izin akses mikrofon belum diaktifkan pada browser.</span>

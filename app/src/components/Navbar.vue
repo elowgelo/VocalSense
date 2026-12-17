@@ -1,8 +1,8 @@
 <template>
-  <nav class="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0E0E0D]/92 backdrop-blur-md select-none">
-    <div class="max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Brand + Single Studio Nav Link -->
-      <div class="flex items-center gap-6">
+  <header class="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0E0E0D]/92 backdrop-blur-md select-none">
+    <nav aria-label="Navigasi utama" class="max-w-[1520px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Brand + Primary Navigation Links -->
+      <div class="flex items-center gap-5 lg:gap-6 min-w-0">
         <router-link
           to="/"
           class="flex items-center gap-2.5 text-white hover:opacity-90 transition-opacity shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40] rounded-[8px]"
@@ -14,25 +14,27 @@
           </span>
         </router-link>
 
-        <span class="hidden sm:block w-px h-4 bg-white/[0.1]" aria-hidden="true"></span>
+        <span class="hidden md:block w-px h-4 bg-white/[0.1]" aria-hidden="true"></span>
 
-        <!-- Single Navigation Destination: Studio -->
-        <div class="hidden sm:flex items-center gap-2 text-[13px]">
+        <!-- Primary Navigation Destinations -->
+        <div class="hidden md:flex items-center gap-1.5 text-[13px]">
           <router-link
-            to="/studio"
-            class="h-9 px-4 rounded-[8px] flex items-center transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
-            :class="$route.path.startsWith('/studio')
+            v-for="item in navLinks"
+            :key="item.to"
+            :to="item.to"
+            class="h-9 px-3.5 rounded-[8px] flex items-center transition-colors border whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+            :class="isNavActive(item.to)
               ? 'bg-[#191917] border-white/[0.12] text-[#D5FF40] font-medium'
               : 'border-transparent text-[#C4C7BA] hover:text-white hover:bg-[#191917] font-medium'"
           >
-            Studio
+            {{ item.label }}
           </router-link>
 
           <router-link
             v-if="isAdmin"
             to="/admin"
-            class="h-9 px-3 rounded-[8px] flex items-center gap-1.5 transition-colors border text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
-            :class="$route.path.startsWith('/admin')
+            class="h-9 px-3 rounded-[8px] flex items-center gap-1.5 transition-colors border text-xs font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+            :class="isNavActive('/admin')
               ? 'bg-[#D5FF40] border-[#D5FF40] text-[#0E0E0D] font-semibold'
               : 'border-white/[0.1] bg-[#191917] text-[#C4C7BA] hover:text-white hover:border-white/[0.18]'"
           >
@@ -43,7 +45,7 @@
       </div>
 
       <!-- Right: Account / Auth -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
         <template v-if="user">
           <router-link
             to="/billing"
@@ -63,7 +65,7 @@
 
           <button
             type="button"
-            class="hidden sm:inline-flex items-center h-9 px-3 rounded-[8px] text-xs font-medium text-[#A1A1AA] hover:text-white hover:bg-[#191917] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+            class="hidden md:inline-flex items-center h-9 px-3 rounded-[8px] text-xs font-medium text-[#A1A1AA] hover:text-white hover:bg-[#191917] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
             @click="handleLogout"
           >
             Keluar
@@ -88,7 +90,7 @@
         <!-- Mobile Menu Toggle -->
         <button
           type="button"
-          class="sm:hidden w-11 h-11 rounded-[8px] text-[#D4D6CC] hover:text-white hover:bg-[#191917] border border-[#282824] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
+          class="md:hidden w-11 h-11 rounded-[8px] text-[#D4D6CC] hover:text-white hover:bg-[#191917] border border-[#282824] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5FF40]"
           @click="mobileOpen = !mobileOpen"
           :aria-expanded="mobileOpen"
           aria-label="Buka menu navigasi"
@@ -96,21 +98,24 @@
           <span class="material-symbols-rounded text-[20px]">{{ mobileOpen ? 'close' : 'menu' }}</span>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Mobile Drawer (Studio + Auth only) -->
+    <!-- Mobile Navigation Drawer -->
     <Transition name="nav-accordion">
       <div
         v-if="mobileOpen"
-        class="sm:hidden border-t border-[#242421] bg-[#141413] px-4 py-4 space-y-2 font-['Poppins'] text-sm"
+        class="md:hidden border-t border-[#242421] bg-[#141413] px-4 py-4 space-y-1.5 font-['Poppins'] text-sm"
       >
         <router-link
-          to="/studio"
+          v-for="item in navLinks"
+          :key="item.to"
+          :to="item.to"
           class="flex items-center justify-between min-h-[44px] px-3.5 rounded-[8px] transition-colors"
-          :class="$route.path.startsWith('/studio') ? 'bg-[#191917] text-[#D5FF40] font-semibold border border-[#D5FF40]' : 'text-[#D4D6CC] hover:text-white hover:bg-[#191917]'"
+          :class="isNavActive(item.to) ? 'bg-[#191917] text-[#D5FF40] font-semibold border border-[#3E520A]' : 'text-[#D4D6CC] hover:text-white hover:bg-[#191917]'"
           @click="mobileOpen = false"
         >
-          <span>Studio</span>
+          <span>{{ item.label }}</span>
+          <span class="material-symbols-rounded text-[16px] opacity-60">chevron_right</span>
         </router-link>
 
         <router-link
@@ -120,15 +125,24 @@
           @click="mobileOpen = false"
         >
           <span>Panel Admin</span>
+          <span class="material-symbols-rounded text-[16px]">admin_panel_settings</span>
         </router-link>
 
-        <div class="pt-2 border-t border-[#242421]">
+        <div class="pt-2 mt-2 border-t border-[#242421] space-y-1.5">
           <template v-if="user">
-            <div class="flex items-center justify-between min-h-[44px] px-2">
+            <router-link
+              to="/billing"
+              class="flex items-center justify-between min-h-[44px] px-3.5 rounded-[8px] text-xs text-[#C4C7BA] hover:text-white hover:bg-[#191917] font-medium"
+              @click="mobileOpen = false"
+            >
+              <span>Paket &amp; Tagihan</span>
+              <span class="px-2 py-0.5 rounded-[4px] bg-[#1A2204] border border-[#3E520A] text-[#D5FF40] text-[11px]">{{ tierLabel }}</span>
+            </router-link>
+            <div class="flex items-center justify-between min-h-[44px] px-3.5">
               <router-link to="/profile" class="text-xs text-white hover:text-[#D5FF40] font-medium" @click="mobileOpen = false">
-                {{ user.name || 'Pengguna' }} ({{ tierLabel }})
+                Profil: {{ user.name || 'Pengguna' }}
               </router-link>
-              <button type="button" class="min-h-[44px] px-2 text-xs text-[#FCA5A5] font-medium" @click="handleLogout">
+              <button type="button" class="min-h-[44px] px-2 text-xs text-[#FCA5A5] font-medium cursor-pointer" @click="handleLogout">
                 Keluar
               </button>
             </div>
@@ -154,17 +168,30 @@
         </div>
       </div>
     </Transition>
-  </nav>
+  </header>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { api, getStoredUser } from '../api/client';
 
+const route = useRoute();
 const router = useRouter();
 const user = ref(null);
 const mobileOpen = ref(false);
+
+const navLinks = [
+  { to: '/', label: 'Beranda' },
+  { to: '/studio', label: 'Studio' },
+  { to: '/tuner', label: 'Tuner' },
+  { to: '/range-finder', label: 'Jangkauan Vokal' },
+];
+
+function isNavActive(path) {
+  if (path === '/') return route.path === '/';
+  return route.path === path || route.path.startsWith(`${path}/`);
+}
 
 const isAdmin = computed(() => {
   const r = (user.value?.role || '').toUpperCase();

@@ -2,6 +2,7 @@
 import { ref, reactive, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import Navbar from '../components/Navbar.vue';
+import Footer from '../components/Footer.vue';
 import { api } from '../api/client';
 import { loginWithGoogle } from '../utils/googleAuth';
 
@@ -414,7 +415,6 @@ async function handleGoogleSSO() {
 
     </main>
 
-    <!-- Bottom Aesthetic Spacer (Keep frame centered at 1440x960 desktop ratio) -->
-    <footer class="h-6 w-full shrink-0"></footer>
+    <Footer compact />
   </div>
 </template>
