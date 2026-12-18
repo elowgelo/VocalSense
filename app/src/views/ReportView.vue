@@ -370,7 +370,6 @@
           <!-- Radar_Canvas: Freely sits on canvas with ZERO outer border or background box -->
           <div
             class="h-[210px] w-full relative flex items-center justify-center select-none"
-            @mouseenter="showRadarHUD = true"
             @mouseleave="showRadarHUD = false"
           >
             <!-- Dynamic SVG Radar with exact mathematical 5-pillar points -->
@@ -412,60 +411,79 @@
                 fill="#2B3714" fill-opacity="0.8" stroke="#D4FF40" stroke-width="1.8"
               />
 
-              <!-- Real Dynamic 5 Vertex Dots (6x6) -->
-              <rect
+              <!-- Real Dynamic 5 Vertex Dots (6x6) + Generous Hover Targets -->
+              <g
                 v-for="(dot, i) in radarPolygonPoints.dots"
                 :key="'v-dot-' + i"
-                :x="dot.x" :y="dot.y" width="6" height="6" fill="#D4FF40" rx="1"
-              />
+                class="cursor-pointer"
+                @mouseenter="hoveredPillarIndex = i; showRadarHUD = true"
+              >
+                <circle :cx="dot.x + 3" :cy="dot.y + 3" r="18" fill="transparent" />
+                <circle
+                  v-if="showRadarHUD && hoveredPillarIndex === i"
+                  :cx="dot.x + 3"
+                  :cy="dot.y + 3"
+                  r="8"
+                  fill="none"
+                  stroke="#D4FF40"
+                  stroke-width="1.5"
+                />
+                <rect :x="dot.x" :y="dot.y" width="6" height="6" fill="#D4FF40" rx="1" />
+              </g>
 
-              <!-- 5 Axis Labels with Real Pillar Values -->
+              <!-- 5 Interactive Axis Labels with Real Pillar Values -->
               <!-- 0: Akurasi Nada (Top) -->
-              <text x="230" y="16" text-anchor="middle" fill="#A1A1AA" font-size="10.5" font-weight="500">Akurasi Nada</text>
-              <text x="230" y="29" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ pitchAccuracy }}%</text>
+              <g class="cursor-pointer" @mouseenter="hoveredPillarIndex = 0; showRadarHUD = true">
+                <rect x="180" y="2" width="100" height="32" fill="transparent" />
+                <text x="230" y="16" text-anchor="middle" :fill="showRadarHUD && hoveredPillarIndex === 0 ? '#FFFFFF' : '#A1A1AA'" font-size="10.5" font-weight="500">Akurasi Nada</text>
+                <text x="230" y="29" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ pitchAccuracy }}%</text>
+              </g>
 
               <!-- 1: Stabilitas Pitch (Top Right) -->
-              <text x="355" y="80" text-anchor="middle" fill="#A1A1AA" font-size="10.5" font-weight="500">Stabilitas Pitch</text>
-              <text x="355" y="93" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ pitchStability }}%</text>
+              <g class="cursor-pointer" @mouseenter="hoveredPillarIndex = 1; showRadarHUD = true">
+                <rect x="305" y="66" width="100" height="34" fill="transparent" />
+                <text x="355" y="80" text-anchor="middle" :fill="showRadarHUD && hoveredPillarIndex === 1 ? '#FFFFFF' : '#A1A1AA'" font-size="10.5" font-weight="500">Stabilitas Pitch</text>
+                <text x="355" y="93" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ pitchStability }}%</text>
+              </g>
 
               <!-- 2: Kualitas Vibrato (Bottom Right) -->
-              <text x="290" y="185" text-anchor="middle" fill="#A1A1AA" font-size="10.5" font-weight="500">Kualitas Vibrato</text>
-              <text x="290" y="198" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ vibratoQuality }}%</text>
+              <g class="cursor-pointer" @mouseenter="hoveredPillarIndex = 2; showRadarHUD = true">
+                <rect x="240" y="170" width="100" height="34" fill="transparent" />
+                <text x="290" y="185" text-anchor="middle" :fill="showRadarHUD && hoveredPillarIndex === 2 ? '#FFFFFF' : '#A1A1AA'" font-size="10.5" font-weight="500">Kualitas Vibrato</text>
+                <text x="290" y="198" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ vibratoQuality }}%</text>
+              </g>
 
               <!-- 3: Kontrol Napas (Bottom Left) -->
-              <text x="170" y="185" text-anchor="middle" fill="#A1A1AA" font-size="10.5" font-weight="500">Kontrol Napas</text>
-              <text x="170" y="198" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ breathSupport }}%</text>
+              <g class="cursor-pointer" @mouseenter="hoveredPillarIndex = 3; showRadarHUD = true">
+                <rect x="120" y="170" width="100" height="34" fill="transparent" />
+                <text x="170" y="185" text-anchor="middle" :fill="showRadarHUD && hoveredPillarIndex === 3 ? '#FFFFFF' : '#A1A1AA'" font-size="10.5" font-weight="500">Kontrol Napas</text>
+                <text x="170" y="198" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ breathSupport }}%</text>
+              </g>
 
               <!-- 4: Resonansi (Top Left) -->
-              <text x="105" y="80" text-anchor="middle" fill="#A1A1AA" font-size="10.5" font-weight="500">Resonansi</text>
-              <text x="105" y="93" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ resonance }}%</text>
+              <g class="cursor-pointer" @mouseenter="hoveredPillarIndex = 4; showRadarHUD = true">
+                <rect x="55" y="66" width="100" height="34" fill="transparent" />
+                <text x="105" y="80" text-anchor="middle" :fill="showRadarHUD && hoveredPillarIndex === 4 ? '#FFFFFF' : '#A1A1AA'" font-size="10.5" font-weight="500">Resonansi</text>
+                <text x="105" y="93" text-anchor="middle" fill="#D4FF40" font-size="11" font-weight="700">{{ resonance }}%</text>
+              </g>
             </svg>
 
-            <!-- Radar_Hover_HUD_Popover (Screen 06 FigCraft Exact 210x148px) -->
+            <!-- Radar_Hover_HUD_Popover (Dynamic 5-Pillar Detail) -->
             <transition name="fade">
               <div
                 v-if="showRadarHUD"
-                class="absolute bottom-2 right-2 z-20 w-[210px] bg-[#141413] border border-[#282824] rounded-[6px] p-2.5 shadow-2xl text-[10px] space-y-1.5"
+                class="absolute bottom-2 right-2 z-20 w-[225px] bg-[#141413] border border-[#282824] rounded-[6px] p-2.5 shadow-2xl text-[10px] space-y-1.5 pointer-events-none"
               >
-                <div class="font-bold text-white text-xs">Detail Pilar: Akurasi Nada</div>
-                <div class="text-[#D4FF40] font-semibold text-[11px]">Skor <span class="font-mono tabular-nums">{{ pitchAccuracy }}%</span> ({{ pitchAccuracy >= 80 ? 'Memenuhi Standar' : 'Perlu Latihan' }})</div>
+                <div class="font-bold text-white text-xs">Detail Pilar: {{ activeRadarPillar.title }}</div>
+                <div class="text-[#D4FF40] font-semibold text-[11px]">
+                  Skor <span class="font-mono tabular-nums">{{ activeRadarPillar.score }}%</span>
+                  ({{ activeRadarPillar.score >= 80 ? 'Memenuhi Standar' : 'Perlu Latihan' }})
+                </div>
                 <div class="h-px bg-[#282824] w-full"></div>
                 <div class="space-y-1 text-[#A1A1AA]">
-                  <div class="flex justify-between">
-                    <span>Deviasi Rata-rata</span>
-                    <span class="text-white font-medium">{{ avgPitchCents.toFixed(1) }} sen</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Toleransi Konservatori</span>
-                    <span class="text-white font-medium">±20 sen</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Konsistensi Intonasi</span>
-                    <span class="text-white font-medium">{{ pitchAccuracy }}% Stabil</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span>Rekomendasi Latihan</span>
-                    <span class="text-[#D4FF40] font-semibold">Interval {{ tessituraRangeLabel.split(' ')[0] || 'C4' }}</span>
+                  <div v-for="row in activeRadarPillar.rows" :key="row.label" class="flex justify-between gap-2">
+                    <span>{{ row.label }}</span>
+                    <span :class="row.highlight ? 'text-[#D4FF40] font-semibold' : 'text-white font-medium'">{{ row.value }}</span>
                   </div>
                 </div>
               </div>
@@ -1036,6 +1054,63 @@ const route = useRoute();
 
 const isNavOpen = ref(false);
 const showRadarHUD = ref(false);
+const hoveredPillarIndex = ref(0);
+
+const activeRadarPillar = computed(() => {
+  const pillars = [
+    {
+      title: 'Akurasi Nada',
+      score: pitchAccuracy.value,
+      rows: [
+        { label: 'Deviasi Rata-rata', value: `±${avgPitchCents.value.toFixed(1)} sen` },
+        { label: 'Toleransi Konservatori', value: '±20 sen' },
+        { label: 'Konsistensi Intonasi', value: `${pitchAccuracy.value}% In-Tune` },
+        { label: 'Rekomendasi Latihan', value: `Interval ${tessituraRangeLabel.value.split(' ')[0] || 'C4'}`, highlight: true },
+      ],
+    },
+    {
+      title: 'Stabilitas Pitch',
+      score: pitchStability.value,
+      rows: [
+        { label: 'Stabilitas Laring (Jitter)', value: `${jitterPct.value}%` },
+        { label: 'Batas Normal Klinis', value: '< 1.04%' },
+        { label: 'Kestabilan Nada', value: `${pitchStability.value}% Stabil` },
+        { label: 'Rekomendasi Latihan', value: 'Sustain Straight Tone', highlight: true },
+      ],
+    },
+    {
+      title: 'Kualitas Vibrato',
+      score: vibratoQuality.value,
+      rows: [
+        { label: 'Laju Modulasi', value: vibratoRateHz.value > 0 ? `${vibratoRateHz.value.toFixed(1)} Hz` : 'Nada Lurus' },
+        { label: 'Target Konservatori', value: '5.0–7.0 Hz' },
+        { label: 'Ayunan Nada (Extent)', value: `±${vibratoExtentCents.value} sen` },
+        { label: 'Rekomendasi Latihan', value: 'Relaksasi Laring', highlight: true },
+      ],
+    },
+    {
+      title: 'Kontrol Napas',
+      score: breathSupport.value,
+      rows: [
+        { label: 'Stabilitas Amplitudo', value: `${shimmerPct.value}% Shimmer` },
+        { label: 'Batas Normal Klinis', value: '< 3.81%' },
+        { label: 'Dukungan Diafragma', value: `${breathSupport.value}%` },
+        { label: 'Rekomendasi Latihan', value: 'Appoggio & Breath Flow', highlight: true },
+      ],
+    },
+    {
+      title: 'Resonansi',
+      score: resonance.value,
+      rows: [
+        { label: 'Chest / Mixed Voice', value: `${registerDistribution.value.chest}% / ${registerDistribution.value.mixed}%` },
+        { label: 'Head Voice', value: `${registerDistribution.value.head}%` },
+        { label: 'Kejernihan Harmonik', value: `${resonance.value}%` },
+        { label: 'Rekomendasi Latihan', value: 'Formant Mask & Vowel', highlight: true },
+      ],
+    },
+  ];
+  return pillars[hoveredPillarIndex.value] || pillars[0];
+});
 const showExportModal = ref(false);
 const showTargetedDrillModal = ref(false);
 const selectedDrillNote = ref('');

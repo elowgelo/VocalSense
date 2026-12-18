@@ -447,7 +447,7 @@ def analyze_audio_signal(
     voiced_seconds = round(float(voiced_indices.size) * frame_dur, 2)
 
     # Honest zero response when no sustained vocal phonation is detected (filters out sporadic noise blips)
-    if voiced_indices.size < 10 or voiced_seconds < 0.25:
+    if voiced_indices.size < 15 or voiced_seconds < 0.40:
         return _unvoiced_response(duration_sec, orig_sr, waveform_peaks)
 
     # --- SDD 2.4.2 & 2.4.3 MIDI & Cents ---
@@ -690,11 +690,13 @@ def analyze_audio_signal(
     e_all = float(np.sum(power_spec[spec_freqs >= 50.0]))
     e_core = float(np.sum(power_spec[(spec_freqs >= 100.0) & (spec_freqs <= 4200.0)]))
     core_ratio = (e_core / e_all) if e_all > 1e-12 else 0.0
-    # Spectral flatness penalty (pure noise has high flatness ~1.0, pitched voice has low flatness <0.15)
+    # Spectral flatness penalty (pure noise has high flatness ~0.4-1.0, pitched voice has low flatness <0.15)
     pos_spec = power_spec[spec_freqs >= 80.0] + 1e-12
     geo_mean = float(np.exp(np.mean(np.log(pos_spec))))
     arith_mean = float(np.mean(pos_spec))
     flatness = min(1.0, geo_mean / max(arith_mean, 1e-12))
+    if flatness >= 0.35:
+        return _unvoiced_response(duration_sec, orig_sr, waveform_peaks)
     harmonic_clarity = max(0.0, 1.0 - flatness * 1.4)
     resonance_score = round(
         max(0.0, min(98.0, (core_ratio * 58.0 + harmonic_clarity * 40.0))), 1
