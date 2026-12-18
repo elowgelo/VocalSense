@@ -286,7 +286,7 @@ const chartData = computed(() => {
       : (delta >= 0 ? `Peningkatan +${delta} Poin vs Baseline` : `Penurunan ${delta} Poin vs Baseline`);
 
     const x = n === 1 ? 450 : Math.round(60 + (idx / (n - 1)) * 780);
-    const y = Math.max(35, Math.min(225, Math.round(225 - ((score - 40) / 60) * 190)));
+    const y = Math.max(30, Math.min(235, Math.round(210 - ((score - 40) / 60) * 180)));
 
     return {
       id: rep.id,
@@ -329,7 +329,7 @@ const areaPath = computed(() => {
   if (!pts || pts.length < 2) return '';
   const first = pts[0];
   const last = pts[pts.length - 1];
-  return `${splinePath.value} L ${last.x} 265 L ${first.x} 265 Z`;
+  return `${splinePath.value} L ${last.x} 245 L ${first.x} 245 Z`;
 });
 
 // Real Session Ledger Rows
@@ -917,96 +917,98 @@ onUnmounted(() => {
           </div>
 
           <!-- Curve_Canvas: The Card (867x275, fill #191917, stroke #282824) -->
-          <div class="relative w-full h-[220px] sm:h-[260px] xl:h-auto xl:flex-1 xl:min-h-0 bg-[#191917] border border-[#282824] rounded-[6px] p-3 flex flex-col justify-between overflow-hidden shadow-inner">
-            <svg
-              v-if="chartData.length > 0"
-              class="w-full h-full overflow-visible"
-              viewBox="0 0 900 270"
-              preserveAspectRatio="none"
-            >
-              <!-- Y-Axis Grid Lines & Labels -->
-              <g stroke="#232320" stroke-width="1">
-                <line x1="45" y1="35" x2="880" y2="35" stroke-dasharray="3,3" />
-                <line x1="45" y1="95" x2="880" y2="95" stroke-dasharray="3,3" />
-                <line x1="45" y1="155" x2="880" y2="155" stroke-dasharray="3,3" />
-                <line x1="45" y1="215" x2="880" y2="215" stroke-dasharray="3,3" />
-              </g>
+          <div class="relative w-full h-[240px] sm:h-[280px] xl:h-auto xl:flex-1 xl:min-h-0 bg-[#191917] border border-[#282824] rounded-[6px] p-3 flex flex-col justify-between gap-1.5 overflow-hidden shadow-inner">
+            <div class="relative flex-1 min-h-0 w-full">
+              <svg
+                v-if="chartData.length > 0"
+                class="w-full h-full"
+                viewBox="0 0 900 250"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <!-- Y-Axis Grid Lines & Labels -->
+                <g stroke="#232320" stroke-width="1">
+                  <line x1="45" y1="30" x2="880" y2="30" stroke-dasharray="3,3" />
+                  <line x1="45" y1="90" x2="880" y2="90" stroke-dasharray="3,3" />
+                  <line x1="45" y1="150" x2="880" y2="150" stroke-dasharray="3,3" />
+                  <line x1="45" y1="210" x2="880" y2="210" stroke-dasharray="3,3" />
+                </g>
 
-              <g fill="#A1A1AA" font-size="9.5" font-family="'Poppins', sans-serif">
-                <text x="16" y="39">100</text>
-                <text x="22" y="99">80</text>
-                <text x="22" y="159">60</text>
-                <text x="22" y="219">40</text>
-              </g>
+                <g fill="#A1A1AA" font-size="11" font-family="'Poppins', sans-serif">
+                  <text x="12" y="34">100</text>
+                  <text x="18" y="94">80</text>
+                  <text x="18" y="154">60</text>
+                  <text x="18" y="214">40</text>
+                </g>
 
-              <!-- Target Benchmark Line: Standar Konservatori 80 -->
-              <line x1="45" y1="95" x2="880" y2="95" stroke="#2E3D1E" stroke-width="1.5" stroke-dasharray="6,4" />
-              <text x="690" y="90" fill="#C0C2B8" font-size="9" font-family="'Poppins', sans-serif">Standar Konservatori 80</text>
+                <!-- Target Benchmark Line: Standar Konservatori 80 -->
+                <line x1="45" y1="90" x2="880" y2="90" stroke="#2E3D1E" stroke-width="1.5" stroke-dasharray="6,4" />
+                <text x="720" y="84" fill="#C0C2B8" font-size="10.5" font-family="'Poppins', sans-serif">Standar Konservatori 80</text>
 
-              <!-- Gradient & Curve Path -->
-              <defs>
-                <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#D5FF40" stop-opacity="0.18" />
-                  <stop offset="100%" stop-color="#D5FF40" stop-opacity="0.0" />
-                </linearGradient>
-              </defs>
+                <!-- Gradient & Curve Path -->
+                <defs>
+                  <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#D5FF40" stop-opacity="0.18" />
+                    <stop offset="100%" stop-color="#D5FF40" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
 
-              <path v-if="areaPath" :d="areaPath" fill="url(#chartGradient)" />
-              <path v-if="splinePath" :d="splinePath" fill="none" stroke="#D5FF40" stroke-width="2.5" />
+                <path v-if="areaPath" :d="areaPath" fill="url(#chartGradient)" />
+                <path v-if="splinePath" :d="splinePath" fill="none" stroke="#D5FF40" stroke-width="2.5" stroke-linecap="round" />
 
-              <!-- Interactive Data Points -->
-              <g v-for="pt in chartData" :key="pt.id">
-                <circle
-                  :cx="pt.x"
-                  :cy="pt.y"
-                  r="5"
-                  fill="#D5FF40"
-                  class="cursor-pointer transition-transform hover:scale-125"
-                  @mouseenter="hoveredPoint = pt"
-                />
-                <circle
-                  v-if="activeTooltipPoint && activeTooltipPoint.id === pt.id"
-                  :cx="pt.x"
-                  :cy="pt.y"
-                  r="9"
-                  fill="none"
-                  stroke="#D5FF40"
-                  stroke-width="1.5"
-                />
-              </g>
-            </svg>
+                <!-- Interactive Data Points -->
+                <g v-for="pt in chartData" :key="pt.id">
+                  <circle
+                    :cx="pt.x"
+                    :cy="pt.y"
+                    r="5"
+                    fill="#D5FF40"
+                    class="cursor-pointer"
+                    @mouseenter="hoveredPoint = pt"
+                  />
+                  <circle
+                    v-if="activeTooltipPoint && activeTooltipPoint.id === pt.id"
+                    :cx="pt.x"
+                    :cy="pt.y"
+                    r="9"
+                    fill="none"
+                    stroke="#D5FF40"
+                    stroke-width="1.5"
+                  />
+                </g>
+              </svg>
 
-            <!-- Empty Canvas Message -->
-            <div v-else class="h-full flex flex-col items-center justify-center text-center p-4 text-[#A1A1AA] space-y-1">
-              <span class="text-xs">Belum ada riwayat sesi vokal untuk membuat kurva tren.</span>
-              <router-link to="/studio" class="text-xs text-[#D5FF40] font-semibold hover:underline">
-                Mulai Sesi Rekaman Pertama →
-              </router-link>
-            </div>
-
-            <!-- Active_Tooltip: FigCraft Screen_02 Exact (155x58, #191917, stroke #D5FF40) -->
-            <div
-              v-if="activeTooltipPoint && chartData.length > 0"
-              class="absolute z-20 w-[170px] bg-[#191917] border border-[#D5FF40] rounded-[6px] px-3 py-2 shadow-2xl pointer-events-none transform -translate-x-1/2 -translate-y-full transition-[width,left,transform,background-color,border-color] duration-150"
-              :style="{
-                left: `${(activeTooltipPoint.x / 900) * 100}%`,
-                top: `${Math.max(14, (activeTooltipPoint.y / 270) * 100 - 8)}%`
-              }"
-            >
-              <div class="text-[10px] font-semibold text-[#D5FF40] truncate">
-                {{ activeTooltipPoint.session }} ({{ activeTooltipPoint.label }})
+              <!-- Empty Canvas Message -->
+              <div v-else class="h-full flex flex-col items-center justify-center text-center p-4 text-[#A1A1AA] space-y-1">
+                <span class="text-xs">Belum ada riwayat sesi vokal untuk membuat kurva tren.</span>
+                <router-link to="/studio" class="text-xs text-[#D5FF40] font-semibold hover:underline">
+                  Mulai Sesi Rekaman Pertama →
+                </router-link>
               </div>
-              <div class="text-[11.5px] font-bold text-white leading-tight mt-0.5">
-                Skor <span class="font-mono tabular-nums">{{ activeTooltipPoint.score }}</span>, akurasi <span class="font-mono tabular-nums">{{ activeTooltipPoint.pitchAcc }}</span>
-              </div>
-              <div class="text-[9.5px] text-[#C0C2B8] mt-0.5 font-medium truncate">
-                {{ activeTooltipPoint.deltaText }}
+
+              <!-- Active_Tooltip: Clamped inside canvas bounds -->
+              <div
+                v-if="activeTooltipPoint && chartData.length > 0"
+                class="absolute z-20 w-[180px] bg-[#191917] border border-[#D5FF40] rounded-[6px] px-3 py-2 shadow-2xl pointer-events-none transform -translate-x-1/2 -translate-y-full transition-[left,top] duration-150"
+                :style="{
+                  left: `${Math.min(86, Math.max(14, (activeTooltipPoint.x / 900) * 100))}%`,
+                  top: `${Math.max(24, (activeTooltipPoint.y / 250) * 100 - 6)}%`
+                }"
+              >
+                <div class="text-[10px] font-semibold text-[#D5FF40] truncate">
+                  {{ activeTooltipPoint.session }} ({{ activeTooltipPoint.label }})
+                </div>
+                <div class="text-[11.5px] font-bold text-white leading-tight mt-0.5">
+                  Skor <span class="font-mono tabular-nums">{{ activeTooltipPoint.score }}</span>, akurasi <span class="font-mono tabular-nums">{{ activeTooltipPoint.pitchAcc }}</span>
+                </div>
+                <div class="text-[9.5px] text-[#C0C2B8] mt-0.5 font-medium truncate">
+                  {{ activeTooltipPoint.deltaText }}
+                </div>
               </div>
             </div>
 
             <!-- X-Axis Real Date Labels -->
-            <div v-if="chartData.length > 0" class="flex justify-between text-[9px] text-[#A1A1AA] font-normal pt-1 border-t border-[#282824]/60 px-4 sm:px-8 shrink-0">
-              <span v-for="pt in chartData" :key="pt.id">{{ pt.shortDate }}</span>
+            <div v-if="chartData.length > 0" class="flex justify-between gap-2 text-[10px] text-[#A1A1AA] font-normal pt-1.5 border-t border-[#282824]/60 px-4 sm:px-8 shrink-0 overflow-hidden">
+              <span v-for="(pt, idx) in chartData" :key="pt.id" v-show="chartData.length <= 8 || idx === 0 || idx === chartData.length - 1 || idx % Math.ceil(chartData.length / 7) === 0" class="whitespace-nowrap">{{ pt.shortDate }}</span>
             </div>
           </div>
         </div>

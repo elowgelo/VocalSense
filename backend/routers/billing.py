@@ -318,6 +318,7 @@ def _call_doku_checkout(
     payment_method: str,
     bank_code: Optional[str],
     due_minutes: int = 60,
+    public_base_override: Optional[str] = None,
 ) -> tuple[Optional[str], Optional[str], Optional[str]]:
     """
     Create a DOKU Checkout payment session via POST /checkout/v1/payment.
@@ -338,7 +339,12 @@ def _call_doku_checkout(
     request_id = str(uuid.uuid4())
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    public_base = (os.getenv("APP_PUBLIC_URL") or config.APP_PUBLIC_URL or "http://localhost:5173").rstrip("/")
+    public_base = (
+        public_base_override
+        or os.getenv("APP_PUBLIC_URL")
+        or config.APP_PUBLIC_URL
+        or "http://localhost:5173"
+    ).rstrip("/")
     payment_obj: Dict[str, Any] = {
         "payment_due_date": due_minutes,
     }
@@ -554,8 +560,31 @@ def validate_promo(body: PromoValidateIn, user: User = Depends(get_current_user)
     }
 
 
+def _resolve_request_public_base(request: Request) -> Optional[str]:
+    """Match DOKU callback_url origin to the browser's exact origin (e.g. vocalsense.my.id vs www.vocalsense.my.id) so localStorage auth persists on redirect."""
+    from urllib.parse import urlparse
+
+    raw = (request.headers.get("origin") or request.headers.get("referer") or "").strip()
+    if not raw:
+        return None
+    parsed = urlparse(raw)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return None
+    origin = f"{parsed.scheme}://{parsed.netloc}".rstrip("/")
+    allowed = {o.rstrip("/") for o in (config.ALLOWED_ORIGINS or [])}
+    host = (parsed.hostname or "").lower()
+    if origin in allowed or host in ("vocalsense.my.id", "www.vocalsense.my.id", "localhost", "127.0.0.1"):
+        return origin
+    return None
+
+
 @router.post("/subscriptions/checkout")
-def checkout(body: CheckoutIn, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+def checkout(
+    body: CheckoutIn,
+    request: Request,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
     pricing = _calculate_order_pricing(body.plan_id, body.promo_code)
     plan = pricing["plan"]
     now_utc = datetime.now(timezone.utc)
@@ -576,6 +605,7 @@ def checkout(body: CheckoutIn, user: User = Depends(get_current_user), db: Sessi
         payment_method=method_label,
         bank_code=body.bank_code,
         due_minutes=due_minutes,
+        public_base_override=_resolve_request_public_base(request),
     )
 
     if err_detail:
