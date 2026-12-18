@@ -267,12 +267,45 @@ const acousticParams = computed(() => {
 });
 
 // Real Trendline Data Points & Spline Path
+const chartContainerRef = ref(null);
+const chartWidth = ref(900);
+const chartHeight = ref(250);
+let chartResizeObserver = null;
+
+const chartMetrics = computed(() => {
+  const w = Math.max(280, chartWidth.value);
+  const h = Math.max(160, chartHeight.value);
+  const padLeft = 40;
+  const padRight = 18;
+  const padTop = 22;
+  const padBottom = 18;
+  const plotW = Math.max(120, w - padLeft - padRight);
+  const plotH = Math.max(80, h - padTop - padBottom);
+  const yForScore = (sc) => Math.round(padTop + ((100 - Math.max(30, Math.min(100, sc))) / 70) * plotH);
+  return {
+    w,
+    h,
+    padLeft,
+    padRight,
+    padTop,
+    padBottom,
+    plotW,
+    plotH,
+    y100: yForScore(100),
+    y80: yForScore(80),
+    y60: yForScore(60),
+    y40: yForScore(40),
+    yForScore,
+  };
+});
+
 const chartData = computed(() => {
   const reps = [...filteredReports.value].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
   const n = reps.length;
   if (n === 0) return [];
 
   const baselineScore = Math.round(Number(reps[0].overall_score ?? 0));
+  const m = chartMetrics.value;
 
   return reps.map((rep, idx) => {
     const d = rep.created_at ? new Date(rep.created_at) : new Date();
@@ -285,8 +318,10 @@ const chartData = computed(() => {
       ? 'Baseline Rekaman Awal' 
       : (delta >= 0 ? `Peningkatan +${delta} Poin vs Baseline` : `Penurunan ${delta} Poin vs Baseline`);
 
-    const x = n === 1 ? 450 : Math.round(60 + (idx / (n - 1)) * 780);
-    const y = Math.max(30, Math.min(235, Math.round(210 - ((score - 40) / 60) * 180)));
+    const x = n === 1
+      ? Math.round(m.padLeft + m.plotW / 2)
+      : Math.round(m.padLeft + (idx / (n - 1)) * m.plotW);
+    const y = m.yForScore(score);
 
     return {
       id: rep.id,
@@ -329,7 +364,8 @@ const areaPath = computed(() => {
   if (!pts || pts.length < 2) return '';
   const first = pts[0];
   const last = pts[pts.length - 1];
-  return `${splinePath.value} L ${last.x} 245 L ${first.x} 245 Z`;
+  const bottomY = chartMetrics.value.h - 4;
+  return `${splinePath.value} L ${last.x} ${bottomY} L ${first.x} ${bottomY} Z`;
 });
 
 // Real Session Ledger Rows
@@ -542,6 +578,30 @@ function handleNetworkOnline() {
   }
 }
 
+const updateChartSize = () => {
+  if (chartContainerRef.value) {
+    const rect = chartContainerRef.value.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      chartWidth.value = Math.round(rect.width);
+      chartHeight.value = Math.round(rect.height);
+    }
+  }
+};
+
+watch(chartContainerRef, (el) => {
+  if (chartResizeObserver) {
+    chartResizeObserver.disconnect();
+    chartResizeObserver = null;
+  }
+  if (el) {
+    updateChartSize();
+    if (typeof ResizeObserver !== 'undefined') {
+      chartResizeObserver = new ResizeObserver(updateChartSize);
+      chartResizeObserver.observe(el);
+    }
+  }
+});
+
 onMounted(() => {
   storedUser.value = getStoredUser();
   window.addEventListener('auth-change', syncAuth);
@@ -549,6 +609,7 @@ onMounted(() => {
   loadData();
   window.addEventListener('click', handleGlobalClick);
   window.addEventListener('online', handleNetworkOnline);
+  window.addEventListener('resize', updateChartSize);
 });
 
 onUnmounted(() => {
@@ -556,6 +617,11 @@ onUnmounted(() => {
   window.removeEventListener('storage', syncAuth);
   window.removeEventListener('click', handleGlobalClick);
   window.removeEventListener('online', handleNetworkOnline);
+  window.removeEventListener('resize', updateChartSize);
+  if (chartResizeObserver) {
+    chartResizeObserver.disconnect();
+    chartResizeObserver = null;
+  }
 });
 </script>
 
@@ -918,31 +984,30 @@ onUnmounted(() => {
 
           <!-- Curve_Canvas: The Card (867x275, fill #191917, stroke #282824) -->
           <div class="relative w-full h-[240px] sm:h-[280px] xl:h-auto xl:flex-1 xl:min-h-0 bg-[#191917] border border-[#282824] rounded-[6px] p-3 flex flex-col justify-between gap-1.5 overflow-hidden shadow-inner">
-            <div class="relative flex-1 min-h-0 w-full">
+            <div ref="chartContainerRef" class="relative flex-1 min-h-0 w-full">
               <svg
                 v-if="chartData.length > 0"
-                class="w-full h-full"
-                viewBox="0 0 900 250"
-                preserveAspectRatio="xMidYMid meet"
+                class="w-full h-full block"
+                :viewBox="`0 0 ${chartMetrics.w} ${chartMetrics.h}`"
               >
                 <!-- Y-Axis Grid Lines & Labels -->
                 <g stroke="#232320" stroke-width="1">
-                  <line x1="45" y1="30" x2="880" y2="30" stroke-dasharray="3,3" />
-                  <line x1="45" y1="90" x2="880" y2="90" stroke-dasharray="3,3" />
-                  <line x1="45" y1="150" x2="880" y2="150" stroke-dasharray="3,3" />
-                  <line x1="45" y1="210" x2="880" y2="210" stroke-dasharray="3,3" />
+                  <line :x1="chartMetrics.padLeft" :y1="chartMetrics.y100" :x2="chartMetrics.w - chartMetrics.padRight" :y2="chartMetrics.y100" stroke-dasharray="3,3" />
+                  <line :x1="chartMetrics.padLeft" :y1="chartMetrics.y80" :x2="chartMetrics.w - chartMetrics.padRight" :y2="chartMetrics.y80" stroke-dasharray="3,3" />
+                  <line :x1="chartMetrics.padLeft" :y1="chartMetrics.y60" :x2="chartMetrics.w - chartMetrics.padRight" :y2="chartMetrics.y60" stroke-dasharray="3,3" />
+                  <line :x1="chartMetrics.padLeft" :y1="chartMetrics.y40" :x2="chartMetrics.w - chartMetrics.padRight" :y2="chartMetrics.y40" stroke-dasharray="3,3" />
                 </g>
 
-                <g fill="#A1A1AA" font-size="11" font-family="'Poppins', sans-serif">
-                  <text x="12" y="34">100</text>
-                  <text x="18" y="94">80</text>
-                  <text x="18" y="154">60</text>
-                  <text x="18" y="214">40</text>
+                <g fill="#A1A1AA" font-size="10.5" font-family="'Poppins', sans-serif">
+                  <text x="6" :y="chartMetrics.y100 + 4">100</text>
+                  <text x="12" :y="chartMetrics.y80 + 4">80</text>
+                  <text x="12" :y="chartMetrics.y60 + 4">60</text>
+                  <text x="12" :y="chartMetrics.y40 + 4">40</text>
                 </g>
 
                 <!-- Target Benchmark Line: Standar Konservatori 80 -->
-                <line x1="45" y1="90" x2="880" y2="90" stroke="#2E3D1E" stroke-width="1.5" stroke-dasharray="6,4" />
-                <text x="720" y="84" fill="#C0C2B8" font-size="10.5" font-family="'Poppins', sans-serif">Standar Konservatori 80</text>
+                <line :x1="chartMetrics.padLeft" :y1="chartMetrics.y80" :x2="chartMetrics.w - chartMetrics.padRight" :y2="chartMetrics.y80" stroke="#2E3D1E" stroke-width="1.5" stroke-dasharray="6,4" />
+                <text :x="chartMetrics.w - chartMetrics.padRight" :y="chartMetrics.y80 - 6" text-anchor="end" fill="#C0C2B8" font-size="10" font-family="'Poppins', sans-serif">Standar Konservatori 80</text>
 
                 <!-- Gradient & Curve Path -->
                 <defs>
@@ -985,13 +1050,13 @@ onUnmounted(() => {
                 </router-link>
               </div>
 
-              <!-- Active_Tooltip: Clamped inside canvas bounds -->
+              <!-- Active_Tooltip: Pixel-accurate & clamped inside canvas bounds -->
               <div
                 v-if="activeTooltipPoint && chartData.length > 0"
                 class="absolute z-20 w-[180px] bg-[#191917] border border-[#D5FF40] rounded-[6px] px-3 py-2 shadow-2xl pointer-events-none transform -translate-x-1/2 -translate-y-full transition-[left,top] duration-150"
                 :style="{
-                  left: `${Math.min(86, Math.max(14, (activeTooltipPoint.x / 900) * 100))}%`,
-                  top: `${Math.max(24, (activeTooltipPoint.y / 250) * 100 - 6)}%`
+                  left: `${Math.min(chartMetrics.w - 96, Math.max(96, activeTooltipPoint.x))}px`,
+                  top: `${Math.max(66, activeTooltipPoint.y - 14)}px`
                 }"
               >
                 <div class="text-[10px] font-semibold text-[#D5FF40] truncate">
