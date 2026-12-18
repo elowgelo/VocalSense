@@ -325,6 +325,55 @@ def _median_filter_voiced(f0_arr: np.ndarray, kernel_size: int = 5) -> np.ndarra
     return out
 
 
+def _unvoiced_response(duration_sec: float, orig_sr: int, waveform_peaks: List[float]) -> Dict[str, Any]:
+    """Return honest all-zero response when no sustained vocal phonation is detected."""
+    return {
+        "voiced_detected": False,
+        "duration_seconds": round(duration_sec, 2),
+        "sample_rate": int(orig_sr),
+        "avg_pitch_cents": 0.0,
+        "notes_detected": "",
+        "metrics": {
+            "overall_score": 0.0,
+            "pitch_accuracy": 0.0,
+            "stability": 0.0,
+            "vibrato": 0.0,
+            "resonance": 0.0,
+            "breath_support": 0.0,
+            "resonance_chest_pct": 0.0,
+            "resonance_mask_pct": 0.0,
+            "resonance_head_pct": 0.0,
+            "vibrato_rate_hz": 0.0,
+            "vibrato_extent_cents": 0.0,
+            "in_tune_percentage": 0.0,
+            "flat_notes_count": 0,
+            "sharp_notes_count": 0,
+        },
+        "piano_roll": [],
+        "anomalies": [],
+        "recommendations": [
+            {
+                "title": "Sinyal Vokal Tidak Terdeteksi",
+                "description": "Vokal bernyanyi tidak terdeteksi dengan jelas. Harap bernyanyi lebih dekat ke mikrofon di ruangan hening.",
+            }
+        ],
+        "acoustic_meta": {
+            "voiced_detected": False,
+            "median_f0_hz": 0.0,
+            "voiced_seconds": 0.0,
+            "jitter_pct": 0.0,
+            "shimmer_pct": 0.0,
+            "vibrato_rate_hz": 0.0,
+            "vibrato_extent_cents": 0.0,
+            "resonance_chest_pct": 0.0,
+            "resonance_mask_pct": 0.0,
+            "resonance_head_pct": 0.0,
+            "avg_pitch_cents": 0.0,
+            "waveform_peaks": waveform_peaks,
+        },
+    }
+
+
 def analyze_audio_signal(
     samples: np.ndarray,
     analysis_sr: int = 22050,
@@ -397,53 +446,9 @@ def analyze_audio_signal(
     frame_dur = float(hop_len) / float(analysis_sr)
     voiced_seconds = round(float(voiced_indices.size) * frame_dur, 2)
 
-    # Honest zero response when no vocal phonation is detected
-    if voiced_indices.size < 3:
-        return {
-            "voiced_detected": False,
-            "duration_seconds": round(duration_sec, 2),
-            "sample_rate": int(orig_sr),
-            "avg_pitch_cents": 0.0,
-            "notes_detected": "",
-            "metrics": {
-                "overall_score": 0.0,
-                "pitch_accuracy": 0.0,
-                "stability": 0.0,
-                "vibrato": 0.0,
-                "resonance": 0.0,
-                "breath_support": 0.0,
-                "resonance_chest_pct": 0.0,
-                "resonance_mask_pct": 0.0,
-                "resonance_head_pct": 0.0,
-                "vibrato_rate_hz": 0.0,
-                "vibrato_extent_cents": 0.0,
-                "in_tune_percentage": 0.0,
-                "flat_notes_count": 0,
-                "sharp_notes_count": 0,
-            },
-            "piano_roll": [],
-            "anomalies": [],
-            "recommendations": [
-                {
-                    "title": "Sinyal Vokal Tidak Terdeteksi",
-                    "description": "Vokal bernyanyi tidak terdeteksi dengan jelas. Harap bernyanyi lebih dekat ke mikrofon di ruangan hening.",
-                }
-            ],
-            "acoustic_meta": {
-                "voiced_detected": False,
-                "median_f0_hz": 0.0,
-                "voiced_seconds": 0.0,
-                "jitter_pct": 0.0,
-                "shimmer_pct": 0.0,
-                "vibrato_rate_hz": 0.0,
-                "vibrato_extent_cents": 0.0,
-                "resonance_chest_pct": 0.0,
-                "resonance_mask_pct": 0.0,
-                "resonance_head_pct": 0.0,
-                "avg_pitch_cents": 0.0,
-                "waveform_peaks": waveform_peaks,
-            },
-        }
+    # Honest zero response when no sustained vocal phonation is detected (filters out sporadic noise blips)
+    if voiced_indices.size < 10 or voiced_seconds < 0.25:
+        return _unvoiced_response(duration_sec, orig_sr, waveform_peaks)
 
     # --- SDD 2.4.2 & 2.4.3 MIDI & Cents ---
     exact_midi_arr = np.zeros(num_frames, dtype=np.float64)
@@ -547,6 +552,10 @@ def analyze_audio_signal(
                 seg_frames = []
     if seg_start is not None:
         _flush_segment(seg_start, seg_frames)
+
+    # If no contiguous note >= 80ms survived segmentation, input was only transient noise/clicks
+    if not piano_roll:
+        return _unvoiced_response(duration_sec, orig_sr, waveform_peaks)
 
     flat_count = sum(1 for n in piano_roll if n["status"] == "flat")
     sharp_count = sum(1 for n in piano_roll if n["status"] == "sharp")
