@@ -273,14 +273,14 @@ const chartHeight = ref(250);
 let chartResizeObserver = null;
 
 const chartMetrics = computed(() => {
-  const w = Math.max(280, chartWidth.value);
-  const h = Math.max(160, chartHeight.value);
-  const padLeft = 40;
-  const padRight = 18;
-  const padTop = 22;
-  const padBottom = 18;
-  const plotW = Math.max(120, w - padLeft - padRight);
-  const plotH = Math.max(80, h - padTop - padBottom);
+  const w = Math.max(240, chartWidth.value);
+  const h = Math.max(80, chartHeight.value);
+  const padLeft = 38;
+  const padRight = 16;
+  const padTop = h < 160 ? 14 : 22;
+  const padBottom = h < 160 ? 10 : 18;
+  const plotW = Math.max(100, w - padLeft - padRight);
+  const plotH = Math.max(50, h - padTop - padBottom);
   const yForScore = (sc) => Math.round(padTop + ((100 - Math.max(30, Math.min(100, sc))) / 70) * plotH);
   return {
     w,
@@ -1056,7 +1056,7 @@ onUnmounted(() => {
                 class="absolute z-20 w-[180px] bg-[#191917] border border-[#D5FF40] rounded-[6px] px-3 py-2 shadow-2xl pointer-events-none transform -translate-x-1/2 -translate-y-full transition-[left,top] duration-150"
                 :style="{
                   left: `${Math.min(chartMetrics.w - 96, Math.max(96, activeTooltipPoint.x))}px`,
-                  top: `${Math.max(66, activeTooltipPoint.y - 14)}px`
+                  top: `${Math.min(chartMetrics.h - 4, Math.max(62, activeTooltipPoint.y - 12))}px`
                 }"
               >
                 <div class="text-[10px] font-semibold text-[#D5FF40] truncate">
