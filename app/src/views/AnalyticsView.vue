@@ -299,6 +299,20 @@ const chartMetrics = computed(() => {
   };
 });
 
+// Per-account sequential session numbering (1-based, independent of global DB primary key)
+const sessionNumberMap = computed(() => {
+  const ordered = [...userReports.value].sort((a, b) => {
+    const ta = a.created_at ? new Date(a.created_at).getTime() : 0;
+    const tb = b.created_at ? new Date(b.created_at).getTime() : 0;
+    return ta !== tb ? ta - tb : (a.id || 0) - (b.id || 0);
+  });
+  const map = new Map();
+  ordered.forEach((rep, idx) => {
+    map.set(rep.id, String(idx + 1).padStart(2, '0'));
+  });
+  return map;
+});
+
 const chartData = computed(() => {
   const reps = [...filteredReports.value].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
   const n = reps.length;
@@ -328,7 +342,7 @@ const chartData = computed(() => {
       label: `${dateLabel} ${timeLabel}`,
       shortDate: dateLabel,
       time: timeLabel,
-      session: `Sesi #${rep.id}`,
+      session: `Sesi #${sessionNumberMap.value.get(rep.id) || String(idx + 1).padStart(2, '0')}`,
       score,
       pitchAcc,
       deltaText,
@@ -391,7 +405,7 @@ const sessionsLedger = computed(() => {
     return {
       id: item.id,
       date: dateFormatted,
-      moduleBadge: `Sesi #${item.id}`,
+      moduleBadge: `Sesi #${sessionNumberMap.value.get(item.id) || '01'}`,
       moduleTitle: item.song_title || 'Sesi Vokal Studio',
       duration: `${m}:${s}`,
       pitchAcc: pAcc,
