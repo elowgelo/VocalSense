@@ -140,13 +140,17 @@ async function handleGenerateCurriculum() {
 }
 
 async function handleResetCurriculum() {
-  if (!confirm('Apakah Anda yakin ingin mengosongkan/mereset kurikulum latihan ini dari database?')) return;
+  if (!confirm('Apakah Anda yakin ingin mereset kurikulum latihan dan menghapus riwayat percakapan Maestro AI?')) return;
   isResetting.value = true;
   try {
-    await api.resetCurriculumPlan();
+    await Promise.all([
+      api.resetCurriculumPlan(),
+      api.resetCoachChatHistory(),
+    ]);
     activePlan.value = null;
+    coachMessages.value = [{ ...WELCOME_COACH_MSG }];
   } catch (err) {
-    console.error('[VocalSense] Gagal mereset kurikulum:', err);
+    console.error('[VocalSense] Gagal mereset kurikulum & percakapan:', err);
   } finally {
     isResetting.value = false;
   }
@@ -284,14 +288,13 @@ function stopAudioDemo() {
 // -------------------------------------------------------------
 const userQuery = ref('');
 const chatContainer = ref(null);
-let nextMsgId = 2;
-const coachMessages = ref([
-  {
-    id: 1,
-    role: 'ai',
-    text: 'Halo, saya Maestro AI. Berdasarkan rekaman telemetri akustik Anda, saya siap memandu teknik vokal dan menjawab pertanyaan seputar latihan harian.'
-  }
-]);
+let nextLocalMsgSeq = 1;
+const WELCOME_COACH_MSG = {
+  id: 'welcome',
+  role: 'ai',
+  text: 'Halo, saya Maestro AI. Berdasarkan rekaman telemetri akustik Anda, saya siap memandu teknik vokal dan menjawab pertanyaan seputar latihan harian.'
+};
+const coachMessages = ref([{ ...WELCOME_COACH_MSG }]);
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -374,7 +377,7 @@ async function scrollChatToBottom() {
 async function askQuestion(q) {
   if (!q || !q.trim() || isChatLoading.value) return;
   const questionText = q.trim();
-  coachMessages.value.push({ id: nextMsgId++, role: 'user', text: questionText });
+  coachMessages.value.push({ id: `local-${nextLocalMsgSeq++}`, role: 'user', text: questionText });
   userQuery.value = '';
   scrollChatToBottom();
 
@@ -383,14 +386,22 @@ async function askQuestion(q) {
   try {
     const res = await api.chatWithMaestro(questionText);
     if (res && res.reply) {
-      coachMessages.value.push({ id: nextMsgId++, role: 'ai', text: res.reply });
+      coachMessages.value.push({
+        id: res.ai_message_id ?? `local-${nextLocalMsgSeq++}`,
+        role: 'ai',
+        text: res.reply
+      });
     } else {
-      coachMessages.value.push({ id: nextMsgId++, role: 'ai', text: 'Maestro AI telah menerima pertanyaan Anda, namun respon tidak tersedia.' });
+      coachMessages.value.push({
+        id: `local-${nextLocalMsgSeq++}`,
+        role: 'ai',
+        text: 'Maestro AI telah menerima pertanyaan Anda, namun respon tidak tersedia.'
+      });
     }
   } catch (err) {
     console.warn('[VocalSense] Chat error:', err);
     coachMessages.value.push({
-      id: nextMsgId++,
+      id: `local-${nextLocalMsgSeq++}`,
       role: 'ai',
       text: 'Gagal menghubungi Maestro AI: ' + (err.message || 'Periksa koneksi server.')
     });
@@ -403,10 +414,11 @@ async function askQuestion(q) {
 async function loadData() {
   isLoading.value = true;
   try {
-    const [reportsRes, planRes, profRes] = await Promise.allSettled([
+    const [reportsRes, planRes, profRes, chatRes] = await Promise.allSettled([
       api.getReports(),
       api.getActiveCurriculumPlan(),
-      api.getProfile()
+      api.getProfile(),
+      api.getCoachChatHistory(),
     ]);
     if (reportsRes.status === 'fulfilled' && Array.isArray(reportsRes.value)) {
       userReports.value = reportsRes.value;
@@ -420,6 +432,19 @@ async function loadData() {
     }
     if (profRes.status === 'fulfilled' && profRes.value) {
       userProfile.value = profRes.value.profile || profRes.value;
+    }
+    if (chatRes.status === 'fulfilled' && Array.isArray(chatRes.value?.messages) && chatRes.value.messages.length > 0) {
+      coachMessages.value = [
+        { ...WELCOME_COACH_MSG },
+        ...chatRes.value.messages.map((m) => ({
+          id: m.id,
+          role: m.role === 'user' ? 'user' : 'ai',
+          text: m.text
+        }))
+      ];
+      scrollChatToBottom();
+    } else {
+      coachMessages.value = [{ ...WELCOME_COACH_MSG }];
     }
   } catch (err) {
     console.warn('[VocalSense] Error fetching curriculum data:', err);

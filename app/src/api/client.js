@@ -327,6 +327,14 @@ export const api = {
       body: { message },
     });
   },
+  getCoachChatHistory() {
+    return request('/ai-coach/chat/history');
+  },
+  resetCoachChatHistory() {
+    return request('/ai-coach/chat/history', {
+      method: 'DELETE',
+    });
+  },
   getActiveCurriculumPlan() {
     return request('/ai-coach/active-plan');
   },

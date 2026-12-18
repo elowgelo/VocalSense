@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from config import GEMINI_API_KEY
 from database import get_db
-from models import User, AiPracticePlan, VocalProfile, Report, GlobalSystemConfig, AuditLog
+from models import User, AiPracticePlan, CoachMessage, VocalProfile, Report, GlobalSystemConfig, AuditLog
 from schemas import CurriculumGenerateIn, DrillEvaluateIn, AiCoachChatIn, CompleteDayIn
 from security import get_current_user
 
@@ -251,14 +251,29 @@ def _generate_dynamic_acoustic_syllabus(
     return normalized
 
 
-def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
-    """Send user question to Gemini API with singer's telemetry context."""
+def call_gemini_chat(
+    api_key: str,
+    message: str,
+    user_context: str,
+    chat_history: Optional[List[Dict[str, str]]] = None,
+) -> str:
+    """Send user question to Gemini API with singer's telemetry context and recent chat history."""
     system_instruction = (
         "Anda adalah Maestro AI, instruktur vokal pribadi konservatori kelas dunia di aplikasi VocalSense AI. "
         "Gaya bahasa Anda profesional, suportif, ilmiah, dan berorientasi pada fisiologi vokal (laring, diafragma, glotis, formant). "
-        "Gunakan bahasa Indonesia yang jelas, ringkas, dan praktis untuk dipraktikkan penyanyi."
+        "Gunakan bahasa Indonesia yang jelas, ringkas, dan praktis untuk dipraktikkan penyanyi.\n\n"
+        f"KONTEKS VOKAL PENYANYI:\n{user_context}"
     )
-    prompt = f"KONTEKS VOKAL PENYANYI:\n{user_context}\n\nPERTANYAAN PENYANYI:\n{message}"
+    contents: List[Dict[str, Any]] = []
+    if chat_history:
+        for item in chat_history[-10:]:
+            txt = (item.get("text") or "").strip()
+            if not txt:
+                continue
+            gemini_role = "user" if item.get("role") == "user" else "model"
+            contents.append({"role": gemini_role, "parts": [{"text": txt}]})
+    contents.append({"role": "user", "parts": [{"text": message}]})
+
     models_to_try = [
         "gemini-3.5-flash-lite",
         "gemini-flash-lite-latest",
@@ -271,7 +286,7 @@ def call_gemini_chat(api_key: str, message: str, user_context: str) -> str:
     }
     payload = {
         "system_instruction": {"parts": [{"text": system_instruction}]},
-        "contents": [{"parts": [{"text": prompt}]}],
+        "contents": contents,
         "generationConfig": {
             "temperature": 0.5
         }
@@ -570,17 +585,60 @@ def complete_curriculum_day(
     }
 
 
+@router.get("/ai-coach/chat/history")
+def get_coach_chat_history(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Retrieve persisted Maestro AI conversation history for the current user."""
+    rows = (
+        db.query(CoachMessage)
+        .filter(CoachMessage.user_id == user.id)
+        .order_by(CoachMessage.id.asc())
+        .all()
+    )
+    return {
+        "messages": [
+            {
+                "id": m.id,
+                "role": m.role,
+                "text": m.text,
+                "created_at": m.created_at.isoformat() if m.created_at else None,
+            }
+            for m in rows
+        ]
+    }
+
+
+@router.delete("/ai-coach/chat/history")
+def reset_coach_chat_history(
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Clear persisted Maestro AI conversation history for the current user."""
+    deleted = db.query(CoachMessage).filter(CoachMessage.user_id == user.id).delete()
+    db.commit()
+    return {"message": "Riwayat percakapan Maestro AI berhasil direset", "deleted_count": deleted}
+
+
 @router.post("/ai-coach/chat")
 def chat_with_maestro(
     body: AiCoachChatIn,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Interactive consultation with Maestro AI powered by Google Gemini."""
+    """Interactive consultation with Maestro AI powered by Google Gemini (persisted per user)."""
     if (user.tier or "free").lower() == "free" and user.role not in ("SUPERADMIN", "ADMIN"):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="TIER_FEATURE_RESTRICTED: Konsultasi Interaktif Maestro AI Vokal hanya tersedia untuk paket Pro Studio ke atas. Tingkatkan akun Anda untuk berkonsultasi seputar teknik vokal langsung dengan AI.",
+        )
+
+    user_msg_text = (body.message or "").strip()
+    if not user_msg_text:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Pertanyaan tidak boleh kosong.",
         )
 
     api_key = _get_server_gemini_key()
@@ -614,8 +672,38 @@ def chat_with_maestro(
             f"Vibrato {latest_report.vibrato}%, Napas {latest_report.breath_support}%, Resonansi {latest_report.resonance}%\n"
         )
 
-    answer = call_gemini_chat(api_key=api_key, message=body.message, user_context=user_context)
-    return {"reply": answer}
+    recent_rows = (
+        db.query(CoachMessage)
+        .filter(CoachMessage.user_id == user.id)
+        .order_by(CoachMessage.id.desc())
+        .limit(10)
+        .all()
+    )
+    chat_history = [
+        {"role": row.role, "text": row.text}
+        for row in reversed(recent_rows)
+    ]
+
+    answer = call_gemini_chat(
+        api_key=api_key,
+        message=user_msg_text,
+        user_context=user_context,
+        chat_history=chat_history,
+    )
+
+    user_row = CoachMessage(user_id=user.id, role="user", text=user_msg_text)
+    ai_row = CoachMessage(user_id=user.id, role="ai", text=answer)
+    db.add(user_row)
+    db.add(ai_row)
+    db.commit()
+    db.refresh(user_row)
+    db.refresh(ai_row)
+
+    return {
+        "reply": answer,
+        "user_message_id": user_row.id,
+        "ai_message_id": ai_row.id,
+    }
 
 
 # FR-020 Guided Solfeggio Scale Practice & Real-time Evaluation

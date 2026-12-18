@@ -25,6 +25,7 @@ class User(Base):
     reports = relationship("Report", back_populates="user", cascade="all, delete-orphan")
     transactions = relationship("FinancialTransaction", back_populates="user", cascade="all, delete-orphan")
     practice_plans = relationship("AiPracticePlan", back_populates="user", cascade="all, delete-orphan")
+    coach_messages = relationship("CoachMessage", back_populates="user", cascade="all, delete-orphan")
     refresh_tokens = relationship("RefreshToken", back_populates="user", cascade="all, delete-orphan")
     reset_tokens = relationship("PasswordResetToken", back_populates="user", cascade="all, delete-orphan")
 
@@ -173,6 +174,18 @@ class AiPracticePlan(Base):
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     user = relationship("User", back_populates="practice_plans")
+
+
+class CoachMessage(Base):
+    __tablename__ = "coach_messages"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    role = Column(String(20), nullable=False)  # 'user' or 'ai'
+    text = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+    user = relationship("User", back_populates="coach_messages")
 
 
 class RefreshToken(Base):
